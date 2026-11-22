@@ -887,7 +887,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
             private void foodCookingRecipes(@NotNull RecipeOutput recipeOutput, @NotNull ItemLike material, @NotNull ItemLike result, float experience) {
                 foodSmelting(recipeOutput, material, result, experience, 200);
-                foodSmoking(recipeOutput, material, result, experience, 100); // Smoking is twice as fast
+                foodSmoking(recipeOutput, material, result, experience, 200); // The smoker doubles its speed itself
                 foodCampfireCooking(recipeOutput, material, result, experience, 600); // Campfire cooking takes three times longer
             }
 

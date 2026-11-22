@@ -1,3 +1,9 @@
+# 1.7.1
+
+### Fixes
+- Fixed smoking recipes cooking twice as fast as vanilla's on Minecraft 26.3
+
+
 # 1.7.0
 From colorful bell peppers to cozy cups of coffee, Rustic Delight 1.7 is packed with vibrant new bell pepper varieties, comforting recipes, world generation improvements, and plenty of delightful surprises waiting to be discovered.
 
