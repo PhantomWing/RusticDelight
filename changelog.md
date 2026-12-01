@@ -1,3 +1,22 @@
+# 1.8.0
+### Additions
+- Added Frosted Pancakes
+- Added Iced Coffee, made from Coffee and a Snowball or Ice
+- Updated tags for better compatibility with vanilla and other mods
+  - Added Rustic Delight's foods to the `c:foods` tag
+  - Added Rustic Delight's coffees and Syrup to the `c:drinks` tag
+  - Added Golden Coffee Beans to the `c:foods/golden` tag
+  - Added the `rusticdelight:ice_ingredients` tag
+
+### Changes
+- Drinking coffee now counts as rest, so it keeps Phantoms away
+- Giant Bell Peppers now drop Bell Pepper Slices the way Melons drop Melon Slices, with more from Fortune
+
+### Fixes
+- Fixed Giant Bell Peppers not dropping themselves when mined with Silk Touch
+- Fixed Mod Menu showing no icon for Rustic Delight
+
+
 # 1.7.1
 ### Additions
 - Added compatibility with Hearth and Harvest: its Syrup Bottle can be used in place of Syrup

@@ -73,6 +73,8 @@ public class ModItemModelProvider {
         simpleItem(g, ModItems.PUMPKIN_PANCAKES);
         simpleItem(g, ModItems.COFFEE_PANCAKE);
         simpleItem(g, ModItems.COFFEE_PANCAKES);
+        simpleItem(g, ModItems.FROSTED_PANCAKE);
+        simpleItem(g, ModItems.FROSTED_PANCAKES);
         simpleItem(g, ModItems.ROASTED_BELL_PEPPER_GREEN);
         simpleItem(g, ModItems.ROASTED_BELL_PEPPER_YELLOW);
         simpleItem(g, ModItems.ROASTED_BELL_PEPPER_RED);
@@ -111,6 +113,7 @@ public class ModItemModelProvider {
         simpleItem(g, ModItems.SYRUP_COFFEE);
         simpleItem(g, ModItems.PUMPKIN_COFFEE);
         simpleItem(g, ModItems.CHERRY_BLOSSOM_COFFEE);
+        simpleItem(g, ModItems.ICED_COFFEE);
         simpleItem(g, ModItems.SYRUP_COOKIE);
         simpleItem(g, ModItems.COFFEE_COOKIE);
         simpleItem(g, ModItems.SYRUP_SANDWICH);

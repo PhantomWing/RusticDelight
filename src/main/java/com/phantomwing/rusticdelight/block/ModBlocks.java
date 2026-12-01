@@ -58,6 +58,7 @@ public class ModBlocks {
     public static final Block VEGETABLE_PANCAKES = registerBlock("vegetable_pancakes", new PancakeBlock(() -> ModItems.VEGETABLE_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
     public static final Block PUMPKIN_PANCAKES = registerBlock("pumpkin_pancakes", new PancakeBlock(() -> ModItems.PUMPKIN_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
     public static final Block COFFEE_PANCAKES = registerBlock("coffee_pancakes", new PancakeBlock(() -> ModItems.COFFEE_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
+    public static final Block FROSTED_PANCAKES = registerBlock("frosted_pancakes", new PancakeBlock(() -> ModItems.FROSTED_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
 
     // Feasts
     public static final Block RICE_ROLL_ROYALE = registerBlock("rice_roll_royale", new RiceRollRoyaleBlock(Block.Properties.ofFullCopy(Blocks.CAKE)));

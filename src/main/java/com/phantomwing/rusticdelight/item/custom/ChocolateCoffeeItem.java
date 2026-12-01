@@ -8,20 +8,21 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import vectorwing.farmersdelight.common.item.DrinkableItem;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 
-public class ChocolateCoffeeItem extends DrinkableItem
+public class ChocolateCoffeeItem extends CoffeeItem
 {
     public ChocolateCoffeeItem(Item.Properties properties) {
-        super(properties, true, true);
+        super(properties, true);
     }
 
     @Override
     public void affectConsumer(ItemStack stack, Level level, LivingEntity consumer) {
+        super.affectConsumer(stack, level, consumer);
+
         Iterator<MobEffectInstance> itr = consumer.getActiveEffects().iterator();
         ArrayList<Holder<MobEffect>> compatibleEffects = new ArrayList<>();
 

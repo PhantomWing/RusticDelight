@@ -14,10 +14,12 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.storage.loot.IntRange;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.functions.LimitCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.*;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
@@ -100,6 +102,7 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         dropPancakeBlock(ModBlocks.VEGETABLE_PANCAKES, ModItems.VEGETABLE_PANCAKE);
         dropPancakeBlock(ModBlocks.PUMPKIN_PANCAKES, ModItems.PUMPKIN_PANCAKE);
         dropPancakeBlock(ModBlocks.COFFEE_PANCAKES, ModItems.COFFEE_PANCAKE);
+        dropPancakeBlock(ModBlocks.FROSTED_PANCAKES, ModItems.FROSTED_PANCAKE);
 
         dropFoodBlock(ModBlocks.RICE_ROLL_ROYALE, RiceRollRoyaleBlock.ROLL_SERVINGS, RiceRollRoyaleBlock.MAX_SERVINGS, Items.BOWL);
         dropFoodBlock(ModBlocks.BELL_PEPPER_MEDLEY, BellPepperMedleyBlock.MEDLEY_SERVINGS, BellPepperMedleyBlock.MAX_SERVINGS, Items.BOWL);
@@ -328,9 +331,15 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         this.add(block, blockParam -> createWildCropDrops(blockParam, seedsItem, cropItem));
     }
 
-    // Drops 1-9 slices of the matching color (melon-style), never the block itself.
+    // Vanilla's Melon table: the block itself with Silk Touch, else 3-7 slices plus Fortune, at most 9.
     private void dropSlices(Block block, ItemLike slice) {
-        this.add(block, createSingleItemTable(slice, UniformGenerator.between(1.0F, 9.0F)));
+        HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
+
+        this.add(block, createSilkTouchDispatchTable(block, this.applyExplosionDecay(block,
+                LootItem.lootTableItem(slice)
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(3.0F, 7.0F)))
+                        .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE)))
+                        .apply(LimitCount.limitCount(IntRange.upperBound(9))))));
     }
 
     private LootTable.Builder createWildCropDrops(Block block, ItemLike seedsItem, ItemLike cropItem) {

@@ -203,6 +203,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         pancakeRecipes(pancakesAndSyrupOutput, ModItems.PUMPKIN_PANCAKES, ModItems.PUMPKIN_PANCAKE, Ingredient.of(ModTags.Items.SYRUP), Ingredient.of(vectorwing.farmersdelight.common.registry.ModItems.PUMPKIN_SLICE.get()));
         // Milk on top for the crema, roasted beans through the batter.
         pancakeRecipes(coffeePancakesOutput, ModItems.COFFEE_PANCAKES, ModItems.COFFEE_PANCAKE, Ingredient.of(CommonTags.DRINKS_MILK), Ingredient.of(ModTags.Items.COFFEE_INGREDIENTS));
+        // Sugar frosting on top, glow berries through the batter.
+        pancakeRecipes(pancakesOutput, ModItems.FROSTED_PANCAKES, ModItems.FROSTED_PANCAKE, Ingredient.of(Items.SUGAR), Ingredient.of(Items.GLOW_BERRIES), Ingredient.of(CommonTags.DRINKS_MILK));
 
         // Cotton
         oneToOne(cottonOutput, RecipeCategory.MISC, ModItems.COTTON_BOLL, Items.STRING, 1);
@@ -341,6 +343,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .requires(ModTags.Items.CHERRY_BLOSSOM_INGREDIENTS)
                 .unlockedBy(getHasName(ModItems.COFFEE), has(ModItems.COFFEE))
                 .save(coffeeAndCherryBlossomOutput, getRecipeName(ModItems.COFFEE, ModItems.CHERRY_BLOSSOM_COFFEE));
+
+        // Ice is stirred into a finished coffee, so there is no Cooking Pot recipe.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.ICED_COFFEE, 1)
+                .requires(ModItems.COFFEE)
+                .requires(ModTags.Items.ICE_INGREDIENTS)
+                .unlockedBy(getHasName(ModItems.COFFEE), has(ModItems.COFFEE))
+                .save(coffeeOutput);
 
         // Syrup-based recipes
         oneToOne(syrupOutput, RecipeCategory.MISC, ModItems.SYRUP, Items.SUGAR, 3);

@@ -34,7 +34,8 @@ public class ModBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
                 ModBlocks.CHERRY_BLOSSOM_PANCAKES,
                 ModBlocks.VEGETABLE_PANCAKES,
                 ModBlocks.PUMPKIN_PANCAKES,
-                ModBlocks.COFFEE_PANCAKES
+                ModBlocks.COFFEE_PANCAKES,
+                ModBlocks.FROSTED_PANCAKES
         );
     }
 

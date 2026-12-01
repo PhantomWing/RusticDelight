@@ -94,6 +94,14 @@ public class FoodValues {
             .alwaysEdible()
             .fast()
             .build();
+    // Short on purpose: vanilla's 3 minute Fire Resistance potion takes Magma Cream, this a snowball.
+    public static final FoodProperties ICED_COFFEE = (new FoodProperties.Builder())
+            .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1800, 0), 1.0f)
+            .effect(new MobEffectInstance(MobEffects.DIG_SPEED, 1800, 0), 1.0f)
+            .effect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0), 1.0f)
+            .alwaysEdible()
+            .fast()
+            .build();
 
     // Sweets
     public static final FoodProperties SYRUP_SANDWICH = (new FoodProperties.Builder())
@@ -118,6 +126,9 @@ public class FoodValues {
     public static final FoodProperties PUMPKIN_PANCAKE = (new FoodProperties.Builder())
             .nutrition(4).saturationModifier(0.6F)
             .effect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 600, 0, false, false), 1.0F).build();
+    public static final FoodProperties FROSTED_PANCAKE = (new FoodProperties.Builder())
+            .nutrition(4).saturationModifier(0.6F)
+            .effect(new MobEffectInstance(MobEffects.NIGHT_VISION, 900, 0, false, false), 1.0F).build();
     // Carries the coffee family's Haste rather than a pancake effect.
     public static final FoodProperties COFFEE_PANCAKE = (new FoodProperties.Builder())
             .nutrition(4).saturationModifier(0.6F)

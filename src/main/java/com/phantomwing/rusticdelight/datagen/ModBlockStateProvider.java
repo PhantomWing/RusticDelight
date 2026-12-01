@@ -68,6 +68,7 @@ public class ModBlockStateProvider {
         pancakeBlock(g, ModBlocks.VEGETABLE_PANCAKES);
         pancakeBlock(g, ModBlocks.PUMPKIN_PANCAKES);
         pancakeBlock(g, ModBlocks.COFFEE_PANCAKES);
+        pancakeBlock(g, ModBlocks.FROSTED_PANCAKES);
 
         riceRollBlock(g, ModBlocks.RICE_ROLL_ROYALE);
         medleyBlock(g, ModBlocks.BELL_PEPPER_MEDLEY);

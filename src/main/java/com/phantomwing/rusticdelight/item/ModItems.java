@@ -3,6 +3,7 @@ package com.phantomwing.rusticdelight.item;
 import com.phantomwing.rusticdelight.RusticDelight;
 import com.phantomwing.rusticdelight.block.ModBlocks;
 import com.phantomwing.rusticdelight.item.custom.ChocolateCoffeeItem;
+import com.phantomwing.rusticdelight.item.custom.CoffeeItem;
 import com.phantomwing.rusticdelight.item.custom.MilkCoffeeItem;
 import com.phantomwing.rusticdelight.food.FoodValues;
 import com.google.common.collect.Maps;
@@ -138,10 +139,10 @@ public class ModItems {
             baseItem().food(FoodValues.GOLDEN_COFFEE_BEANS)), ItemFamily.COFFEE);
 
     // Coffee
-    public static final Item COFFEE = registerWithTab("coffee", new DrinkableItem(
-            bottleItem().food(FoodValues.COFFEE), true), ItemFamily.COFFEE);
-    public static final Item DARK_COFFEE = registerWithTab("dark_coffee", new DrinkableItem(
-            bottleItem().food(FoodValues.DARK_COFFEE), true), ItemFamily.COFFEE);
+    public static final Item COFFEE = registerWithTab("coffee", new CoffeeItem(
+            bottleItem().food(FoodValues.COFFEE), false), ItemFamily.COFFEE);
+    public static final Item DARK_COFFEE = registerWithTab("dark_coffee", new CoffeeItem(
+            bottleItem().food(FoodValues.DARK_COFFEE), false), ItemFamily.COFFEE);
     public static final Item MILK_COFFEE = registerWithTab("milk_coffee", new MilkCoffeeItem(
             bottleItem().food(FoodValues.MILK_COFFEE)), ItemFamily.COFFEE);
 
@@ -155,6 +156,8 @@ public class ModItems {
             bottleItem().food(FoodValues.PUMPKIN_COFFEE)), ItemFamily.COFFEE);
     public static final Item CHERRY_BLOSSOM_COFFEE = registerWithTab("cherry_blossom_coffee", new MilkCoffeeItem(
             bottleItem().food(FoodValues.CHERRY_BLOSSOM_COFFEE)), ItemFamily.COFFEE, ItemFamily.CHERRY_BLOSSOM_FOODS);
+    public static final Item ICED_COFFEE = registerWithTab("iced_coffee", new CoffeeItem(
+            bottleItem().food(FoodValues.ICED_COFFEE), false), ItemFamily.COFFEE);
 
     // Cooking products
     public static final Item COOKING_OIL = registerWithTab("cooking_oil", new DrinkableItem(
@@ -262,6 +265,9 @@ public class ModItems {
     public static final Item COFFEE_PANCAKES = registerPlaceableBlockWithTab(ModBlocks.COFFEE_PANCAKES, bowlItem(), ItemFamily.PANCAKES, ItemFamily.COFFEE);
     public static final Item COFFEE_PANCAKE = registerWithTab("coffee_pancake", new ConsumableItem(
             baseItem().food(FoodValues.COFFEE_PANCAKE), true), ItemFamily.PANCAKES, ItemFamily.COFFEE);
+    public static final Item FROSTED_PANCAKES = registerPlaceableBlockWithTab(ModBlocks.FROSTED_PANCAKES, bowlItem(), ItemFamily.PANCAKES);
+    public static final Item FROSTED_PANCAKE = registerWithTab("frosted_pancake", new ConsumableItem(
+            baseItem().food(FoodValues.FROSTED_PANCAKE), true), ItemFamily.PANCAKES);
 
     // Salads
     public static final Item POTATO_SALAD = registerWithTab("potato_salad", new ConsumableItem(
