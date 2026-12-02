@@ -229,6 +229,10 @@ public class ModItems {
     public static final Item COFFEE_CHEESECAKE_SLICE = registerWithTab("coffee_cheesecake_slice", new ConsumableItem(
             baseItem().food(FoodValues.COFFEE_CHEESECAKE_SLICE)), ItemFamily.COFFEE);
 
+    public static final Item FROSTED_CHEESECAKE = registerPlaceableBlockWithTab(ModBlocks.FROSTED_CHEESECAKE, baseItem());
+    public static final Item FROSTED_CHEESECAKE_SLICE = registerWithTab("frosted_cheesecake_slice", new ConsumableItem(
+            baseItem().food(FoodValues.FROSTED_CHEESECAKE_SLICE)));
+
     // Cookies
     public static final Item SYRUP_COOKIE = registerWithTab("syrup_cookie", new Item(
             baseItem().food(vectorwing.farmersdelight.common.FoodValues.COOKIES)), ItemFamily.SYRUP_FOODS);

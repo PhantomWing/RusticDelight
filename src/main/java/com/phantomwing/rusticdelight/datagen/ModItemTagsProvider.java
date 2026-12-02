@@ -10,12 +10,21 @@ import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
 
 public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
+    private static final Item[] CHEESECAKES = {
+            ModItems.SYRUP_CHEESECAKE, ModItems.CHERRY_BLOSSOM_CHEESECAKE, ModItems.COFFEE_CHEESECAKE, ModItems.FROSTED_CHEESECAKE
+    };
+    private static final Item[] CHEESECAKE_SLICES = {
+            ModItems.SYRUP_CHEESECAKE_SLICE, ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE, ModItems.COFFEE_CHEESECAKE_SLICE,
+            ModItems.FROSTED_CHEESECAKE_SLICE
+    };
+
     public ModItemTagsProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(output, lookupProvider);
     }
@@ -212,7 +221,8 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
             ModItems.ICED_COFFEE,
             ModItems.CHERRY_BLOSSOM_CHEESECAKE,
             ModItems.SYRUP_CHEESECAKE,
-            ModItems.COFFEE_CHEESECAKE
+            ModItems.COFFEE_CHEESECAKE,
+            ModItems.FROSTED_CHEESECAKE
         );
 
         // Farmer's Delight
@@ -222,6 +232,28 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
             .add(ModItems.WILD_PALE_BELL_PEPPERS)
             .add(ModItems.WILD_DARK_BELL_PEPPERS)
             .add(ModItems.WILD_COFFEE);
+        getOrCreateTagBuilder(vectorwing.farmersdelight.common.tag.ModTags.Items.PIES).add(CHEESECAKES);
+        getOrCreateTagBuilder(vectorwing.farmersdelight.common.tag.ModTags.Items.FEASTS).add(
+                ModItems.RICE_ROLL_ROYALE,
+                ModItems.BELL_PEPPER_MEDLEY,
+                ModItems.PALE_BELL_PEPPER_MEDLEY,
+                ModItems.DARK_BELL_PEPPER_MEDLEY
+        );
+        getOrCreateTagBuilder(vectorwing.farmersdelight.common.tag.ModTags.Items.SWEETS)
+                .add(CHEESECAKE_SLICES)
+                .add(ModItems.CHERRY_BLOSSOM_COOKIE, ModItems.COFFEE_COOKIE, ModItems.SYRUP_COOKIE,
+                        ModItems.SWEET_SALAD, ModItems.FRUIT_BEIGNET);
+        getOrCreateTagBuilder(vectorwing.farmersdelight.common.tag.ModTags.Items.DRINKS).add(
+                ModItems.COFFEE,
+                ModItems.DARK_COFFEE,
+                ModItems.MILK_COFFEE,
+                ModItems.CHOCOLATE_COFFEE,
+                ModItems.HONEY_COFFEE,
+                ModItems.SYRUP_COFFEE,
+                ModItems.PUMPKIN_COFFEE,
+                ModItems.CHERRY_BLOSSOM_COFFEE,
+                ModItems.ICED_COFFEE
+        );
 
         // Serene Seasons
         getOrCreateTagBuilder(CompatibilityTags.SERENE_SEASONS_SPRING_CROPS).add(
@@ -490,6 +522,12 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
                 ModItems.GOLDEN_COFFEE_BEANS
         );
 
+        // As Farmer's Delight lists its pie slices, and its pies and feasts as eaten where they're placed.
+        getOrCreateTagBuilder(ConventionalItemTags.PIE_FOODS).add(CHEESECAKE_SLICES);
+        getOrCreateTagBuilder(ConventionalItemTags.EDIBLE_WHEN_PLACED_FOODS)
+                .add(CHEESECAKES)
+                .addTag(ModTags.Items.PANCAKES);
+
         // Every other food goes straight into c:foods, which Fabric API fills with the subtags above.
         // Batter and Cooking Oil are ingredients rather than food, edible or not.
         getOrCreateTagBuilder(ConventionalItemTags.FOODS).add(
@@ -546,9 +584,6 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
                 ModItems.FRIED_MUSHROOMS,
                 ModItems.FRUIT_BEIGNET,
                 ModItems.SYRUP_SANDWICH,
-                ModItems.SYRUP_CHEESECAKE_SLICE,
-                ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE,
-                ModItems.COFFEE_CHEESECAKE_SLICE,
                 ModItems.PANCAKE,
                 ModItems.HONEY_PANCAKE,
                 ModItems.CHOCOLATE_PANCAKE,

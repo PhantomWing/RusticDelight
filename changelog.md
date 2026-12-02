@@ -2,11 +2,19 @@
 ### Additions
 - Added Frosted Pancakes
 - Added Iced Coffee, made from Coffee and a Snowball or Ice
+- Added Frosted Cheesecake and Slice of Frosted Cheesecake
+- Added 3D models for the new items (requires Brewin' and Chewin' coaster)
 - Updated tags for better compatibility with vanilla and other mods
   - Added Rustic Delight's foods to the `c:foods` tag
   - Added Rustic Delight's coffees and Syrup to the `c:drinks` tag
   - Added Golden Coffee Beans to the `c:foods/golden` tag
   - Added the `rusticdelight:ice_ingredients` tag
+  - Added cheesecake slices to the `c:foods/pie` tag, and cheesecakes and pancake stacks to `c:foods/edible_when_placed`
+  - Added cheesecakes to Farmer's Delight's `pies` tags, and Rice Roll Royale and the Bell Pepper Medleys to its `feasts` tags
+  - Added coffees to Farmer's Delight's `drinks` tag, and cookies, cheesecake slices, Sweet Salad and Fruit Beignet to its `sweets` tag
+  - Added Giant Bell Peppers, cheesecakes and pancake stacks to Farmer's Delight's `mineable/knife` tag
+  - Added Giant Bell Peppers to the `minecraft:sword_efficient` and `minecraft:enderman_holdable` tags
+  - Added Rice Roll Royale and the Bell Pepper Medleys to the `minecraft:mineable/axe` tag
 
 ### Changes
 - Drinking coffee now counts as rest, so it keeps Phantoms away

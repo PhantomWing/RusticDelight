@@ -1,0 +1,10 @@
+{
+  "parent": "farmersdelight:block/template_pie_slice3",
+  "textures": {
+    "particle": "rusticdelight:block/frosted_cheesecake_top",
+    "bottom": "rusticdelight:block/frosted_cheesecake_bottom",
+    "inner": "rusticdelight:block/frosted_cheesecake_inner",
+    "side": "rusticdelight:block/frosted_cheesecake_side",
+    "top": "rusticdelight:block/frosted_cheesecake_top"
+  }
+}

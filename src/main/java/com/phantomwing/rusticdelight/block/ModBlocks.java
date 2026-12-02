@@ -51,6 +51,7 @@ public class ModBlocks {
     public static final Block SYRUP_CHEESECAKE = registerBlock("syrup_cheesecake", new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), () -> ModItems.SYRUP_CHEESECAKE_SLICE));
     public static final Block CHERRY_BLOSSOM_CHEESECAKE = registerBlock("cherry_blossom_cheesecake", new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), () -> ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE));
     public static final Block COFFEE_CHEESECAKE = registerBlock("coffee_cheesecake", new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), () -> ModItems.COFFEE_CHEESECAKE_SLICE));
+    public static final Block FROSTED_CHEESECAKE = registerBlock("frosted_cheesecake", new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), () -> ModItems.FROSTED_CHEESECAKE_SLICE));
     public static final Block PANCAKES = registerBlock("pancakes", new PancakeBlock(() -> ModItems.PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
     public static final Block HONEY_PANCAKES = registerBlock("honey_pancakes", new PancakeBlock(() -> ModItems.HONEY_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
     public static final Block CHOCOLATE_PANCAKES = registerBlock("chocolate_pancakes", new PancakeBlock(() -> ModItems.CHOCOLATE_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));

@@ -94,6 +94,7 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         dropFoodBlock(ModBlocks.SYRUP_CHEESECAKE, PieBlock.BITES);
         dropFoodBlock(ModBlocks.CHERRY_BLOSSOM_CHEESECAKE, PieBlock.BITES);
         dropFoodBlock(ModBlocks.COFFEE_CHEESECAKE, PieBlock.BITES);
+        dropFoodBlock(ModBlocks.FROSTED_CHEESECAKE, PieBlock.BITES);
 
         dropPancakeBlock(ModBlocks.PANCAKES, ModItems.PANCAKE);
         dropPancakeBlock(ModBlocks.HONEY_PANCAKES, ModItems.HONEY_PANCAKE);

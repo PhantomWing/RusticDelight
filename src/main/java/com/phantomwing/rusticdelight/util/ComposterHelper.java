@@ -71,14 +71,16 @@ public class ComposterHelper {
             ModItems.CHERRY_BLOSSOM_COOKIE,
             ModItems.SYRUP_CHEESECAKE_SLICE,
             ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE,
-            ModItems.COFFEE_CHEESECAKE_SLICE
+            ModItems.COFFEE_CHEESECAKE_SLICE,
+            ModItems.FROSTED_CHEESECAKE_SLICE
         );
 
         // 100% chance
         registerCompostableItems(1.0f,
             ModItems.SYRUP_CHEESECAKE,
             ModItems.CHERRY_BLOSSOM_CHEESECAKE,
-            ModItems.COFFEE_CHEESECAKE
+            ModItems.COFFEE_CHEESECAKE,
+            ModItems.FROSTED_CHEESECAKE
         );
     }
 }

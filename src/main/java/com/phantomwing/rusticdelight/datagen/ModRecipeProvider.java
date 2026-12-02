@@ -192,6 +192,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         pieRecipes(cherryBlossomOutput, ModItems.CHERRY_BLOSSOM_CHEESECAKE, ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE, Ingredient.of(ModTags.Items.CHERRY_BLOSSOM_INGREDIENTS), "TTT");
         // Unlike the other two cheesecakes this one is part of the coffee family, so it follows its toggle.
         pieRecipes(coffeeOutput, ModItems.COFFEE_CHEESECAKE, ModItems.COFFEE_CHEESECAKE_SLICE, Ingredient.of(ModTags.Items.COFFEE_FOOD_INGREDIENTS), " T ");
+        pieRecipes(output, ModItems.FROSTED_CHEESECAKE, ModItems.FROSTED_CHEESECAKE_SLICE, Ingredient.of(Items.GLOW_BERRIES), "TTT");
 
         // Pancakes
         pancakeRecipes(pancakesAndSyrupOutput, ModItems.PANCAKES, ModItems.PANCAKE, Ingredient.of(ModTags.Items.SYRUP), Ingredient.of(Items.SUGAR));
@@ -485,6 +486,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .build(family(output, RusticDelightConfig.ENABLE_SYRUP_FOODS_ID), itemId(ModItems.SYRUP_CHEESECAKE_SLICE));
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.COFFEE_CHEESECAKE), Ingredient.of(CommonTags.TOOLS_KNIFE), ModItems.COFFEE_CHEESECAKE_SLICE, 4)
                 .build(coffeeOutput, itemId(ModItems.COFFEE_CHEESECAKE_SLICE));
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.FROSTED_CHEESECAKE), Ingredient.of(CommonTags.TOOLS_KNIFE), ModItems.FROSTED_CHEESECAKE_SLICE, 4)
+                .build(output, itemId(ModItems.FROSTED_CHEESECAKE_SLICE));
 
         // Salvaging
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ItemTags.WOOL), Ingredient.of(ConventionalItemTags.SHEAR_TOOLS), Items.STRING, 2)
