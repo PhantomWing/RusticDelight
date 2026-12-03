@@ -9,7 +9,7 @@
       "settingId": "enable_cherry_blossom_foods"
     }
   ],
-  "type": "minecraft:crafting_shapeless",
+  "type": "rusticdelight:coffee_crafting",
   "category": "misc",
   "ingredients": [
     {

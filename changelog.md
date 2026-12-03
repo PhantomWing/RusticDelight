@@ -12,17 +12,22 @@
   - Added cheesecake slices to the `c:foods/pie` tag, and cheesecakes and pancake stacks to `c:foods/edible_when_placed`
   - Added cheesecakes to Farmer's Delight's `pies` tags, and Rice Roll Royale and the Bell Pepper Medleys to its `feasts` tags
   - Added coffees to Farmer's Delight's `drinks` tag, and cookies, cheesecake slices, Sweet Salad and Fruit Beignet to its `sweets` tag
-  - Added Giant Bell Peppers, cheesecakes and pancake stacks to Farmer's Delight's `mineable/knife` tag
+  - Added Giant Bell Peppers, cheesecakes, pancake stacks and seed bags to Farmer's Delight's `mineable/knife` tag, and took the seed bags out of its `straw_blocks` tag
   - Added Giant Bell Peppers to the `minecraft:sword_efficient` and `minecraft:enderman_holdable` tags
   - Added Rice Roll Royale and the Bell Pepper Medleys to the `minecraft:mineable/axe` tag
 
 ### Changes
 - Drinking coffee now counts as rest, so it keeps Phantoms away
 - Giant Bell Peppers now drop Bell Pepper Slices the way Melons drop Melon Slices, with more from Fortune
+- Calamari Slices are now eaten faster, like Farmer's Delight's fish slices
+- Cutting Calamari no longer gives Bone Meal
+- Baked Potato Slices, roasted bell peppers, pancakes and pancake stacks can now be composted
+- Coffee Beans now compost as often as Cocoa Beans
 
 ### Fixes
 - Fixed Giant Bell Peppers not dropping themselves when mined with Silk Touch
 - Fixed Mod Menu showing no icon for Rustic Delight
+- Fixed crafting a coffee from another coffee giving back an extra Glass Bottle
 
 
 # 1.7.1

@@ -6,6 +6,7 @@ import com.phantomwing.rusticdelight.event.ModEvents;
 import com.phantomwing.rusticdelight.item.ModItems;
 import com.phantomwing.rusticdelight.itemGroup.ModItemGroups;
 import com.phantomwing.rusticdelight.potion.ModPotions;
+import com.phantomwing.rusticdelight.recipe.ModRecipes;
 import com.phantomwing.rusticdelight.util.ChestLootHelper;
 import com.phantomwing.rusticdelight.util.ComposterHelper;
 import com.phantomwing.rusticdelight.util.EntityLootHelper;
@@ -31,6 +32,7 @@ public class RusticDelight implements ModInitializer {
 
 		// Datapack conditions, so config-gated recipes/loot/advancements can load conditionally.
 		ModConditions.registerModConditions();
+		ModRecipes.registerModRecipes();
 
 		// Items
 		ModItems.registerModItems();

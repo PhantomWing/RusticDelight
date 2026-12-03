@@ -38,11 +38,11 @@ public class FoodValues {
     public static final FoodProperties CALAMARI = (new FoodProperties.Builder())
             .nutrition(2).saturationModifier(0.2F).build();
     public static final FoodProperties CALAMARI_SLICE = (new FoodProperties.Builder())
-            .nutrition(1).saturationModifier(0.1F).build();
+            .nutrition(1).saturationModifier(0.1F).fast().build();
     public static final FoodProperties COOKED_CALAMARI = (new FoodProperties.Builder())
             .nutrition(5).saturationModifier(0.6F).build();
     public static final FoodProperties COOKED_CALAMARI_SLICE = (new FoodProperties.Builder())
-            .nutrition(3).saturationModifier(0.6F).build();
+            .nutrition(3).saturationModifier(0.6F).fast().build();
 
     // Drinks
     public static final FoodProperties COFFEE = (new FoodProperties.Builder())
