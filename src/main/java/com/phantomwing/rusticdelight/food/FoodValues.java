@@ -49,56 +49,47 @@ public class FoodValues {
             .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1800, 0), 1.0f)
             .effect(new MobEffectInstance(MobEffects.DIG_SPEED, 1800, 0), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties MILK_COFFEE = (new FoodProperties.Builder())
             .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 0), 1.0f)
             .effect(new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 0), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties CHOCOLATE_COFFEE = (new FoodProperties.Builder())
             .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 0), 1.0f)
             .effect(new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 0), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties HONEY_COFFEE = (new FoodProperties.Builder())
             .nutrition(6).saturationModifier(0.1F)
             .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 0), 1.0f)
             .effect(new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 0), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties SYRUP_COFFEE = (new FoodProperties.Builder())
             .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1800, 0), 1.0f)
             .effect(new MobEffectInstance(MobEffects.DIG_SPEED, 1800, 0), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties DARK_COFFEE = (new FoodProperties.Builder())
             .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 900, 1), 1.0f)
             .effect(new MobEffectInstance(MobEffects.DIG_SPEED, 900, 1), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties PUMPKIN_COFFEE = (new FoodProperties.Builder())
             .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 0), 1.0f)
             .effect(new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 1), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties CHERRY_BLOSSOM_COFFEE = (new FoodProperties.Builder())
             .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 1), 1.0f)
             .effect(new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 0), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties ICED_COFFEE = (new FoodProperties.Builder())
             .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 3600, 0), 1.0f)
             .effect(new MobEffectInstance(MobEffects.DIG_SPEED, 3600, 0), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
 
     // Sweets
