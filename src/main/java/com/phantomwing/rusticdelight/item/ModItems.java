@@ -143,6 +143,8 @@ public class ModItems {
             bottleItem().food(FoodValues.COFFEE), false), ItemFamily.COFFEE);
     public static final Item DARK_COFFEE = registerWithTab("dark_coffee", new CoffeeItem(
             bottleItem().food(FoodValues.DARK_COFFEE), false), ItemFamily.COFFEE);
+    public static final Item ICED_COFFEE = registerWithTab("iced_coffee", new CoffeeItem(
+            bottleItem().food(FoodValues.ICED_COFFEE), false), ItemFamily.COFFEE);
     public static final Item MILK_COFFEE = registerWithTab("milk_coffee", new MilkCoffeeItem(
             bottleItem().food(FoodValues.MILK_COFFEE)), ItemFamily.COFFEE);
 
@@ -156,8 +158,6 @@ public class ModItems {
             bottleItem().food(FoodValues.PUMPKIN_COFFEE)), ItemFamily.COFFEE);
     public static final Item CHERRY_BLOSSOM_COFFEE = registerWithTab("cherry_blossom_coffee", new MilkCoffeeItem(
             bottleItem().food(FoodValues.CHERRY_BLOSSOM_COFFEE)), ItemFamily.COFFEE, ItemFamily.CHERRY_BLOSSOM_FOODS);
-    public static final Item ICED_COFFEE = registerWithTab("iced_coffee", new CoffeeItem(
-            bottleItem().food(FoodValues.ICED_COFFEE), false), ItemFamily.COFFEE);
 
     // Cooking products
     public static final Item COOKING_OIL = registerWithTab("cooking_oil", new DrinkableItem(
