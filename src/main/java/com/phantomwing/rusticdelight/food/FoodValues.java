@@ -94,11 +94,9 @@ public class FoodValues {
             .alwaysEdible()
             .fast()
             .build();
-    // Short on purpose: vanilla's 3 minute Fire Resistance potion takes Magma Cream, this a snowball.
     public static final FoodProperties ICED_COFFEE = (new FoodProperties.Builder())
-            .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1800, 0), 1.0f)
-            .effect(new MobEffectInstance(MobEffects.DIG_SPEED, 1800, 0), 1.0f)
-            .effect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0), 1.0f)
+            .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 3600, 0), 1.0f)
+            .effect(new MobEffectInstance(MobEffects.DIG_SPEED, 3600, 0), 1.0f)
             .alwaysEdible()
             .fast()
             .build();

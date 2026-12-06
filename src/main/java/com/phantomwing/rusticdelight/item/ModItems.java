@@ -4,6 +4,7 @@ import com.phantomwing.rusticdelight.RusticDelight;
 import com.phantomwing.rusticdelight.block.ModBlocks;
 import com.phantomwing.rusticdelight.item.custom.ChocolateCoffeeItem;
 import com.phantomwing.rusticdelight.item.custom.CoffeeItem;
+import com.phantomwing.rusticdelight.item.custom.IcedCoffeeItem;
 import com.phantomwing.rusticdelight.item.custom.MilkCoffeeItem;
 import com.phantomwing.rusticdelight.food.FoodValues;
 import com.google.common.collect.Maps;
@@ -143,8 +144,8 @@ public class ModItems {
             bottleItem().food(FoodValues.COFFEE), false), ItemFamily.COFFEE);
     public static final Item DARK_COFFEE = registerWithTab("dark_coffee", new CoffeeItem(
             bottleItem().food(FoodValues.DARK_COFFEE), false), ItemFamily.COFFEE);
-    public static final Item ICED_COFFEE = registerWithTab("iced_coffee", new CoffeeItem(
-            bottleItem().food(FoodValues.ICED_COFFEE), false), ItemFamily.COFFEE);
+    public static final Item ICED_COFFEE = registerWithTab("iced_coffee", new IcedCoffeeItem(
+            bottleItem().food(FoodValues.ICED_COFFEE)), ItemFamily.COFFEE);
     public static final Item MILK_COFFEE = registerWithTab("milk_coffee", new MilkCoffeeItem(
             bottleItem().food(FoodValues.MILK_COFFEE)), ItemFamily.COFFEE);
 
