@@ -15,6 +15,7 @@
   - Added Giant Bell Peppers, cheesecakes, pancake stacks and seed bags to Farmer's Delight's `mineable/knife` tag, and took the seed bags out of its `straw_blocks` tag
   - Added Giant Bell Peppers to the `minecraft:sword_efficient` and `minecraft:enderman_holdable` tags
   - Added Rice Roll Royale and the Bell Pepper Medleys to the `minecraft:mineable/axe` tag
+  - Added names for the item tags that had none, shown in recipe viewers
 
 ### Changes
 - Drinking coffee now counts as rest, so it keeps Phantoms away
