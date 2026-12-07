@@ -20,10 +20,10 @@
       "item": "minecraft:sugar"
     },
     {
-      "item": "minecraft:glow_berries"
+      "tag": "rusticdelight:ice_ingredients"
     },
     {
-      "item": "minecraft:glow_berries"
+      "tag": "rusticdelight:ice_ingredients"
     },
     {
       "tag": "c:drinks/milk"

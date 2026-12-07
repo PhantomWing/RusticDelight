@@ -241,7 +241,7 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         );
         getOrCreateTagBuilder(vectorwing.farmersdelight.common.tag.ModTags.Items.SWEETS)
                 .add(CHEESECAKE_SLICES)
-                .add(ModItems.CHERRY_BLOSSOM_COOKIE, ModItems.COFFEE_COOKIE, ModItems.SYRUP_COOKIE,
+                .add(ModItems.CHERRY_BLOSSOM_COOKIE, ModItems.COFFEE_COOKIE, ModItems.SYRUP_COOKIE, ModItems.FROSTED_COOKIE,
                         ModItems.SWEET_SALAD, ModItems.FRUIT_BEIGNET);
         getOrCreateTagBuilder(vectorwing.farmersdelight.common.tag.ModTags.Items.DRINKS).add(
                 ModItems.COFFEE,
@@ -515,7 +515,8 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         getOrCreateTagBuilder(ConventionalItemTags.COOKIE_FOODS).add(
                 ModItems.CHERRY_BLOSSOM_COOKIE,
                 ModItems.COFFEE_COOKIE,
-                ModItems.SYRUP_COOKIE
+                ModItems.SYRUP_COOKIE,
+                ModItems.FROSTED_COOKIE
         );
 
         getOrCreateTagBuilder(ConventionalItemTags.GOLDEN_FOODS).add(

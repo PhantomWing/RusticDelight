@@ -99,6 +99,7 @@ public class ComposterHelper {
             ModItems.COFFEE_COOKIE,
             ModItems.SYRUP_COOKIE,
             ModItems.CHERRY_BLOSSOM_COOKIE,
+            ModItems.FROSTED_COOKIE,
             ModItems.SYRUP_CHEESECAKE_SLICE,
             ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE,
             ModItems.COFFEE_CHEESECAKE_SLICE,

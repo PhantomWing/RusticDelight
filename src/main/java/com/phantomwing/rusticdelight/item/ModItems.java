@@ -241,6 +241,8 @@ public class ModItems {
             baseItem().food(vectorwing.farmersdelight.common.FoodValues.COOKIES)), ItemFamily.CHERRY_BLOSSOM_FOODS);
     public static final Item COFFEE_COOKIE = registerWithTab("coffee_cookie", new Item(
             baseItem().food(vectorwing.farmersdelight.common.FoodValues.COOKIES)), ItemFamily.COFFEE);
+    public static final Item FROSTED_COOKIE = registerWithTab("frosted_cookie", new Item(
+            baseItem().food(vectorwing.farmersdelight.common.FoodValues.COOKIES)));
 
     // Sweets
     public static final Item SYRUP_SANDWICH = registerWithTab("syrup_sandwich", new Item(

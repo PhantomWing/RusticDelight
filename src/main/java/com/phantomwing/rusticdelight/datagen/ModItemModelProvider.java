@@ -116,6 +116,7 @@ public class ModItemModelProvider {
         simpleItem(g, ModItems.ICED_COFFEE);
         simpleItem(g, ModItems.SYRUP_COOKIE);
         simpleItem(g, ModItems.COFFEE_COOKIE);
+        simpleItem(g, ModItems.FROSTED_COOKIE);
         simpleItem(g, ModItems.SYRUP_SANDWICH);
         simpleItem(g, ModItems.SYRUP_CHEESECAKE);
         simpleItem(g, ModItems.SYRUP_CHEESECAKE_SLICE);

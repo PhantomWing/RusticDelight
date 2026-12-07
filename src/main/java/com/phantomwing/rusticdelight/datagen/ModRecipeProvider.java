@@ -190,13 +190,19 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .requires(Items.WHEAT)
                 .unlockedBy(getHasName(ModItems.SYRUP), has(ModItems.SYRUP))
                 .save(syrupOutput);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.FROSTED_COOKIE, 8)
+                .requires(ModTags.Items.ICE_INGREDIENTS)
+                .requires(Items.WHEAT)
+                .requires(Items.WHEAT)
+                .unlockedBy("has_ice_ingredients", has(ModTags.Items.ICE_INGREDIENTS))
+                .save(output);
 
         // Pies
         pieRecipes(syrupOutput, ModItems.SYRUP_CHEESECAKE, ModItems.SYRUP_CHEESECAKE_SLICE, Ingredient.of(ModTags.Items.SYRUP), " T ");
         pieRecipes(cherryBlossomOutput, ModItems.CHERRY_BLOSSOM_CHEESECAKE, ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE, Ingredient.of(ModTags.Items.CHERRY_BLOSSOM_INGREDIENTS), "TTT");
         // Unlike the other two cheesecakes this one is part of the coffee family, so it follows its toggle.
         pieRecipes(coffeeOutput, ModItems.COFFEE_CHEESECAKE, ModItems.COFFEE_CHEESECAKE_SLICE, Ingredient.of(ModTags.Items.COFFEE_FOOD_INGREDIENTS), " T ");
-        pieRecipes(output, ModItems.FROSTED_CHEESECAKE, ModItems.FROSTED_CHEESECAKE_SLICE, Ingredient.of(Items.GLOW_BERRIES), "TTT");
+        pieRecipes(output, ModItems.FROSTED_CHEESECAKE, ModItems.FROSTED_CHEESECAKE_SLICE, Ingredient.of(ModTags.Items.ICE_INGREDIENTS), "TTT");
 
         // Pancakes
         pancakeRecipes(pancakesAndSyrupOutput, ModItems.PANCAKES, ModItems.PANCAKE, Ingredient.of(ModTags.Items.SYRUP), Ingredient.of(Items.SUGAR));
@@ -208,8 +214,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         pancakeRecipes(pancakesAndSyrupOutput, ModItems.PUMPKIN_PANCAKES, ModItems.PUMPKIN_PANCAKE, Ingredient.of(ModTags.Items.SYRUP), Ingredient.of(vectorwing.farmersdelight.common.registry.ModItems.PUMPKIN_SLICE.get()));
         // Milk on top for the crema, roasted beans through the batter.
         pancakeRecipes(coffeePancakesOutput, ModItems.COFFEE_PANCAKES, ModItems.COFFEE_PANCAKE, Ingredient.of(CommonTags.DRINKS_MILK), Ingredient.of(ModTags.Items.COFFEE_INGREDIENTS));
-        // Sugar frosting on top, glow berries through the batter.
-        pancakeRecipes(pancakesOutput, ModItems.FROSTED_PANCAKES, ModItems.FROSTED_PANCAKE, Ingredient.of(Items.SUGAR), Ingredient.of(Items.GLOW_BERRIES), Ingredient.of(CommonTags.DRINKS_MILK));
+        // Sugar frosting on top, ice through the batter.
+        pancakeRecipes(pancakesOutput, ModItems.FROSTED_PANCAKES, ModItems.FROSTED_PANCAKE, Ingredient.of(Items.SUGAR), Ingredient.of(ModTags.Items.ICE_INGREDIENTS), Ingredient.of(CommonTags.DRINKS_MILK));
 
         // Cotton
         oneToOne(cottonOutput, RecipeCategory.MISC, ModItems.COTTON_BOLL, Items.STRING, 1);
