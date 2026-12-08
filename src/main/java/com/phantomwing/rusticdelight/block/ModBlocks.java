@@ -51,7 +51,7 @@ public class ModBlocks {
     public static final Block SYRUP_CHEESECAKE = registerBlock("syrup_cheesecake", new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), () -> ModItems.SYRUP_CHEESECAKE_SLICE));
     public static final Block CHERRY_BLOSSOM_CHEESECAKE = registerBlock("cherry_blossom_cheesecake", new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), () -> ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE));
     public static final Block COFFEE_CHEESECAKE = registerBlock("coffee_cheesecake", new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), () -> ModItems.COFFEE_CHEESECAKE_SLICE));
-    public static final Block FROSTED_CHEESECAKE = registerBlock("frosted_cheesecake", new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), () -> ModItems.FROSTED_CHEESECAKE_SLICE));
+    public static final Block FROZEN_CHEESECAKE = registerBlock("frozen_cheesecake", new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), () -> ModItems.FROZEN_CHEESECAKE_SLICE));
     public static final Block PANCAKES = registerBlock("pancakes", new PancakeBlock(() -> ModItems.PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
     public static final Block HONEY_PANCAKES = registerBlock("honey_pancakes", new PancakeBlock(() -> ModItems.HONEY_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
     public static final Block CHOCOLATE_PANCAKES = registerBlock("chocolate_pancakes", new PancakeBlock(() -> ModItems.CHOCOLATE_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
@@ -59,7 +59,7 @@ public class ModBlocks {
     public static final Block VEGETABLE_PANCAKES = registerBlock("vegetable_pancakes", new PancakeBlock(() -> ModItems.VEGETABLE_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
     public static final Block PUMPKIN_PANCAKES = registerBlock("pumpkin_pancakes", new PancakeBlock(() -> ModItems.PUMPKIN_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
     public static final Block COFFEE_PANCAKES = registerBlock("coffee_pancakes", new PancakeBlock(() -> ModItems.COFFEE_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
-    public static final Block FROSTED_PANCAKES = registerBlock("frosted_pancakes", new PancakeBlock(() -> ModItems.FROSTED_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
+    public static final Block FROZEN_PANCAKES = registerBlock("frozen_pancakes", new PancakeBlock(() -> ModItems.FROZEN_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
 
     // Feasts
     public static final Block RICE_ROLL_ROYALE = registerBlock("rice_roll_royale", new RiceRollRoyaleBlock(Block.Properties.ofFullCopy(Blocks.CAKE)));

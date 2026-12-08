@@ -1,6 +1,0 @@
-{
-  "parent": "brewinandchewin:block/coaster_cookie",
-  "textures": {
-    "cookie": "rusticdelight:block/coaster/frosted_cookie"
-  }
-}

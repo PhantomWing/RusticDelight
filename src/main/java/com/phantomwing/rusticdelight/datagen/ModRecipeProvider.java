@@ -190,7 +190,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .requires(Items.WHEAT)
                 .unlockedBy(getHasName(ModItems.SYRUP), has(ModItems.SYRUP))
                 .save(syrupOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.FROSTED_COOKIE, 8)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.FROZEN_COOKIE, 8)
                 .requires(ModTags.Items.ICE_INGREDIENTS)
                 .requires(Items.WHEAT)
                 .requires(Items.WHEAT)
@@ -202,7 +202,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         pieRecipes(cherryBlossomOutput, ModItems.CHERRY_BLOSSOM_CHEESECAKE, ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE, Ingredient.of(ModTags.Items.CHERRY_BLOSSOM_INGREDIENTS), "TTT");
         // Unlike the other two cheesecakes this one is part of the coffee family, so it follows its toggle.
         pieRecipes(coffeeOutput, ModItems.COFFEE_CHEESECAKE, ModItems.COFFEE_CHEESECAKE_SLICE, Ingredient.of(ModTags.Items.COFFEE_FOOD_INGREDIENTS), " T ");
-        pieRecipes(output, ModItems.FROSTED_CHEESECAKE, ModItems.FROSTED_CHEESECAKE_SLICE, Ingredient.of(ModTags.Items.ICE_INGREDIENTS), "TTT");
+        pieRecipes(output, ModItems.FROZEN_CHEESECAKE, ModItems.FROZEN_CHEESECAKE_SLICE, Ingredient.of(ModTags.Items.ICE_INGREDIENTS), "TTT");
 
         // Pancakes
         pancakeRecipes(pancakesAndSyrupOutput, ModItems.PANCAKES, ModItems.PANCAKE, Ingredient.of(ModTags.Items.SYRUP), Ingredient.of(Items.SUGAR));
@@ -215,7 +215,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         // Milk on top for the crema, roasted beans through the batter.
         pancakeRecipes(coffeePancakesOutput, ModItems.COFFEE_PANCAKES, ModItems.COFFEE_PANCAKE, Ingredient.of(CommonTags.DRINKS_MILK), Ingredient.of(ModTags.Items.COFFEE_INGREDIENTS));
         // Sugar frosting on top, ice through the batter.
-        pancakeRecipes(pancakesOutput, ModItems.FROSTED_PANCAKES, ModItems.FROSTED_PANCAKE, Ingredient.of(Items.SUGAR), Ingredient.of(ModTags.Items.ICE_INGREDIENTS), Ingredient.of(CommonTags.DRINKS_MILK));
+        pancakeRecipes(pancakesOutput, ModItems.FROZEN_PANCAKES, ModItems.FROZEN_PANCAKE, Ingredient.of(Items.SUGAR), Ingredient.of(ModTags.Items.ICE_INGREDIENTS), Ingredient.of(CommonTags.DRINKS_MILK));
 
         // Cotton
         oneToOne(cottonOutput, RecipeCategory.MISC, ModItems.COTTON_BOLL, Items.STRING, 1);
@@ -500,8 +500,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .build(family(output, RusticDelightConfig.ENABLE_SYRUP_FOODS_ID), itemId(ModItems.SYRUP_CHEESECAKE_SLICE));
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.COFFEE_CHEESECAKE), Ingredient.of(CommonTags.TOOLS_KNIFE), ModItems.COFFEE_CHEESECAKE_SLICE, 4)
                 .build(coffeeOutput, itemId(ModItems.COFFEE_CHEESECAKE_SLICE));
-        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.FROSTED_CHEESECAKE), Ingredient.of(CommonTags.TOOLS_KNIFE), ModItems.FROSTED_CHEESECAKE_SLICE, 4)
-                .build(output, itemId(ModItems.FROSTED_CHEESECAKE_SLICE));
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.FROZEN_CHEESECAKE), Ingredient.of(CommonTags.TOOLS_KNIFE), ModItems.FROZEN_CHEESECAKE_SLICE, 4)
+                .build(output, itemId(ModItems.FROZEN_CHEESECAKE_SLICE));
 
         // Salvaging
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ItemTags.WOOL), Ingredient.of(ConventionalItemTags.SHEAR_TOOLS), Items.STRING, 2)

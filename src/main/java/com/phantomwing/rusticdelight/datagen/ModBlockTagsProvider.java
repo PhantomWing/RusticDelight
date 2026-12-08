@@ -21,7 +21,7 @@ public class ModBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
             ModBlocks.BELL_PEPPER_BLUE_BLOCK, ModBlocks.BELL_PEPPER_PURPLE_BLOCK, ModBlocks.BELL_PEPPER_BLACK_BLOCK
     };
     private static final Block[] CHEESECAKES = {
-            ModBlocks.SYRUP_CHEESECAKE, ModBlocks.CHERRY_BLOSSOM_CHEESECAKE, ModBlocks.COFFEE_CHEESECAKE, ModBlocks.FROSTED_CHEESECAKE
+            ModBlocks.SYRUP_CHEESECAKE, ModBlocks.CHERRY_BLOSSOM_CHEESECAKE, ModBlocks.COFFEE_CHEESECAKE, ModBlocks.FROZEN_CHEESECAKE
     };
 
     public ModBlockTagsProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
@@ -45,7 +45,7 @@ public class ModBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
                 ModBlocks.VEGETABLE_PANCAKES,
                 ModBlocks.PUMPKIN_PANCAKES,
                 ModBlocks.COFFEE_PANCAKES,
-                ModBlocks.FROSTED_PANCAKES
+                ModBlocks.FROZEN_PANCAKES
         );
     }
 

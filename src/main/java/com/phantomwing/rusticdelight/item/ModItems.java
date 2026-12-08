@@ -230,9 +230,9 @@ public class ModItems {
     public static final Item COFFEE_CHEESECAKE_SLICE = registerWithTab("coffee_cheesecake_slice", new ConsumableItem(
             baseItem().food(FoodValues.COFFEE_CHEESECAKE_SLICE)), ItemFamily.COFFEE);
 
-    public static final Item FROSTED_CHEESECAKE = registerPlaceableBlockWithTab(ModBlocks.FROSTED_CHEESECAKE, baseItem());
-    public static final Item FROSTED_CHEESECAKE_SLICE = registerWithTab("frosted_cheesecake_slice", new ConsumableItem(
-            baseItem().food(FoodValues.FROSTED_CHEESECAKE_SLICE)));
+    public static final Item FROZEN_CHEESECAKE = registerPlaceableBlockWithTab(ModBlocks.FROZEN_CHEESECAKE, baseItem());
+    public static final Item FROZEN_CHEESECAKE_SLICE = registerWithTab("frozen_cheesecake_slice", new ConsumableItem(
+            baseItem().food(FoodValues.FROZEN_CHEESECAKE_SLICE)));
 
     // Cookies
     public static final Item SYRUP_COOKIE = registerWithTab("syrup_cookie", new Item(
@@ -241,7 +241,7 @@ public class ModItems {
             baseItem().food(vectorwing.farmersdelight.common.FoodValues.COOKIES)), ItemFamily.CHERRY_BLOSSOM_FOODS);
     public static final Item COFFEE_COOKIE = registerWithTab("coffee_cookie", new Item(
             baseItem().food(vectorwing.farmersdelight.common.FoodValues.COOKIES)), ItemFamily.COFFEE);
-    public static final Item FROSTED_COOKIE = registerWithTab("frosted_cookie", new Item(
+    public static final Item FROZEN_COOKIE = registerWithTab("frozen_cookie", new Item(
             baseItem().food(vectorwing.farmersdelight.common.FoodValues.COOKIES)));
 
     // Sweets
@@ -272,9 +272,9 @@ public class ModItems {
     public static final Item COFFEE_PANCAKES = registerPlaceableBlockWithTab(ModBlocks.COFFEE_PANCAKES, bowlItem(), ItemFamily.PANCAKES, ItemFamily.COFFEE);
     public static final Item COFFEE_PANCAKE = registerWithTab("coffee_pancake", new ConsumableItem(
             baseItem().food(FoodValues.COFFEE_PANCAKE), true), ItemFamily.PANCAKES, ItemFamily.COFFEE);
-    public static final Item FROSTED_PANCAKES = registerPlaceableBlockWithTab(ModBlocks.FROSTED_PANCAKES, bowlItem(), ItemFamily.PANCAKES);
-    public static final Item FROSTED_PANCAKE = registerWithTab("frosted_pancake", new ConsumableItem(
-            baseItem().food(FoodValues.FROSTED_PANCAKE), true), ItemFamily.PANCAKES);
+    public static final Item FROZEN_PANCAKES = registerPlaceableBlockWithTab(ModBlocks.FROZEN_PANCAKES, bowlItem(), ItemFamily.PANCAKES);
+    public static final Item FROZEN_PANCAKE = registerWithTab("frozen_pancake", new ConsumableItem(
+            baseItem().food(FoodValues.FROZEN_PANCAKE), true), ItemFamily.PANCAKES);
 
     // Salads
     public static final Item POTATO_SALAD = registerWithTab("potato_salad", new ConsumableItem(

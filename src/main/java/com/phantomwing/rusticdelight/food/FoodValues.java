@@ -115,7 +115,7 @@ public class FoodValues {
     public static final FoodProperties PUMPKIN_PANCAKE = (new FoodProperties.Builder())
             .nutrition(4).saturationModifier(0.6F)
             .effect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 600, 0, false, false), 1.0F).build();
-    public static final FoodProperties FROSTED_PANCAKE = (new FoodProperties.Builder())
+    public static final FoodProperties FROZEN_PANCAKE = (new FoodProperties.Builder())
             .nutrition(4).saturationModifier(0.6F)
             .effect(new MobEffectInstance(MobEffects.NIGHT_VISION, 900, 0, false, false), 1.0F).build();
     // Carries the coffee family's Haste rather than a pancake effect.
@@ -127,8 +127,8 @@ public class FoodValues {
             .nutrition(3).saturationModifier(0.3F).fast()
             .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0, false, false), 1.0F)
             .effect(new MobEffectInstance(MobEffects.DIG_SPEED, 600, 0, false, false), 1.0F).build();
-    // Farmer's Delight's PIE_SLICE, plus the Night Vision of the other frosted food.
-    public static final FoodProperties FROSTED_CHEESECAKE_SLICE = (new FoodProperties.Builder())
+    // Farmer's Delight's PIE_SLICE, plus the Night Vision of the other frozen food.
+    public static final FoodProperties FROZEN_CHEESECAKE_SLICE = (new FoodProperties.Builder())
             .nutrition(3).saturationModifier(0.3F).fast()
             .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0, false, false), 1.0F)
             .effect(new MobEffectInstance(MobEffects.NIGHT_VISION, 600, 0, false, false), 1.0F).build();

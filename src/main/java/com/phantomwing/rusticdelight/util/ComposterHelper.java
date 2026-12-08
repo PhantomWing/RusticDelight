@@ -95,15 +95,15 @@ public class ComposterHelper {
             ModItems.VEGETABLE_PANCAKE,
             ModItems.PUMPKIN_PANCAKE,
             ModItems.COFFEE_PANCAKE,
-            ModItems.FROSTED_PANCAKE,
+            ModItems.FROZEN_PANCAKE,
             ModItems.COFFEE_COOKIE,
             ModItems.SYRUP_COOKIE,
             ModItems.CHERRY_BLOSSOM_COOKIE,
-            ModItems.FROSTED_COOKIE,
+            ModItems.FROZEN_COOKIE,
             ModItems.SYRUP_CHEESECAKE_SLICE,
             ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE,
             ModItems.COFFEE_CHEESECAKE_SLICE,
-            ModItems.FROSTED_CHEESECAKE_SLICE
+            ModItems.FROZEN_CHEESECAKE_SLICE
         );
 
         // 100% chance
@@ -111,7 +111,7 @@ public class ComposterHelper {
             ModItems.SYRUP_CHEESECAKE,
             ModItems.CHERRY_BLOSSOM_CHEESECAKE,
             ModItems.COFFEE_CHEESECAKE,
-            ModItems.FROSTED_CHEESECAKE,
+            ModItems.FROZEN_CHEESECAKE,
             // As vanilla's Cake
             ModItems.PANCAKES,
             ModItems.HONEY_PANCAKES,
@@ -120,7 +120,7 @@ public class ComposterHelper {
             ModItems.VEGETABLE_PANCAKES,
             ModItems.PUMPKIN_PANCAKES,
             ModItems.COFFEE_PANCAKES,
-            ModItems.FROSTED_PANCAKES
+            ModItems.FROZEN_PANCAKES
         );
     }
 }

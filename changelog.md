@@ -1,9 +1,9 @@
 # 1.8.0
 ### Additions
-- Added Frosted Pancakes
+- Added Frozen Pancakes
 - Added Iced Coffee, made from Coffee and a Snowball or Ice, drunk twice as fast as other coffees and lasting 3 minutes
-- Added Frosted Cheesecake and Slice of Frosted Cheesecake
-- Added Frosted Cookie
+- Added Frozen Cheesecake and Slice of Frozen Cheesecake
+- Added Frozen Cookie
 - Added 3D models for the new items (requires Brewin' and Chewin' coaster)
 - Updated tags for better compatibility with vanilla and other mods
   - Added Rustic Delight's foods to the `c:foods` tag

@@ -94,7 +94,7 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         dropFoodBlock(ModBlocks.SYRUP_CHEESECAKE, PieBlock.BITES);
         dropFoodBlock(ModBlocks.CHERRY_BLOSSOM_CHEESECAKE, PieBlock.BITES);
         dropFoodBlock(ModBlocks.COFFEE_CHEESECAKE, PieBlock.BITES);
-        dropFoodBlock(ModBlocks.FROSTED_CHEESECAKE, PieBlock.BITES);
+        dropFoodBlock(ModBlocks.FROZEN_CHEESECAKE, PieBlock.BITES);
 
         dropPancakeBlock(ModBlocks.PANCAKES, ModItems.PANCAKE);
         dropPancakeBlock(ModBlocks.HONEY_PANCAKES, ModItems.HONEY_PANCAKE);
@@ -103,7 +103,7 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         dropPancakeBlock(ModBlocks.VEGETABLE_PANCAKES, ModItems.VEGETABLE_PANCAKE);
         dropPancakeBlock(ModBlocks.PUMPKIN_PANCAKES, ModItems.PUMPKIN_PANCAKE);
         dropPancakeBlock(ModBlocks.COFFEE_PANCAKES, ModItems.COFFEE_PANCAKE);
-        dropPancakeBlock(ModBlocks.FROSTED_PANCAKES, ModItems.FROSTED_PANCAKE);
+        dropPancakeBlock(ModBlocks.FROZEN_PANCAKES, ModItems.FROZEN_PANCAKE);
 
         dropFoodBlock(ModBlocks.RICE_ROLL_ROYALE, RiceRollRoyaleBlock.ROLL_SERVINGS, RiceRollRoyaleBlock.MAX_SERVINGS, Items.BOWL);
         dropFoodBlock(ModBlocks.BELL_PEPPER_MEDLEY, BellPepperMedleyBlock.MEDLEY_SERVINGS, BellPepperMedleyBlock.MAX_SERVINGS, Items.BOWL);

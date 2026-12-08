@@ -18,11 +18,11 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
     private static final Item[] CHEESECAKES = {
-            ModItems.SYRUP_CHEESECAKE, ModItems.CHERRY_BLOSSOM_CHEESECAKE, ModItems.COFFEE_CHEESECAKE, ModItems.FROSTED_CHEESECAKE
+            ModItems.SYRUP_CHEESECAKE, ModItems.CHERRY_BLOSSOM_CHEESECAKE, ModItems.COFFEE_CHEESECAKE, ModItems.FROZEN_CHEESECAKE
     };
     private static final Item[] CHEESECAKE_SLICES = {
             ModItems.SYRUP_CHEESECAKE_SLICE, ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE, ModItems.COFFEE_CHEESECAKE_SLICE,
-            ModItems.FROSTED_CHEESECAKE_SLICE
+            ModItems.FROZEN_CHEESECAKE_SLICE
     };
 
     public ModItemTagsProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
@@ -47,7 +47,7 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
                 ModItems.VEGETABLE_PANCAKES,
                 ModItems.PUMPKIN_PANCAKES,
                 ModItems.COFFEE_PANCAKES,
-                ModItems.FROSTED_PANCAKES
+                ModItems.FROZEN_PANCAKES
         );
 
         // Cooking oil
@@ -222,7 +222,7 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
             ModItems.CHERRY_BLOSSOM_CHEESECAKE,
             ModItems.SYRUP_CHEESECAKE,
             ModItems.COFFEE_CHEESECAKE,
-            ModItems.FROSTED_CHEESECAKE
+            ModItems.FROZEN_CHEESECAKE
         );
 
         // Farmer's Delight
@@ -241,7 +241,7 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         );
         getOrCreateTagBuilder(vectorwing.farmersdelight.common.tag.ModTags.Items.SWEETS)
                 .add(CHEESECAKE_SLICES)
-                .add(ModItems.CHERRY_BLOSSOM_COOKIE, ModItems.COFFEE_COOKIE, ModItems.SYRUP_COOKIE, ModItems.FROSTED_COOKIE,
+                .add(ModItems.CHERRY_BLOSSOM_COOKIE, ModItems.COFFEE_COOKIE, ModItems.SYRUP_COOKIE, ModItems.FROZEN_COOKIE,
                         ModItems.SWEET_SALAD, ModItems.FRUIT_BEIGNET);
         getOrCreateTagBuilder(vectorwing.farmersdelight.common.tag.ModTags.Items.DRINKS).add(
                 ModItems.COFFEE,
@@ -516,7 +516,7 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
                 ModItems.CHERRY_BLOSSOM_COOKIE,
                 ModItems.COFFEE_COOKIE,
                 ModItems.SYRUP_COOKIE,
-                ModItems.FROSTED_COOKIE
+                ModItems.FROZEN_COOKIE
         );
 
         getOrCreateTagBuilder(ConventionalItemTags.GOLDEN_FOODS).add(
@@ -592,7 +592,7 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
                 ModItems.VEGETABLE_PANCAKE,
                 ModItems.PUMPKIN_PANCAKE,
                 ModItems.COFFEE_PANCAKE,
-                ModItems.FROSTED_PANCAKE
+                ModItems.FROZEN_PANCAKE
         );
 
         getOrCreateTagBuilder(ConventionalItemTags.DRINKS).add(
