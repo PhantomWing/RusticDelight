@@ -1,24 +1,27 @@
 package com.phantomwing.rusticdelight.util;
 
 import com.phantomwing.rusticdelight.item.ModItems;
+import net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients;
 import net.minecraft.entity.passive.*;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemConvertible;
 import net.minecraft.recipe.Ingredient;
 
-import java.util.Arrays;
 import java.util.Collections;
-import java.util.stream.Stream;
 
 public class AnimalFoodHelper {
+    // Joins the animal's own ingredient rather than copying its items: tags are still empty at startup, so a copy of
+    // one another mod made from a tag (Tide's cat food) kept nothing, and cats took Calamari alone.
+    private static Ingredient withFood(Ingredient food, ItemConvertible... items) {
+        return DefaultCustomIngredients.any(food, Ingredient.ofItems(items));
+    }
+
     private static void registerChickenFood(ItemConvertible... items) {
-        Ingredient newFood = Ingredient.ofItems(items);
-        ChickenEntity.BREEDING_INGREDIENT = Ingredient.ofStacks(Stream.concat(Arrays.stream(ChickenEntity.BREEDING_INGREDIENT.getMatchingStacks()), Arrays.stream(newFood.getMatchingStacks())));
+        ChickenEntity.BREEDING_INGREDIENT = withFood(ChickenEntity.BREEDING_INGREDIENT, items);
     }
 
     private static void registerPigFood(ItemConvertible... items) {
-        Ingredient newFood = Ingredient.ofItems(items);
-        PigEntity.BREEDING_INGREDIENT = Ingredient.ofStacks(Stream.concat(Arrays.stream(PigEntity.BREEDING_INGREDIENT.getMatchingStacks()), Arrays.stream(newFood.getMatchingStacks())));
+        PigEntity.BREEDING_INGREDIENT = withFood(PigEntity.BREEDING_INGREDIENT, items);
     }
 
     private static void registerParrotFood(Item... items) {
@@ -26,9 +29,8 @@ public class AnimalFoodHelper {
     }
 
     private static void registerCatFood(Item... items) {
-        Ingredient newFood = Ingredient.ofItems(items);
-        CatEntity.TAMING_INGREDIENT = Ingredient.ofStacks(Stream.concat(Arrays.stream(CatEntity.TAMING_INGREDIENT.getMatchingStacks()), Arrays.stream(newFood.getMatchingStacks())));
-        OcelotEntity.TAMING_INGREDIENT = Ingredient.ofStacks(Stream.concat(Arrays.stream(OcelotEntity.TAMING_INGREDIENT.getMatchingStacks()), Arrays.stream(newFood.getMatchingStacks())));
+        CatEntity.TAMING_INGREDIENT = withFood(CatEntity.TAMING_INGREDIENT, items);
+        OcelotEntity.TAMING_INGREDIENT = withFood(OcelotEntity.TAMING_INGREDIENT, items);
     }
 
 
