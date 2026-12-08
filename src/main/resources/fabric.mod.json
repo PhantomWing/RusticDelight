@@ -12,7 +12,7 @@
 		"sources": "https://github.com/PhantomWing/RusticDelight"
 	},
 	"license": "CC0-1.0",
-	"icon": "logo.png",
+	"icon": "assets/rusticdelight/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"fabric-datagen": [

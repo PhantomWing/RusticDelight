@@ -2,6 +2,7 @@
 
 ### Fixes
 - Fixed cats only being tempted and tamed with Calamari when Tide is installed
+- Fixed Mod Menu showing no icon for Rustic Delight
 
 
 # 1.7.0
