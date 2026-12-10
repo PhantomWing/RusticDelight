@@ -12,7 +12,7 @@ jobs:
       matrix:
         # Use these Java versions
         java: [
-          25,    # Current Java LTS (required by Minecraft 26.x and Loom 1.18)
+          25,    # Current Java LTS (required by Minecraft 26.x and Loom 1.19)
         ]
     runs-on: ubuntu-22.04
     steps:

@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version '1.18.2'
+	id 'net.fabricmc.fabric-loom' version '1.19.7'
 	id 'maven-publish'
 	id 'me.modmuss50.mod-publish-plugin' version '2.0.0'
 }
@@ -20,7 +20,7 @@ base {
 loom {
 	accessWidenerPath = file("src/main/resources/rusticdelight.accesswidener")
 
-	// Two JVM arguments from Mojang's 26.3 version manifest that Loom doesn't pass to dev runs (the portal
+	// Two JVM arguments from Mojang's 26.3 and 26.4 version manifests that Loom doesn't pass to dev runs (the portal
 	// adds them to its runs too). Without StackShadowPages=32 the client died natively on Windows in about
 	// 4 of 10 starts while compiling shaders; the export puts LWJGL on its production memory backend.
 	runs {
@@ -94,11 +94,11 @@ dependencies {
 		exclude(group: "net.fabricmc.fabric-api")
 	}
 
-	// JEI / REI — REI has no 26.3 build yet (last: 21.11.814 for 1.21.11).
+	// JEI / REI — REI has no 26.x build yet (last: 21.11.814 for 1.21.11).
 	runtimeOnly("mezz.jei:jei-${jei_minecraft_version}-fabric:${jei_version}")
 	//runtimeOnly("me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}")
 
-	// Appleskin — published against base MC. No 26.3 build yet (last: mc26.2-3.0.10), so this
+	// Appleskin — published against base MC. No 26.4 build yet (last: mc26.3-3.0.10), so this
 	// dev-only runtime dep stays off until one lands.
 	//runtimeOnly("squeek.appleskin:appleskin-fabric:mc${minecraft_min_version}-${appleskin_version}")
 }
@@ -113,12 +113,12 @@ processResources {
 			mod_version          : version,
 			fabric_loader_version: fabric_loader_version,
 			fabric_api_version   : fabric_api_version,
-			// Stripped of the +build suffix for a clean dependency predicate (0.160.7+26.3 -> 0.160.7).
+			// Stripped of the +build suffix for a clean dependency predicate (0.169.2+26.4 -> 0.169.2).
 			fabric_api_dep       : fabric_api_version.replaceAll(/\+.*$/, ''),
 			cloth_config_version : cloth_config_version,
 
-			// FDR declares its version as "26.3-3.6.25+refabricated", which semver reads as version
-			// 26.3 with prerelease 3.6.25, so a bare ">=3.6.25" compares against the 26.3 and admits
+			// FDR declares its version as "26.4-3.6.31+refabricated", which semver reads as version
+			// 26.4 with prerelease 3.6.31, so a bare ">=3.6.31" compares against the 26.4 and admits
 			// every FDR built for this Minecraft version. Match the full coordinate string instead
 			// so the bound actually constrains the Farmer's Delight version.
 			farmersdelight_dep   : "${minecraft_min_version}-${farmersdelight_version}"

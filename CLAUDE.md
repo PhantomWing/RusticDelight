@@ -1,8 +1,8 @@
 @~/Documents/Projects/Minecraft/MinecraftDeveloperPortal/.claude/profiles/fabric-loom.md
 
-# Rustic Delight - `fabric/26.3`
+# Rustic Delight - `fabric/26.4`
 
-**This file describes the `fabric/26.3` line**: Minecraft 26.3, Fabric.
+**This file describes the `fabric/26.4` line**: Minecraft 26.4, Fabric. Migrated from `fabric/26.3` on 2026-12-10.
 Built with Fabric Loom.
 
 It belongs to whichever folder has this branch checked out - the main `RusticDelight` folder or a worktree
@@ -22,7 +22,15 @@ published against the base MC version (`dependency-sources.md`). REI and JEI ava
 
 ## This line
 
-- Java 25, no mappings and no Parchment (Mojang names are the runtime names).
+- Java 25, no mappings and no Parchment (Mojang names are the runtime names). Fabric Loom 1.19.7 on Gradle 9.8.2: Loom 1.17
+  and 1.18 can't set 26.4 up ("NumberFormatException: For input string: \"3-mojang\"", from its LWJGL 3.4.3-mojang),
+  and 1.19 needs Gradle 9.8.
+- Fabric Loader 0.20.1, which Fabric API 0.169 for 26.4 asks for; Farmer's Delight Refabricated 3.6.31 and Cloth Config
+  26.4.162. JEI 32.2.0.2 runs in dev runs; AppleSkin has no 26.4 build yet (2026-12-10) and stays out.
+- Block sounds are a key into 26.4's `block_sound_set` registry (`.sound(BlockSoundSets.WOOD)`), and a pancake taken off
+  or put back plays `SoundEvents.WOOL`'s break and place sounds, a `BlockSoundCollection` of optional holders.
+- `ConfigBooleanCondition`, Fabric's resource condition, tests with a `HolderGetter.Provider` from Fabric API 0.169.
+- Mod Menu's icon is the square `assets/rusticdelight/icon.png` (#76), not the 121x50 `logo.png`, which Mod Menu refuses.
 - Datagen: `runDatagen`. Output: `src/main/generated/resources`, never hand-edited. Pinned to this mod with `modId = mod_id`.
 - No game tests yet. Writing the first one for whatever is ported next is the highest-value test available (`verification.md`).
 - Published with `publishMods` from `build.gradle`, with the `-PpublishDryRun` flag. Uploads are tagged from `supported_minecraft_versions`.
