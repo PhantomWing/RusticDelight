@@ -1,3 +1,9 @@
+# 1.7.3
+
+### Fixes
+- Fixed Mod Menu showing no icon for Rustic Delight
+
+
 # 1.7.2
 ### Additions
 - Added compatibility with Hearth and Harvest: its Syrup Bottle can be used in place of Syrup
