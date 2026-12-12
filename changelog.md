@@ -2,6 +2,7 @@
 
 ### Fixes
 - Fixed smoking recipes cooking twice as fast as vanilla's on Minecraft 26.3
+- Fixed Mod Menu showing no icon for Rustic Delight
 
 
 # 1.7.0
