@@ -25,6 +25,6 @@ published against the base MC version (`dependency-sources.md`). REI and JEI ava
 - **Forge-only line (ForgeGradle) despite the `version/` prefix.**
 - Java 17, Mojang mappings with Parchment.
 - Datagen: `runData`. Output: `src/generated/resources`, never hand-edited.
-- No game tests yet. Writing the first one for whatever is ported next is the highest-value test available (`verification.md`).
+- Game tests in `src/test` (`runGameTestServer`), laid out as Chopper's Delight's 1.20.1 line: `GameTests` lists them, `TestCompat` holds the calls that differ by version. The first checks that content a player turned off is in no creative tab, which JEI and EMI list from.
 - Published with `publishMods` from `build.gradle`, with the `-PpublishDryRun` flag. Uploads are tagged from `supported_minecraft_versions`.
 - Hand-authored access transformer: `src/main/resources/META-INF/accesstransformer.cfg`. A first suspect when a port fails to load.
