@@ -1,3 +1,9 @@
+# 1.5.1
+
+### Fixes
+- Fixed Mod Menu showing no icon for Rustic Delight
+
+
 # 1.5.0
 ### Additions
 - Added configuration options (JSON file)

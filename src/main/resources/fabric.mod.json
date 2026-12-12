@@ -12,7 +12,7 @@
 		"sources": "https://github.com/PhantomWing/RusticDelight"
 	},
 	"license": "MIT",
-	"icon": "logo.png",
+	"icon": "assets/rusticdelight/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
