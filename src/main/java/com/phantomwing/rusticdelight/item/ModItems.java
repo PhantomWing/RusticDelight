@@ -386,6 +386,24 @@ public class ModItems {
         return registerWithTab(block.getId().getPath().replaceFirst(RusticDelight.MOD_ID + ":", ""), () -> new PlaceableItem(block.get(), properties), families);
     }
 
+    /** Whether all of an item's families are turned on, so it shows in the creative tab and the recipe viewers. */
+    public static boolean isEnabled(ItemFamily[] families) {
+        for (ItemFamily family : families) {
+            if (!family.isEnabled()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** The items whose family is turned off in the config. */
+    public static java.util.List<Item> disabledItems() {
+        return CREATIVE_TAB_ITEMS.entrySet().stream()
+                .filter(entry -> !isEnabled(entry.getValue()))
+                .map(entry -> entry.getKey().get())
+                .toList();
+    }
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }
