@@ -5,6 +5,7 @@
 
 ### Fixes
 - Fixed Mod Menu showing no icon for Rustic Delight
+- Fixed rain, snow and lightning falling through crates, bags and bell pepper blocks
 
 
 # 1.7.0
