@@ -84,7 +84,8 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
         // From 26.3 rain, snow and lightning stop only at the blocks in this tag, not at any solid one, and fell
         // through the crates, bags and bell pepper blocks, where vanilla's hay and melons hold them. The pancakes,
-        // cheesecakes and medleys stay out, as vanilla's snow layers do.
+        // cheesecakes, medleys and Rice Roll Royale copy vanilla's cake, which counts as solid however much is eaten,
+        // and go in as the cake does.
         this.blockTag(BlockTags.BLOCKS_MOTION_NO_LEAVES).add(
                 ModBlocks.COTTON_BOLL_CRATE,
                 ModBlocks.BELL_PEPPER_GREEN_CRATE,
@@ -112,6 +113,16 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 ModBlocks.DARK_BELL_PEPPER_SEEDS_BAG,
                 ModBlocks.COFFEE_BEANS_BAG,
                 ModBlocks.ROASTED_COFFEE_BEANS_BAG
+        );
+        this.blockTag(BlockTags.BLOCKS_MOTION_NO_LEAVES).addTag(ModTags.Blocks.PANCAKES);
+        this.blockTag(BlockTags.BLOCKS_MOTION_NO_LEAVES).add(
+                ModBlocks.SYRUP_CHEESECAKE,
+                ModBlocks.CHERRY_BLOSSOM_CHEESECAKE,
+                ModBlocks.COFFEE_CHEESECAKE,
+                ModBlocks.BELL_PEPPER_MEDLEY,
+                ModBlocks.PALE_BELL_PEPPER_MEDLEY,
+                ModBlocks.DARK_BELL_PEPPER_MEDLEY,
+                ModBlocks.RICE_ROLL_ROYALE
         );
     }
 
