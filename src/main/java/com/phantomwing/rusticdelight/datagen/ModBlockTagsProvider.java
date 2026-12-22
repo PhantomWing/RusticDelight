@@ -81,6 +81,38 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                         ModBlocks.DARK_BELL_PEPPER_CROP,
                         ModBlocks.COFFEE_CROP
                 );
+
+        // From 26.3 rain, snow and lightning stop only at the blocks in this tag, not at any solid one, and fell
+        // through the crates, bags and bell pepper blocks, where vanilla's hay and melons hold them. The pancakes,
+        // cheesecakes and medleys stay out, as vanilla's snow layers do.
+        this.blockTag(BlockTags.BLOCKS_MOTION_NO_LEAVES).add(
+                ModBlocks.COTTON_BOLL_CRATE,
+                ModBlocks.BELL_PEPPER_GREEN_CRATE,
+                ModBlocks.BELL_PEPPER_YELLOW_CRATE,
+                ModBlocks.BELL_PEPPER_RED_CRATE,
+                ModBlocks.BELL_PEPPER_ORANGE_CRATE,
+                ModBlocks.BELL_PEPPER_WHITE_CRATE,
+                ModBlocks.BELL_PEPPER_PINK_CRATE,
+                ModBlocks.BELL_PEPPER_BLUE_CRATE,
+                ModBlocks.BELL_PEPPER_PURPLE_CRATE,
+                ModBlocks.BELL_PEPPER_BLACK_CRATE,
+                ModBlocks.CALAMARI_CRATE,
+                ModBlocks.BELL_PEPPER_GREEN_BLOCK,
+                ModBlocks.BELL_PEPPER_YELLOW_BLOCK,
+                ModBlocks.BELL_PEPPER_RED_BLOCK,
+                ModBlocks.BELL_PEPPER_ORANGE_BLOCK,
+                ModBlocks.BELL_PEPPER_WHITE_BLOCK,
+                ModBlocks.BELL_PEPPER_PINK_BLOCK,
+                ModBlocks.BELL_PEPPER_BLUE_BLOCK,
+                ModBlocks.BELL_PEPPER_PURPLE_BLOCK,
+                ModBlocks.BELL_PEPPER_BLACK_BLOCK,
+                ModBlocks.COTTON_SEEDS_BAG,
+                ModBlocks.BELL_PEPPER_SEEDS_BAG,
+                ModBlocks.PALE_BELL_PEPPER_SEEDS_BAG,
+                ModBlocks.DARK_BELL_PEPPER_SEEDS_BAG,
+                ModBlocks.COFFEE_BEANS_BAG,
+                ModBlocks.ROASTED_COFFEE_BEANS_BAG
+        );
     }
 
     private void addCommonTags() {
