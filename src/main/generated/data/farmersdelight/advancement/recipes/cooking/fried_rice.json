@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "farmersdelight:fried_rice"
+        "recipe": "farmersdelight:cooking/fried_rice"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -32,7 +32,7 @@
   ],
   "rewards": {
     "recipes": [
-      "farmersdelight:fried_rice"
+      "farmersdelight:cooking/fried_rice"
     ]
   }
 }
