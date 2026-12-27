@@ -1,0 +1,153 @@
+{
+  "name": "Fried Rice has one recipe, which Cooking Oil unlocks and cooks",
+  "gamemode": "survival",
+  "steps": [
+    {
+      "reset": true
+    },
+    {
+      "setblock": [
+        0,
+        0,
+        -2
+      ],
+      "block": "minecraft:magma_block"
+    },
+    {
+      "setblock": [
+        0,
+        1,
+        -2
+      ],
+      "block": "farmersdelight:cooking_pot"
+    },
+    {
+      "command": "recipe take @p *"
+    },
+    {
+      "command": "scoreboard objectives add fried_rice dummy"
+    },
+    {
+      "command": "execute store success score @p fried_rice run recipe give @p farmersdelight:cooking/fried_rice"
+    },
+    {
+      "command": "execute if score @p fried_rice matches 1 run give @p minecraft:emerald"
+    },
+    {
+      "expect": "inventory",
+      "has": "minecraft:emerald"
+    },
+    {
+      "command": "execute store success score @p fried_rice run recipe give @p farmersdelight:fried_rice"
+    },
+    {
+      "command": "execute if score @p fried_rice matches 0 run give @p minecraft:paper"
+    },
+    {
+      "expect": "inventory",
+      "has": "minecraft:paper"
+    },
+    {
+      "command": "clear @p"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "command": "recipe take @p *"
+    },
+    {
+      "command": "advancement revoke @p only farmersdelight:recipes/cooking/fried_rice"
+    },
+    {
+      "give": "rusticdelight:cooking_oil"
+    },
+    {
+      "expect": "inventory",
+      "has": "rusticdelight:cooking_oil"
+    },
+    {
+      "wait": 20
+    },
+    {
+      "command": "execute as @p[advancements={farmersdelight:recipes/cooking/fried_rice=true}] run give @s minecraft:diamond"
+    },
+    {
+      "expect": "inventory",
+      "has": "minecraft:diamond"
+    },
+    {
+      "command": "clear @p"
+    },
+    {
+      "command": "item replace entity @p hotbar.0 with farmersdelight:rice 1"
+    },
+    {
+      "command": "item replace entity @p hotbar.1 with rusticdelight:cooking_oil 1"
+    },
+    {
+      "command": "item replace entity @p hotbar.2 with minecraft:carrot 1"
+    },
+    {
+      "command": "item replace entity @p hotbar.3 with farmersdelight:onion 1"
+    },
+    {
+      "command": "item replace entity @p hotbar.4 with minecraft:bowl 1"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "use": [
+        0,
+        1,
+        -2
+      ],
+      "face": "north"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "click": 36,
+      "shift": true
+    },
+    {
+      "click": 37,
+      "shift": true
+    },
+    {
+      "click": 38,
+      "shift": true
+    },
+    {
+      "click": 39,
+      "shift": true
+    },
+    {
+      "click": 40,
+      "shift": true
+    },
+    {
+      "expect": "slot",
+      "slot": 8,
+      "is": "farmersdelight:fried_rice",
+      "within": 320
+    },
+    {
+      "hover": [
+        10,
+        10
+      ]
+    },
+    {
+      "wait": 3
+    },
+    {
+      "screenshot": "fried-rice"
+    },
+    {
+      "close": true
+    }
+  ]
+}

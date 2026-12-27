@@ -2,6 +2,7 @@
 
 ### Fixes
 - Fixed Mod Menu showing no icon for Rustic Delight
+- Fixed Fried Rice having two recipes, one of which didn't take Cooking Oil
 
 
 # 1.5.0
