@@ -564,7 +564,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .addIngredient(CommonTags.FOODS_ONION)
                         .unlockedByAnyIngredient(vectorwing.farmersdelight.common.registry.ModItems.RICE.get(), Items.EGG, Items.CARROT, vectorwing.farmersdelight.common.registry.ModItems.ONION.get(), ModItems.COOKING_OIL)
                         .setRecipeBookCategory(CookingPotBookCategory.MEALS)
-                        .save(output);
+                        .build(output);
 
                 // Fried Egg
                 CookingPotRecipeBuilder.cookingPotRecipe(holderGetter, vectorwing.farmersdelight.common.registry.ModItems.FRIED_EGG.get(), 1, FAST_COOKING, SMALL_EXP)
