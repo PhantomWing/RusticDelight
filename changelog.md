@@ -19,7 +19,7 @@
   - Added names for the item tags that had none, shown in recipe viewers
 
 ### Changes
-- Drinking coffee now counts as rest, so it keeps Phantoms away
+- Drinking coffee now counts as rest, so it keeps Phantoms away (turn off with the `coffee_keeps_phantoms_away` config option)
 - Coffees now take as long to drink as Farmer's Delight's drinks
 - Giant Bell Peppers now drop Bell Pepper Slices the way Melons drop Melon Slices, with more from Fortune
 - Cutting Calamari no longer gives Bone Meal
