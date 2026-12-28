@@ -25,6 +25,9 @@ published against the base MC version (`dependency-sources.md`). REI and JEI ava
 - Java 21, Mojang mappings with Parchment.
 - Datagen: `runDatagen`. Output: `src/main/generated/resources`, never hand-edited. Pinned to this mod with `modId = mod_id`.
 - No game tests yet, four scenarios (`scenarios`). Writing the first one for whatever is ported next is the highest-value test available (`verification.md`).
+- The Iced Coffee icon (2026-12-29, the developer's choice): their own drawing with only its shades changed, browns from a photo
+  of an iced americano: clear red-brown at the top, their near-black at the bottom, no tan or cream (that read as milk). Its
+  coaster still has the shades from before.
 - The placed Frozen Pancakes and Frozen Cheesecake (2026-12-28, the developer's choices): recolours, their patterns and shapes
   as before. Pancakes fully blue, `#3a8ac8` to `#a4dafb`, no baked edges; the cheesecake's glaze in the same blue with a few
   shine pixels; frosting and cream a clean white with faint sky-blue shadows, never beige ("very dirty"); nothing on top. The
