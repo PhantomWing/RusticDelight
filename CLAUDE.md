@@ -26,6 +26,9 @@ published against the base MC version (`dependency-sources.md`). REI and JEI ava
 - Java 17, Yarn mappings (the code uses Yarn names), no Parchment. The portal's agent is written in Mojang names and doesn't compile here, so the client load check, the exports, the scenarios and play sessions can't run on this line.
 - Datagen: `runDatagen`. No generated resources are committed on this line. **Not pinned with `modId = mod_id`**: check its diff for files in the `minecraft` namespace (`fabric-loom.md`).
 - No game tests yet. Writing the first one for whatever is ported next is the highest-value test available (`verification.md`).
+- The Iced Coffee icon (2026-12-29, the developer's choice): their own drawing with only its shades changed, browns from a photo
+  of an iced americano: clear red-brown at the top, their near-black at the bottom, no tan or cream (that read as milk). Its
+  coaster has the same shades, row for row.
 - The placed Frozen Pancakes and Frozen Cheesecake (2026-12-28, the developer's choices): recolours, their patterns and shapes
   as before. Pancakes fully blue, `#3a8ac8` to `#a4dafb`, no baked edges; the cheesecake's glaze in the same blue with a few
   shine pixels; frosting and cream a clean white with faint sky-blue shadows, never beige ("very dirty"); nothing on top. The

@@ -217,6 +217,7 @@
   "rusticdelight.configuration.enable_potions": "Увімкнути зілля",
   "rusticdelight.configuration.enable_villager_trades": "Увімкнути торгівлю з селянами",
   "rusticdelight.configuration.enable_wandering_trader_trades": "Увімкнути торгівлю з мандрівним торговцем",
+  "rusticdelight.configuration.coffee_keeps_phantoms_away": "Кава відлякує фантомів",
   "rusticdelight.configuration.generate_random_loot": "Генерувати випадкову здобич",
   "rusticdelight.configuration.squids_drop_calamari": "Мацаки випадають з кальмарів",
   "rusticdelight.configuration.enable_cotton": "Увімкнути бавовну",

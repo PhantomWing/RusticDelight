@@ -25,6 +25,9 @@ public class RusticDelightConfig implements ConfigData {
     public static final String GENERATE_RANDOM_LOOT_ID = "generate_random_loot";
     public boolean generate_random_loot = true;
 
+    public static final String COFFEE_KEEPS_PHANTOMS_AWAY_ID = "coffee_keeps_phantoms_away";
+    public boolean coffee_keeps_phantoms_away = true;
+
     public static final String ENABLE_COTTON_ID = "enable_cotton";
     public boolean enable_cotton = true;
 
@@ -91,6 +94,7 @@ public class RusticDelightConfig implements ConfigData {
             case ENABLE_WANDERING_TRADER_TRADES_ID ->  config.enable_wandering_trader_trades;
             case GENERATE_VILLAGE_FARM_CROPS_ID -> config.generate_village_farm_crops;
             case GENERATE_RANDOM_LOOT_ID -> config.generate_random_loot;
+            case COFFEE_KEEPS_PHANTOMS_AWAY_ID -> config.coffee_keeps_phantoms_away;
             case ENABLE_COTTON_ID -> config.enable_cotton;
             case ENABLE_COFFEE_ID -> config.enable_coffee;
             case ENABLE_BELL_PEPPERS_ID -> config.enable_bell_peppers;
