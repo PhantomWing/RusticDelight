@@ -1,6 +1,5 @@
 {
   "type": "farmersdelight:cooking",
-  "category": "meals",
   "container": {
     "count": 1,
     "id": "minecraft:bowl"
@@ -12,6 +11,7 @@
     "#c:foods/raw_chicken",
     "#c:foods/onion"
   ],
+  "recipe_book_tab": "meals",
   "result": {
     "count": 1,
     "id": "rusticdelight:fried_chicken"

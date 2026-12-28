@@ -1,6 +1,5 @@
 {
   "type": "farmersdelight:cooking",
-  "category": "meals",
   "container": {
     "count": 1,
     "id": "minecraft:bowl"
@@ -11,6 +10,7 @@
     "#c:foods/bell_pepper",
     "#c:foods/bell_pepper"
   ],
+  "recipe_book_tab": "meals",
   "result": {
     "count": 1,
     "id": "rusticdelight:bell_pepper_soup"

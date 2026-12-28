@@ -1,0 +1,33 @@
+{
+  "name": "The Cooking Pot's recipe book has the mod's meals and drinks under their own tabs",
+  "gamemode": "survival",
+  "steps": [
+    { "reset": true },
+    { "setblock": [0, 0, -2], "block": "minecraft:magma_block" },
+    { "setblock": [0, 1, -2], "block": "farmersdelight:cooking_pot" },
+    { "command": "recipe take @p *" },
+    { "command": "recipe give @p rusticdelight:cooking/item/bell_pepper_soup" },
+    { "command": "recipe give @p rusticdelight:cooking/item/coffee" },
+    { "wait": 10 },
+    { "use": [0, 1, -2], "face": "north" },
+    { "wait": 10 },
+    { "click": [140, 80] },
+    { "wait": 10 },
+    { "click": [40, 80] },
+    { "wait": 5 },
+    { "hover": [77, 80] },
+    { "wait": 5 },
+    { "expect": "tooltip", "line": "Bell Pepper Soup" },
+    { "click": [40, 107] },
+    { "wait": 5 },
+    { "hover": [77, 80] },
+    { "wait": 5 },
+    { "expect": "tooltip", "line": "Coffee" },
+    { "hover": [10, 10] },
+    { "wait": 120 },
+    { "screenshot": "drinks-tab" },
+    { "click": [217, 80] },
+    { "wait": 5 },
+    { "close": true }
+  ]
+}
