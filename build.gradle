@@ -43,6 +43,8 @@ repositories {
 fabricApi {
 	configureDataGeneration() {
 		client = true
+		// Restrict datagen to our mod, so Farmer's Delight's own files aren't written here too.
+		modId = "rusticdelight"
 	}
 }
 
