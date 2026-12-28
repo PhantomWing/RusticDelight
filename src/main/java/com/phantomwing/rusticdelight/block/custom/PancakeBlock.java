@@ -13,6 +13,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
@@ -162,9 +163,10 @@ public class PancakeBlock extends Block {
         if (present > 1) {
             level.setBlock(pos, state.setValue(SERVINGS, servingsFor(present - 1)), Block.UPDATE_ALL);
         } else {
-            // No loot: takeServing already handed the player this last pancake, and the loot table
-            // would drop the block's remaining serving a second time.
+            // Not the loot table: takeServing already handed the player this last pancake, and the
+            // loot would drop it a second time. The bowl is all that is left.
             level.destroyBlock(pos, false);
+            Block.popResource(level, pos, new ItemStack(Items.BOWL));
         }
     }
 
