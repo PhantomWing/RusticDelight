@@ -3,6 +3,7 @@
 ### Fixes
 - Fixed Mod Menu showing no icon for Rustic Delight
 - Fixed Fried Rice having two recipes, one of which didn't take Cooking Oil
+- Added Cloth Config as a dependency
 
 
 # 1.5.0
