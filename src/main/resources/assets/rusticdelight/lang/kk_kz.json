@@ -217,6 +217,7 @@
   "rusticdelight.configuration.enable_potions": "Ішірткіні қосу",
   "rusticdelight.configuration.enable_villager_trades": "Шаруамен сауданы қосу",
   "rusticdelight.configuration.enable_wandering_trader_trades": "Кезбе саудагермен сауданы қосу",
+  "rusticdelight.configuration.coffee_keeps_phantoms_away": "Кофе фантомдарды жолатпайды",
   "rusticdelight.configuration.generate_random_loot": "Кездейсоқ олжа жасау",
   "rusticdelight.configuration.squids_drop_calamari": "Кальмар еті сегізаяқтан түседі",
   "rusticdelight.configuration.enable_cotton": "Мақтаны қосу",
