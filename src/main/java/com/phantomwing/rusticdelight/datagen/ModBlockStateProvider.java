@@ -62,6 +62,7 @@ public class ModBlockStateProvider {
         pieBlock(g, ModBlocks.SYRUP_CHEESECAKE);
         pieBlock(g, ModBlocks.CHERRY_BLOSSOM_CHEESECAKE);
         pieBlock(g, ModBlocks.COFFEE_CHEESECAKE);
+        pieBlock(g, ModBlocks.FROZEN_CHEESECAKE);
 
         pancakeBlock(g, ModBlocks.PANCAKES);
         pancakeBlock(g, ModBlocks.HONEY_PANCAKES);
@@ -70,6 +71,7 @@ public class ModBlockStateProvider {
         pancakeBlock(g, ModBlocks.VEGETABLE_PANCAKES);
         pancakeBlock(g, ModBlocks.PUMPKIN_PANCAKES);
         pancakeBlock(g, ModBlocks.COFFEE_PANCAKES);
+        pancakeBlock(g, ModBlocks.FROZEN_PANCAKES);
 
         riceRollBlock(g, ModBlocks.RICE_ROLL_ROYALE);
         medleyBlock(g, ModBlocks.BELL_PEPPER_MEDLEY);

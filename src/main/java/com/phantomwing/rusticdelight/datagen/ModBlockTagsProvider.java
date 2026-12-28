@@ -9,11 +9,21 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
 
 public class ModBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
+    private static final Block[] GIANT_BELL_PEPPERS = {
+            ModBlocks.BELL_PEPPER_GREEN_BLOCK, ModBlocks.BELL_PEPPER_YELLOW_BLOCK, ModBlocks.BELL_PEPPER_RED_BLOCK,
+            ModBlocks.BELL_PEPPER_ORANGE_BLOCK, ModBlocks.BELL_PEPPER_WHITE_BLOCK, ModBlocks.BELL_PEPPER_PINK_BLOCK,
+            ModBlocks.BELL_PEPPER_BLUE_BLOCK, ModBlocks.BELL_PEPPER_PURPLE_BLOCK, ModBlocks.BELL_PEPPER_BLACK_BLOCK
+    };
+    private static final Block[] CHEESECAKES = {
+            ModBlocks.SYRUP_CHEESECAKE, ModBlocks.CHERRY_BLOSSOM_CHEESECAKE, ModBlocks.COFFEE_CHEESECAKE, ModBlocks.FROZEN_CHEESECAKE
+    };
+
     public ModBlockTagsProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(output, lookupProvider);
     }
@@ -34,7 +44,8 @@ public class ModBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
                 ModBlocks.CHERRY_BLOSSOM_PANCAKES,
                 ModBlocks.VEGETABLE_PANCAKES,
                 ModBlocks.PUMPKIN_PANCAKES,
-                ModBlocks.COFFEE_PANCAKES
+                ModBlocks.COFFEE_PANCAKES,
+                ModBlocks.FROZEN_PANCAKES
         );
     }
 
@@ -60,8 +71,17 @@ public class ModBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
                         ModBlocks.BELL_PEPPER_PINK_BLOCK,
                         ModBlocks.BELL_PEPPER_BLUE_BLOCK,
                         ModBlocks.BELL_PEPPER_PURPLE_BLOCK,
-                        ModBlocks.BELL_PEPPER_BLACK_BLOCK
+                        ModBlocks.BELL_PEPPER_BLACK_BLOCK,
+                        // Farmer's Delight's own feasts are axe-mineable.
+                        ModBlocks.RICE_ROLL_ROYALE,
+                        ModBlocks.BELL_PEPPER_MEDLEY,
+                        ModBlocks.PALE_BELL_PEPPER_MEDLEY,
+                        ModBlocks.DARK_BELL_PEPPER_MEDLEY
                 );
+
+        // Giant Bell Peppers are the Melon's counterpart, which vanilla lists in both.
+        this.valueLookupBuilder(BlockTags.SWORD_EFFICIENT).add(GIANT_BELL_PEPPERS);
+        this.valueLookupBuilder(BlockTags.ENDERMAN_HOLDABLE).add(GIANT_BELL_PEPPERS);
 
         this.valueLookupBuilder(BlockTags.SMALL_FLOWERS).add(
             ModBlocks.WILD_COTTON,
@@ -164,14 +184,6 @@ public class ModBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
 
     private void addCompatibilityTags() {
         // Farmers Delight
-        this.valueLookupBuilder(vectorwing.farmersdelight.common.tag.ModTags.Blocks.STRAW_BLOCKS).add(
-                ModBlocks.COTTON_SEEDS_BAG,
-                ModBlocks.BELL_PEPPER_SEEDS_BAG,
-                ModBlocks.PALE_BELL_PEPPER_SEEDS_BAG,
-                ModBlocks.DARK_BELL_PEPPER_SEEDS_BAG,
-                ModBlocks.COFFEE_BEANS_BAG,
-                ModBlocks.ROASTED_COFFEE_BEANS_BAG
-        );
         this.valueLookupBuilder(vectorwing.farmersdelight.common.tag.ModTags.Blocks.WILD_CROPS).add(
                 ModBlocks.WILD_COTTON,
                 ModBlocks.WILD_BELL_PEPPERS,
@@ -179,6 +191,26 @@ public class ModBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
                 ModBlocks.WILD_DARK_BELL_PEPPERS,
                 ModBlocks.WILD_COFFEE
         );
+        this.valueLookupBuilder(vectorwing.farmersdelight.common.tag.ModTags.Blocks.PIES).add(CHEESECAKES);
+        this.valueLookupBuilder(vectorwing.farmersdelight.common.tag.ModTags.Blocks.FEASTS).add(
+                ModBlocks.RICE_ROLL_ROYALE,
+                ModBlocks.BELL_PEPPER_MEDLEY,
+                ModBlocks.PALE_BELL_PEPPER_MEDLEY,
+                ModBlocks.DARK_BELL_PEPPER_MEDLEY
+        );
+        // Farmer's Delight's knives cut what it lists: the Melon, cakes, its pies and its Rice Bag.
+        this.valueLookupBuilder(vectorwing.farmersdelight.common.tag.ModTags.Blocks.MINEABLE_WITH_KNIFE)
+                .add(
+                        ModBlocks.COTTON_SEEDS_BAG,
+                        ModBlocks.BELL_PEPPER_SEEDS_BAG,
+                        ModBlocks.PALE_BELL_PEPPER_SEEDS_BAG,
+                        ModBlocks.DARK_BELL_PEPPER_SEEDS_BAG,
+                        ModBlocks.COFFEE_BEANS_BAG,
+                        ModBlocks.ROASTED_COFFEE_BEANS_BAG
+                )
+                .add(GIANT_BELL_PEPPERS)
+                .add(CHEESECAKES)
+                .addTag(ModTags.Blocks.PANCAKES);
 
         // Serene Seasons
         this.valueLookupBuilder(CompatibilityTags.SERENE_SEASONS_SPRING_CROPS_BLOCK).add(

@@ -15,12 +15,6 @@
         "count": 2,
         "id": "rusticdelight:cooked_calamari_slice"
       }
-    },
-    {
-      "item": {
-        "count": 1,
-        "id": "minecraft:bone_meal"
-      }
     }
   ],
   "tool": "#c:tools/knife"
