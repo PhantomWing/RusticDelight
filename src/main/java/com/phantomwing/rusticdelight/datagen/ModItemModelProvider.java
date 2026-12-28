@@ -85,6 +85,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(ModItems.PANCAKES);
         simpleItem(ModItems.SYRUP_COFFEE);
         simpleItem(ModItems.SYRUP_COOKIE);
+        simpleItem(ModItems.FROZEN_COOKIE);
         simpleItem(ModItems.COFFEE_COOKIE);
         simpleItem(ModItems.SYRUP_SANDWICH);
         simpleItem(ModItems.SYRUP_CHEESECAKE);
@@ -134,10 +135,15 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(ModItems.CALAMARI_SOUP);
         simpleItem(ModItems.COFFEE_PANCAKE);
         simpleItem(ModItems.COFFEE_PANCAKES);
+        simpleItem(ModItems.FROZEN_PANCAKE);
+        simpleItem(ModItems.FROZEN_PANCAKES);
         simpleItem(ModItems.PUMPKIN_COFFEE);
         simpleItem(ModItems.CHERRY_BLOSSOM_COFFEE);
+        simpleItem(ModItems.ICED_COFFEE);
         simpleItem(ModItems.COFFEE_CHEESECAKE);
         simpleItem(ModItems.COFFEE_CHEESECAKE_SLICE);
+        simpleItem(ModItems.FROZEN_CHEESECAKE);
+        simpleItem(ModItems.FROZEN_CHEESECAKE_SLICE);
         simpleItem(ModItems.FRIED_FISH);
         simpleItem(ModItems.BELL_PEPPER_MEDLEY);
         simpleItem(ModItems.PALE_BELL_PEPPER_MEDLEY);

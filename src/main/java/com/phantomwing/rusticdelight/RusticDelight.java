@@ -13,6 +13,7 @@ import com.phantomwing.rusticdelight.loot.ModLootModifiers;
 import com.phantomwing.rusticdelight.potions.ModBrewingRecipe;
 import com.phantomwing.rusticdelight.tags.ForgeTags;
 import com.phantomwing.rusticdelight.potions.ModPotions;
+import com.phantomwing.rusticdelight.recipe.ModRecipes;
 import com.phantomwing.rusticdelight.ui.ModCreativeModeTab;
 import com.phantomwing.rusticdelight.world.ModPlacementModifiers;
 import net.minecraft.world.item.Item;
@@ -80,6 +81,7 @@ public class RusticDelight
         ModCreativeModeTab.register(eventBus);
         ModPlacementModifiers.register(eventBus);
         ModPotions.register(eventBus);
+        ModRecipes.register(eventBus);
 
         // Not an event-bus registration: recipe conditions go straight into CraftingHelper.
         ModConditions.register();
@@ -114,7 +116,6 @@ public class RusticDelight
         // 50% chance
         ComposterBlock.COMPOSTABLES.put(ModItems.COTTON_BOLL.get(), 0.5f);
         ComposterBlock.COMPOSTABLES.put(ModItems.POTATO_SLICES.get(), 0.5f);
-        ComposterBlock.COMPOSTABLES.put(ModItems.COFFEE_BEANS.get(), 0.5f);
         ComposterBlock.COMPOSTABLES.put(ModItems.BELL_PEPPER_SLICE_GREEN.get(), 0.5f);
         ComposterBlock.COMPOSTABLES.put(ModItems.BELL_PEPPER_SLICE_YELLOW.get(), 0.5f);
         ComposterBlock.COMPOSTABLES.put(ModItems.BELL_PEPPER_SLICE_RED.get(), 0.5f);
@@ -140,7 +141,20 @@ public class RusticDelight
         ComposterBlock.COMPOSTABLES.put(ModItems.WILD_PALE_BELL_PEPPERS.get(), 0.65f);
         ComposterBlock.COMPOSTABLES.put(ModItems.WILD_DARK_BELL_PEPPERS.get(), 0.65f);
         ComposterBlock.COMPOSTABLES.put(ModItems.WILD_COFFEE.get(), 0.65f);
+        // Vanilla's Cocoa Beans
+        ComposterBlock.COMPOSTABLES.put(ModItems.COFFEE_BEANS.get(), 0.65f);
         ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_COFFEE_BEANS.get(), 0.65f);
+        // A step above the raw slices, as vanilla's Baked Potato is above the Potato
+        ComposterBlock.COMPOSTABLES.put(ModItems.BAKED_POTATO_SLICES.get(), 0.65f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_SLICE_GREEN.get(), 0.65f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_SLICE_YELLOW.get(), 0.65f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_SLICE_RED.get(), 0.65f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_SLICE_ORANGE.get(), 0.65f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_SLICE_WHITE.get(), 0.65f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_SLICE_PINK.get(), 0.65f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_SLICE_BLUE.get(), 0.65f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_SLICE_PURPLE.get(), 0.65f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_SLICE_BLACK.get(), 0.65f);
         ComposterBlock.COMPOSTABLES.put(ModItems.BELL_PEPPER_GREEN_BLOCK.get(), 0.65f);
         ComposterBlock.COMPOSTABLES.put(ModItems.BELL_PEPPER_YELLOW_BLOCK.get(), 0.65f);
         ComposterBlock.COMPOSTABLES.put(ModItems.BELL_PEPPER_RED_BLOCK.get(), 0.65f);
@@ -152,17 +166,47 @@ public class RusticDelight
         ComposterBlock.COMPOSTABLES.put(ModItems.BELL_PEPPER_BLACK_BLOCK.get(), 0.65f);
 
         // 85% chance
+        // As vanilla's Baked Potato and Bread
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_GREEN.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_YELLOW.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_RED.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_ORANGE.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_WHITE.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_PINK.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_BLUE.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_PURPLE.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.ROASTED_BELL_PEPPER_BLACK.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.PANCAKE.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.HONEY_PANCAKE.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.CHOCOLATE_PANCAKE.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.CHERRY_BLOSSOM_PANCAKE.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.VEGETABLE_PANCAKE.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.PUMPKIN_PANCAKE.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.COFFEE_PANCAKE.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.FROZEN_PANCAKE.get(), 0.85f);
         ComposterBlock.COMPOSTABLES.put(ModItems.COFFEE_COOKIE.get(), 0.85f);
         ComposterBlock.COMPOSTABLES.put(ModItems.SYRUP_COOKIE.get(), 0.85f);
         ComposterBlock.COMPOSTABLES.put(ModItems.CHERRY_BLOSSOM_COOKIE.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.FROZEN_COOKIE.get(), 0.85f);
         ComposterBlock.COMPOSTABLES.put(ModItems.SYRUP_CHEESECAKE_SLICE.get(), 0.85f);
         ComposterBlock.COMPOSTABLES.put(ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE.get(), 0.85f);
         ComposterBlock.COMPOSTABLES.put(ModItems.COFFEE_CHEESECAKE_SLICE.get(), 0.85f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.FROZEN_CHEESECAKE_SLICE.get(), 0.85f);
 
         // 100% chance
         ComposterBlock.COMPOSTABLES.put(ModItems.SYRUP_CHEESECAKE.get(), 1f);
         ComposterBlock.COMPOSTABLES.put(ModItems.CHERRY_BLOSSOM_CHEESECAKE.get(), 1f);
         ComposterBlock.COMPOSTABLES.put(ModItems.COFFEE_CHEESECAKE.get(), 1f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.FROZEN_CHEESECAKE.get(), 1f);
+        // As vanilla's Cake
+        ComposterBlock.COMPOSTABLES.put(ModItems.PANCAKES.get(), 1f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.HONEY_PANCAKES.get(), 1f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.CHOCOLATE_PANCAKES.get(), 1f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.CHERRY_BLOSSOM_PANCAKES.get(), 1f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.VEGETABLE_PANCAKES.get(), 1f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.PUMPKIN_PANCAKES.get(), 1f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.COFFEE_PANCAKES.get(), 1f);
+        ComposterBlock.COMPOSTABLES.put(ModItems.FROZEN_PANCAKES.get(), 1f);
     }
 
     public static void registerItemSetAdditions() {

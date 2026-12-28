@@ -26,5 +26,10 @@ published against the base MC version (`dependency-sources.md`). REI and JEI ava
 - Java 17, Mojang mappings with Parchment.
 - Datagen: `runData`. Output: `src/generated/resources`, never hand-edited.
 - Game tests in `src/test` (`runGameTestServer`), laid out as Chopper's Delight's 1.20.1 line: `GameTests` lists them, `TestCompat` holds the calls that differ by version. The first checks that content a player turned off is in no creative tab, which JEI and EMI list from.
+- The placed Frozen Pancakes and Frozen Cheesecake (2026-12-28, the developer's choices): recolours, their patterns and shapes
+  as before. Pancakes fully blue, `#3a8ac8` to `#a4dafb`, no baked edges; the cheesecake's glaze in the same blue with a few
+  shine pixels; frosting and cream a clean white with faint sky-blue shadows, never beige ("very dirty"); nothing on top. The
+  pancake's and the cheesecake slice's coasters are in the same colours; the item icons and the cookie's coaster have
+  their own. A change to one isn't carried over to the others unasked.
 - Published with `publishMods` from `build.gradle`, with the `-PpublishDryRun` flag. Uploads are tagged from `supported_minecraft_versions`.
 - Hand-authored access transformer: `src/main/resources/META-INF/accesstransformer.cfg`. A first suspect when a port fails to load.

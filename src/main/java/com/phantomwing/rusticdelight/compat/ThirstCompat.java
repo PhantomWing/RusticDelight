@@ -10,6 +10,7 @@ public class ThirstCompat {
     public static void onRegisterThirstValues(RegisterThirstValueEvent event) {
         // Drinks - Coffee (high hydration, these are liquid beverages)
         event.addDrink(ModItems.COFFEE.get(), 5, 8);
+        event.addDrink(ModItems.ICED_COFFEE.get(), 5, 8);
         event.addDrink(ModItems.DARK_COFFEE.get(), 4, 6);
         event.addDrink(ModItems.SYRUP_COFFEE.get(), 8, 11);
         event.addDrink(ModItems.MILK_COFFEE.get(), 6, 10);

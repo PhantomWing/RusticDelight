@@ -11,6 +11,7 @@ import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.Tags;
@@ -35,6 +36,20 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         addMinecraftTags();
         addForgeTags();
         addCompatibilityTags();
+    }
+
+    private static Item[] cheesecakes() {
+        return new Item[] {
+                ModItems.SYRUP_CHEESECAKE.get(), ModItems.CHERRY_BLOSSOM_CHEESECAKE.get(), ModItems.COFFEE_CHEESECAKE.get(),
+                ModItems.FROZEN_CHEESECAKE.get()
+        };
+    }
+
+    private static Item[] cheesecakeSlices() {
+        return new Item[] {
+                ModItems.SYRUP_CHEESECAKE_SLICE.get(), ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE.get(), ModItems.COFFEE_CHEESECAKE_SLICE.get(),
+                ModItems.FROZEN_CHEESECAKE_SLICE.get()
+        };
     }
 
     private void addModTags() {
@@ -69,6 +84,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .remove(ModItems.COFFEE_BEANS.get()) // We actually don't want to use our coffee beans here, because we require to roast them first.
                 .add(ModItems.ROASTED_COFFEE_BEANS.get())
                 .addOptional(new ResourceLocation(CompatibilityTags.FARMERS_RESPITE, "coffee_beans"));
+
+        this.tag(ModTags.Items.ICE_INGREDIENTS)
+                .add(Items.SNOWBALL, Items.ICE, Items.PACKED_ICE, Items.BLUE_ICE);
 
         this.tag(ModTags.Items.COFFEE_FOOD_INGREDIENTS).add(
                 ModItems.COFFEE.get(),
@@ -146,7 +164,6 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(ItemTags.PIGLIN_LOVED).add(
                 ModItems.GOLDEN_COFFEE_BEANS.get()
         );
-
     }
 
     private void addForgeTags() {
@@ -159,19 +176,45 @@ public class ModItemTagsProvider extends ItemTagsProvider {
     private void addCompatibilityTags() {
         // Create
         this.tag(CompatibilityTags.CREATE_UPRIGHT_ON_BELT).add(
-                ModItems.COOKING_OIL.get(),
-                ModItems.SYRUP.get(),
+            ModItems.COOKING_OIL.get(),
+            ModItems.SYRUP.get(),
+            ModItems.COFFEE.get(),
+            ModItems.MILK_COFFEE.get(),
+            ModItems.CHOCOLATE_COFFEE.get(),
+            ModItems.HONEY_COFFEE.get(),
+            ModItems.SYRUP_COFFEE.get(),
+            ModItems.DARK_COFFEE.get(),
+            ModItems.PUMPKIN_COFFEE.get(),
+            ModItems.CHERRY_BLOSSOM_COFFEE.get(),
+            ModItems.ICED_COFFEE.get(),
+            ModItems.CHERRY_BLOSSOM_CHEESECAKE.get(),
+            ModItems.SYRUP_CHEESECAKE.get(),
+            ModItems.COFFEE_CHEESECAKE.get(),
+            ModItems.FROZEN_CHEESECAKE.get()
+        );
+
+        // Farmer's Delight
+        this.tag(vectorwing.farmersdelight.common.tag.ModTags.Items.PIES).add(cheesecakes());
+        this.tag(vectorwing.farmersdelight.common.tag.ModTags.Items.FEASTS).add(
+                ModItems.RICE_ROLL_ROYALE.get(),
+                ModItems.BELL_PEPPER_MEDLEY.get(),
+                ModItems.PALE_BELL_PEPPER_MEDLEY.get(),
+                ModItems.DARK_BELL_PEPPER_MEDLEY.get()
+        );
+        this.tag(vectorwing.farmersdelight.common.tag.ModTags.Items.SWEETS)
+                .add(cheesecakeSlices())
+                .add(ModItems.CHERRY_BLOSSOM_COOKIE.get(), ModItems.COFFEE_COOKIE.get(), ModItems.SYRUP_COOKIE.get(), ModItems.FROZEN_COOKIE.get(),
+                        ModItems.SWEET_SALAD.get(), ModItems.FRUIT_BEIGNET.get());
+        this.tag(vectorwing.farmersdelight.common.tag.ModTags.Items.DRINKS).add(
                 ModItems.COFFEE.get(),
-                ModItems.MILK_COFFEE.get(),
-                ModItems.HONEY_COFFEE.get(),
-                ModItems.CHOCOLATE_COFFEE.get(),
-                ModItems.SYRUP_COFFEE.get(),
                 ModItems.DARK_COFFEE.get(),
+                ModItems.MILK_COFFEE.get(),
+                ModItems.CHOCOLATE_COFFEE.get(),
+                ModItems.HONEY_COFFEE.get(),
+                ModItems.SYRUP_COFFEE.get(),
                 ModItems.PUMPKIN_COFFEE.get(),
                 ModItems.CHERRY_BLOSSOM_COFFEE.get(),
-                ModItems.CHERRY_BLOSSOM_CHEESECAKE.get(),
-                ModItems.SYRUP_CHEESECAKE.get(),
-                ModItems.COFFEE_CHEESECAKE.get()
+                ModItems.ICED_COFFEE.get()
         );
 
         // Serene Seasons
@@ -405,7 +448,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(ForgeTags.COOKIES).add(
                 ModItems.CHERRY_BLOSSOM_COOKIE.get(),
                 ModItems.COFFEE_COOKIE.get(),
-                ModItems.SYRUP_COOKIE.get()
+                ModItems.SYRUP_COOKIE.get(),
+                ModItems.FROZEN_COOKIE.get()
         );
     }
 }

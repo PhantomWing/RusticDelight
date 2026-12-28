@@ -4,14 +4,16 @@
     "rusticdelight:syrup",
     "rusticdelight:coffee",
     "rusticdelight:milk_coffee",
-    "rusticdelight:honey_coffee",
     "rusticdelight:chocolate_coffee",
+    "rusticdelight:honey_coffee",
     "rusticdelight:syrup_coffee",
     "rusticdelight:dark_coffee",
     "rusticdelight:pumpkin_coffee",
     "rusticdelight:cherry_blossom_coffee",
+    "rusticdelight:iced_coffee",
     "rusticdelight:cherry_blossom_cheesecake",
     "rusticdelight:syrup_cheesecake",
-    "rusticdelight:coffee_cheesecake"
+    "rusticdelight:coffee_cheesecake",
+    "rusticdelight:frozen_cheesecake"
   ]
 }
