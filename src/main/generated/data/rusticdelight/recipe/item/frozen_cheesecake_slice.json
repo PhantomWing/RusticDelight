@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "rusticdelight:frozen_cheesecake"
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 4,
+        "id": "rusticdelight:frozen_cheesecake_slice"
+      }
+    }
+  ],
+  "tool": "#c:tools/knife"
+}

@@ -158,7 +158,7 @@ public class ModAdvancements extends FabricAdvancementProvider {
                 AdvancementType.GOAL, enabled,
                 ModItems.MILK_COFFEE, ModItems.CHOCOLATE_COFFEE, ModItems.HONEY_COFFEE,
                 ModItems.SYRUP_COFFEE, ModItems.PUMPKIN_COFFEE, ModItems.CHERRY_BLOSSOM_COFFEE,
-                ModItems.DARK_COFFEE);
+                ModItems.ICED_COFFEE, ModItems.DARK_COFFEE);
 
         obtain(consumer, beans, "golden_coffee_beans", ModItems.GOLDEN_COFFEE_BEANS,
                 AdvancementType.TASK, enabled, ModItems.GOLDEN_COFFEE_BEANS);

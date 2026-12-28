@@ -32,6 +32,7 @@ public class FoodValues {
     public static final FoodProperties DARK_COFFEE = alwaysEdibleFood();
     public static final FoodProperties PUMPKIN_COFFEE = alwaysEdibleFood();
     public static final FoodProperties CHERRY_BLOSSOM_COFFEE = alwaysEdibleFood();
+    public static final FoodProperties ICED_COFFEE = alwaysEdibleFood();
 
     // Sweets
     public static final FoodProperties SYRUP_SANDWICH = food(8, 0.7f);
@@ -42,6 +43,7 @@ public class FoodValues {
     public static final FoodProperties CHERRY_BLOSSOM_PANCAKE = food(4, FoodConstants.FOOD_SATURATION_NORMAL);
     public static final FoodProperties VEGETABLE_PANCAKE = food(4, FoodConstants.FOOD_SATURATION_NORMAL);
     public static final FoodProperties PUMPKIN_PANCAKE = food(4, FoodConstants.FOOD_SATURATION_NORMAL);
+    public static final FoodProperties FROZEN_PANCAKE = food(4, FoodConstants.FOOD_SATURATION_NORMAL);
     public static final FoodProperties COFFEE_PANCAKE = food(4, FoodConstants.FOOD_SATURATION_NORMAL);
 
     // Handheld foods
