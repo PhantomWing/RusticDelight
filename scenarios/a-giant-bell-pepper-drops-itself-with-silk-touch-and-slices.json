@@ -6,7 +6,13 @@
       "reset": true
     },
     {
-      "command": "give @p minecraft:diamond_axe[enchantments={levels:{\"minecraft:silk_touch\":1}}]"
+      "give": "minecraft:diamond_axe"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "command": "enchant @p minecraft:silk_touch 1"
     },
     {
       "setblock": [
