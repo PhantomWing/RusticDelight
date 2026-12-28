@@ -5,8 +5,11 @@ import com.phantomwing.rusticdelight.RusticDelight;
 import com.phantomwing.rusticdelight.block.custom.PancakeBlock;
 import com.phantomwing.rusticdelight.condition.ConfigBooleanCondition;
 import com.phantomwing.rusticdelight.item.ModItems;
+import com.phantomwing.rusticdelight.recipe.CoffeeRecipe;
 import com.phantomwing.rusticdelight.tags.CommonTags;
 import com.phantomwing.rusticdelight.tags.ModTags;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -23,12 +26,14 @@ import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
 import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.client.recipebook.CookingPotRecipeBookTab;
 import vectorwing.farmersdelight.data.builder.CookingPotRecipeBuilder;
 import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
 import vectorwing.farmersdelight.data.recipe.CookingRecipes;
 
 import net.neoforged.neoforge.common.conditions.OrCondition;
+import net.neoforged.neoforge.common.conditions.ICondition;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -192,12 +197,19 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.WHEAT)
                 .unlockedBy(getHasName(ModItems.SYRUP), has(ModItems.SYRUP))
                 .save(syrupOutput);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.FROZEN_COOKIE, 8)
+                .requires(ModTags.Items.ICE_INGREDIENTS)
+                .requires(Items.WHEAT)
+                .requires(Items.WHEAT)
+                .unlockedBy("has_ice_ingredients", has(ModTags.Items.ICE_INGREDIENTS))
+                .save(output);
 
         // Pies
         pieRecipes(syrupOutput, ModItems.SYRUP_CHEESECAKE, ModItems.SYRUP_CHEESECAKE_SLICE, Ingredient.of(ModTags.Items.SYRUP), " T ");
         pieRecipes(cherryBlossomOutput, ModItems.CHERRY_BLOSSOM_CHEESECAKE, ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE, Ingredient.of(ModTags.Items.CHERRY_BLOSSOM_INGREDIENTS), "TTT");
         // Unlike the other two cheesecakes this one is part of the coffee family, so it follows its toggle.
         pieRecipes(coffeeOutput, ModItems.COFFEE_CHEESECAKE, ModItems.COFFEE_CHEESECAKE_SLICE, Ingredient.of(ModTags.Items.COFFEE_FOOD_INGREDIENTS), " T ");
+        pieRecipes(output, ModItems.FROZEN_CHEESECAKE, ModItems.FROZEN_CHEESECAKE_SLICE, Ingredient.of(ModTags.Items.ICE_INGREDIENTS), "TTT");
 
         // Pancakes
         pancakeRecipes(pancakesAndSyrupOutput, ModItems.PANCAKES, ModItems.PANCAKE, Ingredient.of(ModTags.Items.SYRUP), Ingredient.of(Items.SUGAR));
@@ -208,6 +220,8 @@ public class ModRecipeProvider extends RecipeProvider {
         pancakeRecipes(pancakesAndSyrupOutput, ModItems.PUMPKIN_PANCAKES, ModItems.PUMPKIN_PANCAKE, Ingredient.of(ModTags.Items.SYRUP), Ingredient.of(vectorwing.farmersdelight.common.registry.ModItems.PUMPKIN_SLICE.get()));
         // Milk on top for the crema, roasted beans through the batter.
         pancakeRecipes(coffeePancakesOutput, ModItems.COFFEE_PANCAKES, ModItems.COFFEE_PANCAKE, Ingredient.of(CommonTags.DRINKS_MILK), Ingredient.of(ModTags.Items.COFFEE_INGREDIENTS));
+        // Sugar frosting on top, ice through the batter.
+        pancakeRecipes(pancakesOutput, ModItems.FROZEN_PANCAKES, ModItems.FROZEN_PANCAKE, Ingredient.of(Items.SUGAR), Ingredient.of(ModTags.Items.ICE_INGREDIENTS), Ingredient.of(CommonTags.DRINKS_MILK));
 
         // Cotton
         oneToOne(cottonOutput, RecipeCategory.MISC, ModItems.COTTON_BOLL, Items.STRING, 1);
@@ -282,71 +296,83 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(ModItems.ROASTED_COFFEE_BEANS), has(ModItems.ROASTED_COFFEE_BEANS))
                 .save(coffeeOutput);
 
+        // Coffees made from another coffee, which keeps its bottle (CoffeeRecipe).
+        RecipeOutput coffeeCrafting = coffeeCrafting(coffeeOutput);
+        RecipeOutput coffeeAndSyrupCrafting = coffeeCrafting(coffeeAndSyrupOutput);
+        RecipeOutput coffeeAndCherryBlossomCrafting = coffeeCrafting(coffeeAndCherryBlossomOutput);
+
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.MILK_COFFEE, 1)
                 .requires(ModItems.COFFEE)
                 .requires(CommonTags.DRINKS_MILK)
                 .unlockedBy(getHasName(ModItems.COFFEE), has(ModItems.COFFEE))
-                .save(coffeeOutput);
+                .save(coffeeCrafting);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHOCOLATE_COFFEE, 1)
                 .requires(ModItems.MILK_COFFEE)
                 .requires(Items.COCOA_BEANS)
                 .unlockedBy(getHasName(ModItems.MILK_COFFEE), has(ModItems.MILK_COFFEE))
-                .save(coffeeOutput, getRecipeName(ModItems.MILK_COFFEE, ModItems.CHOCOLATE_COFFEE));
+                .save(coffeeCrafting, getRecipeName(ModItems.MILK_COFFEE, ModItems.CHOCOLATE_COFFEE));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHOCOLATE_COFFEE, 1)
                 .requires(ModItems.COFFEE)
                 .requires(CommonTags.DRINKS_MILK)
                 .requires(Items.COCOA_BEANS)
                 .unlockedBy(getHasName(ModItems.COFFEE), has(ModItems.COFFEE))
-                .save(coffeeOutput, getRecipeName(ModItems.COFFEE, ModItems.CHOCOLATE_COFFEE));
+                .save(coffeeCrafting, getRecipeName(ModItems.COFFEE, ModItems.CHOCOLATE_COFFEE));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.HONEY_COFFEE, 1)
                 .requires(ModItems.MILK_COFFEE)
                 .requires(Items.HONEY_BOTTLE)
                 .unlockedBy(getHasName(ModItems.MILK_COFFEE), has(ModItems.MILK_COFFEE))
-                .save(coffeeOutput, getRecipeName(ModItems.MILK_COFFEE, ModItems.HONEY_COFFEE));
+                .save(coffeeCrafting, getRecipeName(ModItems.MILK_COFFEE, ModItems.HONEY_COFFEE));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.HONEY_COFFEE, 1)
                 .requires(ModItems.COFFEE)
                 .requires(CommonTags.DRINKS_MILK)
                 .requires(Items.HONEY_BOTTLE)
                 .unlockedBy(getHasName(ModItems.COFFEE), has(ModItems.COFFEE))
-                .save(coffeeOutput, getRecipeName(ModItems.COFFEE, ModItems.HONEY_COFFEE));
+                .save(coffeeCrafting, getRecipeName(ModItems.COFFEE, ModItems.HONEY_COFFEE));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.SYRUP_COFFEE, 1)
                 .requires(ModItems.MILK_COFFEE)
                 .requires(ModTags.Items.SYRUP)
                 .unlockedBy(getHasName(ModItems.MILK_COFFEE), has(ModItems.MILK_COFFEE))
-                .save(coffeeAndSyrupOutput, getRecipeName(ModItems.MILK_COFFEE, ModItems.SYRUP_COFFEE));
+                .save(coffeeAndSyrupCrafting, getRecipeName(ModItems.MILK_COFFEE, ModItems.SYRUP_COFFEE));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.SYRUP_COFFEE, 1)
                 .requires(ModItems.COFFEE)
                 .requires(CommonTags.DRINKS_MILK)
                 .requires(ModTags.Items.SYRUP)
                 .unlockedBy(getHasName(ModItems.COFFEE), has(ModItems.COFFEE))
-                .save(coffeeAndSyrupOutput, getRecipeName(ModItems.COFFEE, ModItems.SYRUP_COFFEE));
+                .save(coffeeAndSyrupCrafting, getRecipeName(ModItems.COFFEE, ModItems.SYRUP_COFFEE));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.PUMPKIN_COFFEE, 1)
                 .requires(ModItems.MILK_COFFEE)
                 .requires(vectorwing.farmersdelight.common.registry.ModItems.PUMPKIN_SLICE.get())
                 .unlockedBy(getHasName(ModItems.MILK_COFFEE), has(ModItems.MILK_COFFEE))
-                .save(coffeeOutput, getRecipeName(ModItems.MILK_COFFEE, ModItems.PUMPKIN_COFFEE));
+                .save(coffeeCrafting, getRecipeName(ModItems.MILK_COFFEE, ModItems.PUMPKIN_COFFEE));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.PUMPKIN_COFFEE, 1)
                 .requires(ModItems.COFFEE)
                 .requires(CommonTags.DRINKS_MILK)
                 .requires(vectorwing.farmersdelight.common.registry.ModItems.PUMPKIN_SLICE.get())
                 .unlockedBy(getHasName(ModItems.COFFEE), has(ModItems.COFFEE))
-                .save(coffeeOutput, getRecipeName(ModItems.COFFEE, ModItems.PUMPKIN_COFFEE));
+                .save(coffeeCrafting, getRecipeName(ModItems.COFFEE, ModItems.PUMPKIN_COFFEE));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHERRY_BLOSSOM_COFFEE, 1)
                 .requires(ModItems.MILK_COFFEE)
                 .requires(ModTags.Items.CHERRY_BLOSSOM_INGREDIENTS)
                 .unlockedBy(getHasName(ModItems.MILK_COFFEE), has(ModItems.MILK_COFFEE))
-                .save(coffeeAndCherryBlossomOutput, getRecipeName(ModItems.MILK_COFFEE, ModItems.CHERRY_BLOSSOM_COFFEE));
+                .save(coffeeAndCherryBlossomCrafting, getRecipeName(ModItems.MILK_COFFEE, ModItems.CHERRY_BLOSSOM_COFFEE));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHERRY_BLOSSOM_COFFEE, 1)
                 .requires(ModItems.COFFEE)
                 .requires(CommonTags.DRINKS_MILK)
                 .requires(ModTags.Items.CHERRY_BLOSSOM_INGREDIENTS)
                 .unlockedBy(getHasName(ModItems.COFFEE), has(ModItems.COFFEE))
-                .save(coffeeAndCherryBlossomOutput, getRecipeName(ModItems.COFFEE, ModItems.CHERRY_BLOSSOM_COFFEE));
+                .save(coffeeAndCherryBlossomCrafting, getRecipeName(ModItems.COFFEE, ModItems.CHERRY_BLOSSOM_COFFEE));
+
+        // Ice is stirred into a finished coffee, so there is no Cooking Pot recipe.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.ICED_COFFEE, 1)
+                .requires(ModItems.COFFEE)
+                .requires(ModTags.Items.ICE_INGREDIENTS)
+                .unlockedBy(getHasName(ModItems.COFFEE), has(ModItems.COFFEE))
+                .save(coffeeCrafting);
 
         // Syrup-based recipes
         oneToOne(syrupOutput, RecipeCategory.MISC, ModItems.SYRUP, Items.SUGAR, 3);
@@ -505,11 +531,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .build(potatoSlicesOutput, cuttingId(ModItems.POTATO_SLICES.getId()));
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(Items.BAKED_POTATO), Ingredient.of(CommonTags.TOOLS_KNIFE), ModItems.BAKED_POTATO_SLICES, 2)
                 .build(potatoSlicesOutput, cuttingId(ModItems.BAKED_POTATO_SLICES.getId()));
+        // Unlike Farmer's Delight's cod and salmon, a squid has no bones to leave Bone Meal.
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.CALAMARI), Ingredient.of(CommonTags.TOOLS_KNIFE), ModItems.CALAMARI_SLICE, 2)
-                .addResult(Items.BONE_MEAL)
                 .build(calamariOutput, cuttingId(ModItems.CALAMARI_SLICE.getId()));
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.COOKED_CALAMARI), Ingredient.of(CommonTags.TOOLS_KNIFE), ModItems.COOKED_CALAMARI_SLICE, 2)
-                .addResult(Items.BONE_MEAL)
                 .build(calamariOutput, cuttingId(ModItems.COOKED_CALAMARI_SLICE.getId()));
 
         // Pie
@@ -521,6 +546,8 @@ public class ModRecipeProvider extends RecipeProvider {
                         cuttingId(ModItems.SYRUP_CHEESECAKE_SLICE.getId()));
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.COFFEE_CHEESECAKE), Ingredient.of(CommonTags.TOOLS_KNIFE), ModItems.COFFEE_CHEESECAKE_SLICE, 4)
                 .build(coffeeOutput, cuttingId(ModItems.COFFEE_CHEESECAKE_SLICE.getId()));
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.FROZEN_CHEESECAKE), Ingredient.of(CommonTags.TOOLS_KNIFE), ModItems.FROZEN_CHEESECAKE_SLICE, 4)
+                .build(output, cuttingId(ModItems.FROZEN_CHEESECAKE_SLICE.getId()));
 
         // Salvaging
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ItemTags.WOOL), Ingredient.of(Tags.Items.TOOLS_SHEAR), Items.STRING, 2)
@@ -901,6 +928,21 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(Items.CARROT, vectorwing.farmersdelight.common.registry.ModItems.ONION.get(), Items.BEETROOT)
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output);
+    }
+
+    /** Saves the shapeless recipes sent through it as {@link CoffeeRecipe}s. */
+    private static RecipeOutput coffeeCrafting(RecipeOutput output) {
+        return new RecipeOutput() {
+            @Override
+            public void accept(@NotNull ResourceLocation id, @NotNull Recipe<?> recipe, @Nullable AdvancementHolder advancement, ICondition @NotNull ... conditions) {
+                output.accept(id, recipe instanceof ShapelessRecipe shapeless ? new CoffeeRecipe(shapeless) : recipe, advancement, conditions);
+            }
+
+            @Override
+            public Advancement.@NotNull Builder advancement() {
+                return output.advancement();
+            }
+        };
     }
 
     protected static void oneToOne(RecipeOutput recipeOutput, RecipeCategory category, ItemLike item, ItemLike result, int count) {

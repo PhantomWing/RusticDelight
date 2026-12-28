@@ -1,3 +1,39 @@
+# 1.8.0
+### Additions
+- Added Frozen Pancakes
+- Added Iced Coffee, made from Coffee and a Snowball or Ice, drunk twice as fast as other coffees and lasting 3 minutes
+- Added Frozen Cheesecake and Slice of Frozen Cheesecake
+- Added Frozen Cookie
+- Added 3D models for the new items (requires Brewin' and Chewin' coaster)
+- Updated tags for better compatibility with vanilla and other mods
+  - Added Rustic Delight's foods to the `c:foods` tag
+  - Added Rustic Delight's coffees and Syrup to the `c:drinks` tag
+  - Added Golden Coffee Beans to the `c:foods/golden` tag
+  - Added the `rusticdelight:ice_ingredients` tag
+  - Added cheesecake slices to the `c:foods/pie` tag, and cheesecakes and pancake stacks to `c:foods/edible_when_placed`
+  - Added cheesecakes to Farmer's Delight's `pies` tags, and Rice Roll Royale and the Bell Pepper Medleys to its `feasts` tags
+  - Added coffees to Farmer's Delight's `drinks` tag, and cookies, cheesecake slices, Sweet Salad and Fruit Beignet to its `sweets` tag
+  - Added Giant Bell Peppers, cheesecakes, pancake stacks and seed bags to Farmer's Delight's `mineable/knife` tag, and took the seed bags out of its `straw_blocks` tag
+  - Added Giant Bell Peppers to the `minecraft:sword_efficient` and `minecraft:enderman_holdable` tags
+  - Added Rice Roll Royale and the Bell Pepper Medleys to the `minecraft:mineable/axe` tag
+  - Added names for the item tags that had none, shown in recipe viewers
+
+### Changes
+- Drinking coffee now counts as rest, so it keeps Phantoms away
+- Giant Bell Peppers now drop Bell Pepper Slices the way Melons drop Melon Slices, with more from Fortune
+- Calamari Slices are now eaten faster, like Farmer's Delight's fish slices
+- Cutting Calamari no longer gives Bone Meal
+- Baked Potato Slices, roasted bell peppers, pancakes and pancake stacks can now be composted
+- Coffee Beans now compost as often as Cocoa Beans
+- Updated Russian translations (thank you mpustovoi!)
+- Updated Japanese translations (thank you HayaKoh!)
+
+### Fixes
+- Fixed Giant Bell Peppers not dropping themselves when mined with Silk Touch
+- Fixed taking the last pancake from a placed stack not giving back the bowl
+- Fixed crafting a coffee from another coffee giving back an extra Glass Bottle
+
+
 # 1.7.1
 ### Additions
 - Added compatibility with Hearth and Harvest: its Syrup Bottle can be used in place of Syrup

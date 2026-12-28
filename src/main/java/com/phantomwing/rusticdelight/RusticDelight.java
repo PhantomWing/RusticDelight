@@ -8,6 +8,7 @@ import com.phantomwing.rusticdelight.compat.ThirstCompat;
 import com.phantomwing.rusticdelight.condition.ModConditions;
 import com.phantomwing.rusticdelight.loot.LootModifierManager;
 import com.phantomwing.rusticdelight.potions.ModPotions;
+import com.phantomwing.rusticdelight.recipe.ModRecipes;
 import com.phantomwing.rusticdelight.ui.ModCreativeModTab;
 import com.phantomwing.rusticdelight.item.ModItems;
 import com.phantomwing.rusticdelight.world.ModPlacementModifiers;
@@ -72,6 +73,7 @@ public class RusticDelight {
         ModCreativeModTab.register(eventBus);
         ModPlacementModifiers.register(eventBus);
         ModConditions.register(eventBus);
+        ModRecipes.register(eventBus);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {

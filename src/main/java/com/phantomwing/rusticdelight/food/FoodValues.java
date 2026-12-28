@@ -13,10 +13,10 @@ public class FoodValues {
             .effect(() -> new MobEffectInstance(MobEffects.HUNGER, 600, 0), 0.3F).fast().build();
     public static final FoodProperties COOKING_OIL = (new FoodProperties.Builder())
             .nutrition(2).saturationModifier(0.3F)
-            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 400, 0), 0.5f).fast().build();
+            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 400, 0), 0.5f).build();
     public static final FoodProperties SYRUP = (new FoodProperties.Builder())
             .nutrition(2).saturationModifier(0.2F)
-            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0, false, false), 1.0F).fast().build();
+            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0, false, false), 1.0F).build();
 
     // Basic foods
     public static final FoodProperties BELL_PEPPER = (new FoodProperties.Builder())
@@ -38,61 +38,58 @@ public class FoodValues {
     public static final FoodProperties CALAMARI = (new FoodProperties.Builder())
             .nutrition(2).saturationModifier(0.2F).build();
     public static final FoodProperties CALAMARI_SLICE = (new FoodProperties.Builder())
-            .nutrition(1).saturationModifier(0.1F).build();
+            .nutrition(1).saturationModifier(0.1F).fast().build();
     public static final FoodProperties COOKED_CALAMARI = (new FoodProperties.Builder())
             .nutrition(5).saturationModifier(0.6F).build();
     public static final FoodProperties COOKED_CALAMARI_SLICE = (new FoodProperties.Builder())
-            .nutrition(3).saturationModifier(0.6F).build();
+            .nutrition(3).saturationModifier(0.6F).fast().build();
 
     // Drinks
     public static final FoodProperties COFFEE = (new FoodProperties.Builder())
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1800, 0), 1.0f)
             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 1800, 0), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties MILK_COFFEE = (new FoodProperties.Builder())
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 0), 1.0f)
             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 0), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties CHOCOLATE_COFFEE = (new FoodProperties.Builder())
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 0), 1.0f)
             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 0), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties HONEY_COFFEE = (new FoodProperties.Builder())
             .nutrition(6).saturationModifier(0.1F)
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 0), 1.0f)
             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 0), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties SYRUP_COFFEE = (new FoodProperties.Builder())
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1800, 0), 1.0f)
             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 1800, 0), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties DARK_COFFEE = (new FoodProperties.Builder())
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 900, 1), 1.0f)
             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 900, 1), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties PUMPKIN_COFFEE = (new FoodProperties.Builder())
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 0), 1.0f)
             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 1), 1.0f)
             .alwaysEdible()
-            .fast()
             .build();
     public static final FoodProperties CHERRY_BLOSSOM_COFFEE = (new FoodProperties.Builder())
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 1), 1.0f)
             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 0), 1.0f)
             .alwaysEdible()
-            .fast()
+            .build();
+    public static final FoodProperties ICED_COFFEE = (new FoodProperties.Builder())
+            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 3600, 0), 1.0f)
+            .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 3600, 0), 1.0f)
+            .alwaysEdible()
             .build();
 
     // Sweets
@@ -118,6 +115,9 @@ public class FoodValues {
     public static final FoodProperties PUMPKIN_PANCAKE = (new FoodProperties.Builder())
             .nutrition(4).saturationModifier(0.6F)
             .effect(() -> new MobEffectInstance(MobEffects.HEALTH_BOOST, 600, 0, false, false), 1.0F).build();
+    public static final FoodProperties FROZEN_PANCAKE = (new FoodProperties.Builder())
+            .nutrition(4).saturationModifier(0.6F)
+            .effect(() -> new MobEffectInstance(MobEffects.NIGHT_VISION, 900, 0, false, false), 1.0F).build();
     // Carries the coffee family's Haste rather than a pancake effect.
     public static final FoodProperties COFFEE_PANCAKE = (new FoodProperties.Builder())
             .nutrition(4).saturationModifier(0.6F)
@@ -127,6 +127,11 @@ public class FoodValues {
             .nutrition(3).saturationModifier(0.3F).fast()
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0, false, false), 1.0F)
             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 600, 0, false, false), 1.0F).build();
+    // Farmer's Delight's PIE_SLICE, plus the Night Vision of the other frozen food.
+    public static final FoodProperties FROZEN_CHEESECAKE_SLICE = (new FoodProperties.Builder())
+            .nutrition(3).saturationModifier(0.3F).fast()
+            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0, false, false), 1.0F)
+            .effect(() -> new MobEffectInstance(MobEffects.NIGHT_VISION, 600, 0, false, false), 1.0F).build();
 
     // Handheld foods
     public static final FoodProperties CALAMARI_ROLL = (new FoodProperties.Builder())

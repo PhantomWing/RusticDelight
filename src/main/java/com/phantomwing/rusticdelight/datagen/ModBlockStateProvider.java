@@ -77,6 +77,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         pieBlock(ModBlocks.SYRUP_CHEESECAKE.get());
         pieBlock(ModBlocks.CHERRY_BLOSSOM_CHEESECAKE.get());
         pieBlock(ModBlocks.COFFEE_CHEESECAKE.get());
+        pieBlock(ModBlocks.FROZEN_CHEESECAKE.get());
 
         pancakeBlock(ModBlocks.PANCAKES.get());
         pancakeBlock(ModBlocks.HONEY_PANCAKES.get());
@@ -85,6 +86,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         pancakeBlock(ModBlocks.VEGETABLE_PANCAKES.get());
         pancakeBlock(ModBlocks.PUMPKIN_PANCAKES.get());
         pancakeBlock(ModBlocks.COFFEE_PANCAKES.get());
+        pancakeBlock(ModBlocks.FROZEN_PANCAKES.get());
 
         riceRollBlock(ModBlocks.RICE_ROLL_ROYALE.get());
 

@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "rusticdelight:config_boolean",
+      "settingId": "enable_coffee"
+    }
+  ],
+  "type": "rusticdelight:coffee_crafting",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rusticdelight:coffee"
+    },
+    {
+      "tag": "rusticdelight:ice_ingredients"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rusticdelight:iced_coffee"
+  }
+}

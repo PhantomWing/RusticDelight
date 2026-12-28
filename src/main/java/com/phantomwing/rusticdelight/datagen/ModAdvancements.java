@@ -146,7 +146,7 @@ public class ModAdvancements extends ModAdvancementProvider {
                 AdvancementType.GOAL, enabled,
                 ModItems.MILK_COFFEE.get(), ModItems.CHOCOLATE_COFFEE.get(), ModItems.HONEY_COFFEE.get(),
                 ModItems.SYRUP_COFFEE.get(), ModItems.PUMPKIN_COFFEE.get(), ModItems.CHERRY_BLOSSOM_COFFEE.get(),
-                ModItems.DARK_COFFEE.get());
+                ModItems.ICED_COFFEE.get(), ModItems.DARK_COFFEE.get());
 
         obtain(beans, "golden_coffee_beans", ModItems.GOLDEN_COFFEE_BEANS.get(),
                 AdvancementType.TASK, enabled, ModItems.GOLDEN_COFFEE_BEANS.get());

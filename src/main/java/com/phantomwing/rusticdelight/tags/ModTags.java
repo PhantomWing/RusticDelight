@@ -43,6 +43,7 @@ public class ModTags {
         public static final TagKey<Item> COOKING_OIL_INGREDIENTS = tag("cooking_oil_ingredients");
         public static final TagKey<Item> COFFEE_INGREDIENTS = tag("coffee_ingredients");
         public static final TagKey<Item> COFFEE_FOOD_INGREDIENTS = tag("coffee_food_ingredients");
+        public static final TagKey<Item> ICE_INGREDIENTS = tag("ice_ingredients");
         public static final TagKey<Item> SPRING_ROLL_INGREDIENTS = tag("spring_roll_ingredients");
         public static final TagKey<Item> STUFFED_BELL_PEPPER_INGREDIENTS = tag("stuffed_bell_pepper_ingredients");
 

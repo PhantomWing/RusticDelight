@@ -81,6 +81,8 @@ public class ModBlocks {
             () -> new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE));
     public static final DeferredBlock<Block> COFFEE_CHEESECAKE = BLOCKS.register("coffee_cheesecake",
             () -> new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), ModItems.COFFEE_CHEESECAKE_SLICE));
+    public static final DeferredBlock<Block> FROZEN_CHEESECAKE = BLOCKS.register("frozen_cheesecake",
+            () -> new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), ModItems.FROZEN_CHEESECAKE_SLICE));
     public static final DeferredBlock<Block> PANCAKES = BLOCKS.register("pancakes",
             () -> new PancakeBlock(ModItems.PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
     public static final DeferredBlock<Block> HONEY_PANCAKES = BLOCKS.register("honey_pancakes",
@@ -95,6 +97,8 @@ public class ModBlocks {
             () -> new PancakeBlock(ModItems.PUMPKIN_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
     public static final DeferredBlock<Block> COFFEE_PANCAKES = BLOCKS.register("coffee_pancakes",
             () -> new PancakeBlock(ModItems.COFFEE_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
+    public static final DeferredBlock<Block> FROZEN_PANCAKES = BLOCKS.register("frozen_pancakes",
+            () -> new PancakeBlock(ModItems.FROZEN_PANCAKE, Block.Properties.ofFullCopy(Blocks.CAKE).sound(SoundType.WOOD)));
 
     // Feasts
     public static final DeferredBlock<Block> RICE_ROLL_ROYALE = BLOCKS.register("rice_roll_royale",

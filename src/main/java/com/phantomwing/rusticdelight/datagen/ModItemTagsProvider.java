@@ -11,6 +11,7 @@ import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
@@ -35,6 +36,20 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         addMinecraftTags();
         addCommonTags();
         addCompatibilityTags();
+    }
+
+    private static Item[] cheesecakes() {
+        return new Item[] {
+                ModItems.SYRUP_CHEESECAKE.get(), ModItems.CHERRY_BLOSSOM_CHEESECAKE.get(), ModItems.COFFEE_CHEESECAKE.get(),
+                ModItems.FROZEN_CHEESECAKE.get()
+        };
+    }
+
+    private static Item[] cheesecakeSlices() {
+        return new Item[] {
+                ModItems.SYRUP_CHEESECAKE_SLICE.get(), ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE.get(), ModItems.COFFEE_CHEESECAKE_SLICE.get(),
+                ModItems.FROZEN_CHEESECAKE_SLICE.get()
+        };
     }
 
     private void addModTags() {
@@ -68,6 +83,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .remove(ModItems.COFFEE_BEANS.get()) // We actually don't want to use our coffee beans here, because we require to roast them first.
                 .add(ModItems.ROASTED_COFFEE_BEANS.get())
                 .addOptional(ResourceLocation.fromNamespaceAndPath(CompatibilityTags.FARMERS_RESPITE, "coffee_beans"));
+
+        this.tag(ModTags.Items.ICE_INGREDIENTS)
+                .add(Items.SNOWBALL, Items.ICE, Items.PACKED_ICE, Items.BLUE_ICE);
 
         this.tag(ModTags.Items.COFFEE_FOOD_INGREDIENTS)
                 .add(ModItems.COFFEE.get(), ModItems.DARK_COFFEE.get())
@@ -188,9 +206,35 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             ModItems.DARK_COFFEE.get(),
             ModItems.PUMPKIN_COFFEE.get(),
             ModItems.CHERRY_BLOSSOM_COFFEE.get(),
+            ModItems.ICED_COFFEE.get(),
             ModItems.CHERRY_BLOSSOM_CHEESECAKE.get(),
             ModItems.SYRUP_CHEESECAKE.get(),
-            ModItems.COFFEE_CHEESECAKE.get()
+            ModItems.COFFEE_CHEESECAKE.get(),
+            ModItems.FROZEN_CHEESECAKE.get()
+        );
+
+        // Farmer's Delight
+        this.tag(vectorwing.farmersdelight.common.tag.ModTags.Items.PIES).add(cheesecakes());
+        this.tag(vectorwing.farmersdelight.common.tag.ModTags.Items.FEASTS).add(
+                ModItems.RICE_ROLL_ROYALE.get(),
+                ModItems.BELL_PEPPER_MEDLEY.get(),
+                ModItems.PALE_BELL_PEPPER_MEDLEY.get(),
+                ModItems.DARK_BELL_PEPPER_MEDLEY.get()
+        );
+        this.tag(vectorwing.farmersdelight.common.tag.ModTags.Items.SWEETS)
+                .add(cheesecakeSlices())
+                .add(ModItems.CHERRY_BLOSSOM_COOKIE.get(), ModItems.COFFEE_COOKIE.get(), ModItems.SYRUP_COOKIE.get(), ModItems.FROZEN_COOKIE.get(),
+                        ModItems.SWEET_SALAD.get(), ModItems.FRUIT_BEIGNET.get());
+        this.tag(vectorwing.farmersdelight.common.tag.ModTags.Items.DRINKS).add(
+                ModItems.COFFEE.get(),
+                ModItems.DARK_COFFEE.get(),
+                ModItems.MILK_COFFEE.get(),
+                ModItems.CHOCOLATE_COFFEE.get(),
+                ModItems.HONEY_COFFEE.get(),
+                ModItems.SYRUP_COFFEE.get(),
+                ModItems.PUMPKIN_COFFEE.get(),
+                ModItems.CHERRY_BLOSSOM_COFFEE.get(),
+                ModItems.ICED_COFFEE.get()
         );
 
         // Serene Seasons
@@ -449,7 +493,97 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(CommonTags.FOODS_COOKIE).add(
                 ModItems.CHERRY_BLOSSOM_COOKIE.get(),
                 ModItems.COFFEE_COOKIE.get(),
-                ModItems.SYRUP_COOKIE.get()
+                ModItems.SYRUP_COOKIE.get(),
+                ModItems.FROZEN_COOKIE.get()
+        );
+
+        this.tag(Tags.Items.FOODS_GOLDEN).add(
+                ModItems.GOLDEN_COFFEE_BEANS.get()
+        );
+
+        // As Farmer's Delight lists its pie slices, and its pies and feasts as eaten where they're placed.
+        this.tag(Tags.Items.FOODS_PIE).add(cheesecakeSlices());
+        this.tag(Tags.Items.FOODS_EDIBLE_WHEN_PLACED)
+                .add(cheesecakes())
+                .addTag(ModTags.Items.PANCAKES);
+
+        // Every other food goes straight into c:foods, which NeoForge fills with the subtags above.
+        // Batter and Cooking Oil are ingredients rather than food, edible or not.
+        this.tag(Tags.Items.FOODS).add(
+                ModItems.ROASTED_COFFEE_BEANS.get(),
+                ModItems.BAKED_POTATO_SLICES.get(),
+                ModItems.ROASTED_BELL_PEPPER_GREEN.get(),
+                ModItems.ROASTED_BELL_PEPPER_YELLOW.get(),
+                ModItems.ROASTED_BELL_PEPPER_RED.get(),
+                ModItems.ROASTED_BELL_PEPPER_ORANGE.get(),
+                ModItems.ROASTED_BELL_PEPPER_WHITE.get(),
+                ModItems.ROASTED_BELL_PEPPER_PINK.get(),
+                ModItems.ROASTED_BELL_PEPPER_BLUE.get(),
+                ModItems.ROASTED_BELL_PEPPER_PURPLE.get(),
+                ModItems.ROASTED_BELL_PEPPER_BLACK.get(),
+                ModItems.ROASTED_BELL_PEPPER_SLICE_GREEN.get(),
+                ModItems.ROASTED_BELL_PEPPER_SLICE_YELLOW.get(),
+                ModItems.ROASTED_BELL_PEPPER_SLICE_RED.get(),
+                ModItems.ROASTED_BELL_PEPPER_SLICE_ORANGE.get(),
+                ModItems.ROASTED_BELL_PEPPER_SLICE_WHITE.get(),
+                ModItems.ROASTED_BELL_PEPPER_SLICE_PINK.get(),
+                ModItems.ROASTED_BELL_PEPPER_SLICE_BLUE.get(),
+                ModItems.ROASTED_BELL_PEPPER_SLICE_PURPLE.get(),
+                ModItems.ROASTED_BELL_PEPPER_SLICE_BLACK.get(),
+                ModItems.BELL_PEPPER_ROLL_GREEN.get(),
+                ModItems.BELL_PEPPER_ROLL_YELLOW.get(),
+                ModItems.BELL_PEPPER_ROLL_RED.get(),
+                ModItems.BELL_PEPPER_ROLL_ORANGE.get(),
+                ModItems.BELL_PEPPER_ROLL_WHITE.get(),
+                ModItems.BELL_PEPPER_ROLL_PINK.get(),
+                ModItems.BELL_PEPPER_ROLL_BLUE.get(),
+                ModItems.BELL_PEPPER_ROLL_PURPLE.get(),
+                ModItems.BELL_PEPPER_ROLL_BLACK.get(),
+                ModItems.STUFFED_BELL_PEPPER_GREEN.get(),
+                ModItems.STUFFED_BELL_PEPPER_YELLOW.get(),
+                ModItems.STUFFED_BELL_PEPPER_RED.get(),
+                ModItems.STUFFED_BELL_PEPPER_ORANGE.get(),
+                ModItems.STUFFED_BELL_PEPPER_WHITE.get(),
+                ModItems.STUFFED_BELL_PEPPER_PINK.get(),
+                ModItems.STUFFED_BELL_PEPPER_BLUE.get(),
+                ModItems.STUFFED_BELL_PEPPER_PURPLE.get(),
+                ModItems.STUFFED_BELL_PEPPER_BLACK.get(),
+                ModItems.BELL_PEPPER_PASTA.get(),
+                ModItems.CALAMARI_ROLL.get(),
+                ModItems.CHERRY_BLOSSOM_ROLL.get(),
+                ModItems.SPRING_ROLLS.get(),
+                ModItems.POTATO_SALAD.get(),
+                ModItems.SWEET_SALAD.get(),
+                ModItems.COFFEE_BRAISED_BEEF.get(),
+                ModItems.FRIED_CALAMARI.get(),
+                ModItems.FRIED_CHICKEN.get(),
+                ModItems.FRIED_DOUGH.get(),
+                ModItems.FRIED_DUMPLINGS.get(),
+                ModItems.FRIED_FISH.get(),
+                ModItems.FRIED_MUSHROOMS.get(),
+                ModItems.FRUIT_BEIGNET.get(),
+                ModItems.SYRUP_SANDWICH.get(),
+                ModItems.PANCAKE.get(),
+                ModItems.HONEY_PANCAKE.get(),
+                ModItems.CHOCOLATE_PANCAKE.get(),
+                ModItems.CHERRY_BLOSSOM_PANCAKE.get(),
+                ModItems.VEGETABLE_PANCAKE.get(),
+                ModItems.PUMPKIN_PANCAKE.get(),
+                ModItems.COFFEE_PANCAKE.get(),
+                ModItems.FROZEN_PANCAKE.get()
+        );
+
+        this.tag(Tags.Items.DRINKS).add(
+                ModItems.SYRUP.get(),
+                ModItems.COFFEE.get(),
+                ModItems.DARK_COFFEE.get(),
+                ModItems.MILK_COFFEE.get(),
+                ModItems.CHOCOLATE_COFFEE.get(),
+                ModItems.HONEY_COFFEE.get(),
+                ModItems.SYRUP_COFFEE.get(),
+                ModItems.PUMPKIN_COFFEE.get(),
+                ModItems.CHERRY_BLOSSOM_COFFEE.get(),
+                ModItems.ICED_COFFEE.get()
         );
     }
 }
