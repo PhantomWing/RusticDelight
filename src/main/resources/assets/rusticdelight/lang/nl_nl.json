@@ -217,6 +217,7 @@
   "rusticdelight.configuration.enable_potions": "Drankjes inschakelen",
   "rusticdelight.configuration.enable_villager_trades": "Handelen met dorpelingen inschakelen",
   "rusticdelight.configuration.enable_wandering_trader_trades": "Handelen met handelaar inschakelen",
+  "rusticdelight.configuration.coffee_keeps_phantoms_away": "Koffie houdt Fantomen op afstand",
   "rusticdelight.configuration.generate_random_loot": "Willekeurige buit genereren",
   "rusticdelight.configuration.squids_drop_calamari": "Voedsel van inktvis",
   "rusticdelight.configuration.enable_cotton": "Katoen inschakelen",

@@ -1,5 +1,6 @@
 package com.phantomwing.rusticdelight.item.custom;
 
+import com.phantomwing.rusticdelight.Configuration;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.LivingEntity;
@@ -10,7 +11,7 @@ import vectorwing.farmersdelight.common.item.DrinkableItem;
 
 /**
  * A coffee drink. Drinking one counts as rest, as waking up from a bed does,
- * so phantoms leave a player who keeps drinking coffee alone.
+ * so phantoms leave a player who keeps drinking coffee alone, unless the config turns it off.
  */
 public class CoffeeItem extends DrinkableItem
 {
@@ -20,7 +21,7 @@ public class CoffeeItem extends DrinkableItem
 
     @Override
     public void affectConsumer(ItemStack stack, Level level, LivingEntity consumer) {
-        if (consumer instanceof ServerPlayer player) {
+        if (consumer instanceof ServerPlayer player && Configuration.COFFEE_KEEPS_PHANTOMS_AWAY.get()) {
             player.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
         }
     }
