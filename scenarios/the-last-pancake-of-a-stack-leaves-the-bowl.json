@@ -1,0 +1,133 @@
+{
+  "name": "The last pancake of a stack leaves the bowl",
+  "gamemode": "survival",
+  "steps": [
+    {
+      "reset": true
+    },
+    {
+      "give": "rusticdelight:frozen_pancakes"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "use": [
+        0,
+        -1,
+        -2
+      ],
+      "face": "up"
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        0,
+        -2
+      ],
+      "is": "rusticdelight:frozen_pancakes"
+    },
+    {
+      "use": [
+        0,
+        0,
+        -2
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 3
+    },
+    {
+      "use": [
+        0,
+        0,
+        -2
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 3
+    },
+    {
+      "use": [
+        0,
+        0,
+        -2
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 3
+    },
+    {
+      "use": [
+        0,
+        0,
+        -2
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 3
+    },
+    {
+      "use": [
+        0,
+        0,
+        -2
+      ],
+      "face": "up"
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        0,
+        -2
+      ],
+      "is": "rusticdelight:frozen_pancakes",
+      "with": {
+        "servings": "5"
+      }
+    },
+    {
+      "use": [
+        0,
+        0,
+        -2
+      ],
+      "face": "up"
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        0,
+        -2
+      ],
+      "is": "minecraft:air"
+    },
+    {
+      "walk": [
+        0,
+        0,
+        -2
+      ]
+    },
+    {
+      "wait": 15
+    },
+    {
+      "expect": "inventory",
+      "has": "rusticdelight:frozen_pancake",
+      "count": 6
+    },
+    {
+      "expect": "inventory",
+      "has": "minecraft:bowl",
+      "count": 1
+    }
+  ]
+}

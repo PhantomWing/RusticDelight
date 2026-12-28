@@ -70,6 +70,8 @@ public class ModBlocks {
             props -> new PieBlock(props, () -> ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE));
     public static final Block COFFEE_CHEESECAKE = registerBlock("coffee_cheesecake", Blocks.CAKE,
             props -> new PieBlock(props, () -> ModItems.COFFEE_CHEESECAKE_SLICE));
+    public static final Block FROZEN_CHEESECAKE = registerBlock("frozen_cheesecake", Blocks.CAKE,
+            props -> new PieBlock(props, () -> ModItems.FROZEN_CHEESECAKE_SLICE));
     public static final Block PANCAKES = registerBlock("pancakes", Blocks.CAKE,
             props -> new PancakeBlock(() -> ModItems.PANCAKE, props.sound(BlockSoundSets.WOOD)));
     public static final Block HONEY_PANCAKES = registerBlock("honey_pancakes", Blocks.CAKE,
@@ -84,6 +86,8 @@ public class ModBlocks {
             props -> new PancakeBlock(() -> ModItems.PUMPKIN_PANCAKE, props.sound(BlockSoundSets.WOOD)));
     public static final Block COFFEE_PANCAKES = registerBlock("coffee_pancakes", Blocks.CAKE,
             props -> new PancakeBlock(() -> ModItems.COFFEE_PANCAKE, props.sound(BlockSoundSets.WOOD)));
+    public static final Block FROZEN_PANCAKES = registerBlock("frozen_pancakes", Blocks.CAKE,
+            props -> new PancakeBlock(() -> ModItems.FROZEN_PANCAKE, props.sound(BlockSoundSets.WOOD)));
 
     // Feasts
     public static final Block RICE_ROLL_ROYALE = registerBlock("rice_roll_royale", Blocks.CAKE,

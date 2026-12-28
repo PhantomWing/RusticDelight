@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "rusticdelight:config_boolean",
+      "settingId": "enable_pancakes"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:bowl",
+    "M": "rusticdelight:batter",
+    "T": "minecraft:sugar",
+    "X": "#rusticdelight:ice_ingredients",
+    "Y": "#c:drinks/milk"
+  },
+  "pattern": [
+    " T ",
+    "XMX",
+    "YBY"
+  ],
+  "result": {
+    "id": "rusticdelight:frozen_pancakes"
+  }
+}

@@ -5,7 +5,7 @@
       "settingId": "enable_coffee"
     }
   ],
-  "type": "minecraft:crafting_shapeless",
+  "type": "rusticdelight:coffee_crafting",
   "ingredients": [
     "rusticdelight:coffee",
     "#c:drinks/milk",

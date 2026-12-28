@@ -5,6 +5,7 @@ import com.phantomwing.rusticdelight.RusticDelight;
 import com.phantomwing.rusticdelight.block.ModBlocks;
 import com.phantomwing.rusticdelight.food.ConsumableValues;
 import com.phantomwing.rusticdelight.food.FoodValues;
+import com.phantomwing.rusticdelight.item.custom.CoffeeItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -90,14 +91,15 @@ public class ModItems {
     public static final Item COFFEE_BEANS = registerItemNameBlockWithTab("coffee_beans", ModBlocks.COFFEE_CROP, ItemFamily.COFFEE);
     public static final Item ROASTED_COFFEE_BEANS = registerWithTab("roasted_coffee_beans", foodItem(FoodValues.ROASTED_COFFEE_BEANS), ItemFamily.COFFEE);
     public static final Item GOLDEN_COFFEE_BEANS = registerWithTab("golden_coffee_beans", foodItem(FoodValues.GOLDEN_COFFEE_BEANS), ItemFamily.COFFEE);
-    public static final Item COFFEE = registerWithTab("coffee", props -> new ConsumableItem(props, true), bottleFoodItem(FoodValues.COFFEE, ConsumableValues.COFFEE), ItemFamily.COFFEE);
-    public static final Item DARK_COFFEE = registerWithTab("dark_coffee", props -> new ConsumableItem(props, true), bottleFoodItem(FoodValues.DARK_COFFEE, ConsumableValues.DARK_COFFEE), ItemFamily.COFFEE);
-    public static final Item MILK_COFFEE = registerWithTab("milk_coffee", props -> new ConsumableItem(props, true, true), bottleFoodItem(FoodValues.MILK_COFFEE, ConsumableValues.MILK_COFFEE), ItemFamily.COFFEE);
-    public static final Item CHOCOLATE_COFFEE = registerWithTab("chocolate_coffee", props -> new ConsumableItem(props, true, true), bottleFoodItem(FoodValues.CHOCOLATE_COFFEE, ConsumableValues.CHOCOLATE_COFFEE), ItemFamily.COFFEE);
-    public static final Item HONEY_COFFEE = registerWithTab("honey_coffee", props -> new ConsumableItem(props, true, true), bottleFoodItem(FoodValues.HONEY_COFFEE, ConsumableValues.HONEY_COFFEE), ItemFamily.COFFEE);
-    public static final Item SYRUP_COFFEE = registerWithTab("syrup_coffee", props -> new ConsumableItem(props, true, true), bottleFoodItem(FoodValues.SYRUP_COFFEE, ConsumableValues.SYRUP_COFFEE), ItemFamily.COFFEE, ItemFamily.SYRUP_FOODS);
-    public static final Item PUMPKIN_COFFEE = registerWithTab("pumpkin_coffee", props -> new ConsumableItem(props, true, true), bottleFoodItem(FoodValues.PUMPKIN_COFFEE, ConsumableValues.PUMPKIN_COFFEE), ItemFamily.COFFEE);
-    public static final Item CHERRY_BLOSSOM_COFFEE = registerWithTab("cherry_blossom_coffee", props -> new ConsumableItem(props, true, true), bottleFoodItem(FoodValues.CHERRY_BLOSSOM_COFFEE, ConsumableValues.CHERRY_BLOSSOM_COFFEE), ItemFamily.COFFEE, ItemFamily.CHERRY_BLOSSOM_FOODS);
+    public static final Item COFFEE = registerWithTab("coffee", props -> new CoffeeItem(props, false), bottleFoodItem(FoodValues.COFFEE, ConsumableValues.COFFEE), ItemFamily.COFFEE);
+    public static final Item DARK_COFFEE = registerWithTab("dark_coffee", props -> new CoffeeItem(props, false), bottleFoodItem(FoodValues.DARK_COFFEE, ConsumableValues.DARK_COFFEE), ItemFamily.COFFEE);
+    public static final Item ICED_COFFEE = registerWithTab("iced_coffee", props -> new CoffeeItem(props, false), bottleFoodItem(FoodValues.ICED_COFFEE, ConsumableValues.ICED_COFFEE), ItemFamily.COFFEE);
+    public static final Item MILK_COFFEE = registerWithTab("milk_coffee", props -> new CoffeeItem(props, true), bottleFoodItem(FoodValues.MILK_COFFEE, ConsumableValues.MILK_COFFEE), ItemFamily.COFFEE);
+    public static final Item CHOCOLATE_COFFEE = registerWithTab("chocolate_coffee", props -> new CoffeeItem(props, true), bottleFoodItem(FoodValues.CHOCOLATE_COFFEE, ConsumableValues.CHOCOLATE_COFFEE), ItemFamily.COFFEE);
+    public static final Item HONEY_COFFEE = registerWithTab("honey_coffee", props -> new CoffeeItem(props, true), bottleFoodItem(FoodValues.HONEY_COFFEE, ConsumableValues.HONEY_COFFEE), ItemFamily.COFFEE);
+    public static final Item SYRUP_COFFEE = registerWithTab("syrup_coffee", props -> new CoffeeItem(props, true), bottleFoodItem(FoodValues.SYRUP_COFFEE, ConsumableValues.SYRUP_COFFEE), ItemFamily.COFFEE, ItemFamily.SYRUP_FOODS);
+    public static final Item PUMPKIN_COFFEE = registerWithTab("pumpkin_coffee", props -> new CoffeeItem(props, true), bottleFoodItem(FoodValues.PUMPKIN_COFFEE, ConsumableValues.PUMPKIN_COFFEE), ItemFamily.COFFEE);
+    public static final Item CHERRY_BLOSSOM_COFFEE = registerWithTab("cherry_blossom_coffee", props -> new CoffeeItem(props, true), bottleFoodItem(FoodValues.CHERRY_BLOSSOM_COFFEE, ConsumableValues.CHERRY_BLOSSOM_COFFEE), ItemFamily.COFFEE, ItemFamily.CHERRY_BLOSSOM_FOODS);
     public static final Item COOKING_OIL = registerWithTab("cooking_oil", ConsumableItem::new, bottleFoodItem(FoodValues.COOKING_OIL, ConsumableValues.COOKING_OIL), ItemFamily.FRIED_FOODS);
     public static final Item SYRUP = registerWithTab("syrup", props -> new ConsumableItem(props, true), bottleFoodItem(FoodValues.SYRUP, ConsumableValues.SYRUP), ItemFamily.SYRUP_FOODS);
     public static final Item BATTER = registerWithTab("batter", ConsumableItem::new, bowlFoodItem(FoodValues.BATTER, ConsumableValues.BATTER), ItemFamily.BATTER);
@@ -138,6 +140,12 @@ public class ModItems {
             vectorwing.farmersdelight.common.FoodValues.PIE_SLICE,
             ConsumableValues.COFFEE_CHEESECAKE_SLICE
     ), ItemFamily.COFFEE);
+
+    public static final Item FROZEN_CHEESECAKE = registerPlaceableBlockWithTab(ModBlocks.FROZEN_CHEESECAKE, baseItem());
+    public static final Item FROZEN_CHEESECAKE_SLICE = registerWithTab("frozen_cheesecake_slice", foodItem(
+            vectorwing.farmersdelight.common.FoodValues.PIE_SLICE,
+            ConsumableValues.FROZEN_CHEESECAKE_SLICE
+    ));
     public static final Item SYRUP_COOKIE = registerWithTab("syrup_cookie", foodItem(
             vectorwing.farmersdelight.common.FoodValues.COOKIES, 
             vectorwing.farmersdelight.common.FoodValues.ConsumableValues.FAST_FOOD
@@ -150,6 +158,10 @@ public class ModItems {
             vectorwing.farmersdelight.common.FoodValues.COOKIES,
             vectorwing.farmersdelight.common.FoodValues.ConsumableValues.FAST_FOOD
     ), ItemFamily.COFFEE);
+    public static final Item FROZEN_COOKIE = registerWithTab("frozen_cookie", foodItem(
+            vectorwing.farmersdelight.common.FoodValues.COOKIES,
+            vectorwing.farmersdelight.common.FoodValues.ConsumableValues.FAST_FOOD
+    ));
     public static final Item SYRUP_SANDWICH = registerWithTab("syrup_sandwich", foodItem(FoodValues.SYRUP_SANDWICH), ItemFamily.SYRUP_FOODS);
     public static final Item FRUIT_BEIGNET = registerWithTab("fruit_beignet", props -> new ConsumableItem(props, true), foodItem(FoodValues.FRUIT_BEIGNET, ConsumableValues.FRUIT_BEIGNET), ItemFamily.FRIED_FOODS);
     public static final Item PANCAKES = registerPlaceableBlockWithTab(ModBlocks.PANCAKES, bowlItem(), ItemFamily.PANCAKES, ItemFamily.SYRUP_FOODS);
@@ -166,6 +178,8 @@ public class ModItems {
     public static final Item PUMPKIN_PANCAKE = registerWithTab("pumpkin_pancake", props -> new ConsumableItem(props, true), foodItem(FoodValues.PUMPKIN_PANCAKE, ConsumableValues.PUMPKIN_PANCAKE), ItemFamily.PANCAKES, ItemFamily.SYRUP_FOODS);
     public static final Item COFFEE_PANCAKES = registerPlaceableBlockWithTab(ModBlocks.COFFEE_PANCAKES, bowlItem(), ItemFamily.PANCAKES, ItemFamily.COFFEE);
     public static final Item COFFEE_PANCAKE = registerWithTab("coffee_pancake", props -> new ConsumableItem(props, true), foodItem(FoodValues.COFFEE_PANCAKE, ConsumableValues.COFFEE_PANCAKE), ItemFamily.PANCAKES, ItemFamily.COFFEE);
+    public static final Item FROZEN_PANCAKES = registerPlaceableBlockWithTab(ModBlocks.FROZEN_PANCAKES, bowlItem(), ItemFamily.PANCAKES);
+    public static final Item FROZEN_PANCAKE = registerWithTab("frozen_pancake", props -> new ConsumableItem(props, true), foodItem(FoodValues.FROZEN_PANCAKE, ConsumableValues.FROZEN_PANCAKE), ItemFamily.PANCAKES);
     public static final Item POTATO_SALAD = registerWithTab("potato_salad", props -> new ConsumableItem(props, true), bowlFoodItem(FoodValues.POTATO_SALAD, ConsumableValues.POTATO_SALAD));
     public static final Item SWEET_SALAD = registerWithTab("sweet_salad", props -> new ConsumableItem(props, true), bowlFoodItem(FoodValues.SWEET_SALAD, ConsumableValues.SWEET_SALAD));
     public static final Item STUFFED_BELL_PEPPER_GREEN = registerWithTab("stuffed_bell_pepper_green", foodItem(FoodValues.STUFFED_BELL_PEPPER), ItemFamily.BELL_PEPPER);

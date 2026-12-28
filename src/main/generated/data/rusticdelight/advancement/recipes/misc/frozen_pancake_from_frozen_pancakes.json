@@ -1,0 +1,38 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "rusticdelight:config_boolean",
+      "settingId": "enable_pancakes"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_frozen_pancakes": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rusticdelight:frozen_pancakes"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "rusticdelight:frozen_pancake_from_frozen_pancakes"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_frozen_pancakes"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rusticdelight:frozen_pancake_from_frozen_pancakes"
+    ]
+  }
+}
