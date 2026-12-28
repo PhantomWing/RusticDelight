@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "farmersdelight:pie_crust",
+    "M": "#c:drinks/milk",
+    "S": "minecraft:sugar",
+    "T": "#rusticdelight:ice_ingredients"
+  },
+  "pattern": [
+    "TTT",
+    "SSS",
+    "MCM"
+  ],
+  "result": {
+    "id": "rusticdelight:frozen_cheesecake"
+  }
+}

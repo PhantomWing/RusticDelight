@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "rusticdelight:frozen_cheesecake",
+        "state": {
+          "bites": "0"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rusticdelight:frozen_cheesecake"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "rusticdelight:blocks/frozen_cheesecake"
+}

@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "rusticdelight:config_boolean",
+      "settingId": "enable_pancakes"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 400,
+  "experience": 2.0,
+  "ingredients": [
+    "rusticdelight:batter",
+    "minecraft:sugar",
+    "#rusticdelight:ice_ingredients",
+    "#rusticdelight:ice_ingredients",
+    "#c:drinks/milk",
+    "#c:drinks/milk"
+  ],
+  "result": {
+    "id": "rusticdelight:frozen_pancakes"
+  }
+}

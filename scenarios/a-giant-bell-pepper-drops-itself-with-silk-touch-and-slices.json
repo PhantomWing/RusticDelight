@@ -1,0 +1,98 @@
+{
+  "name": "A Giant Bell Pepper drops itself with Silk Touch and slices without",
+  "gamemode": "survival",
+  "steps": [
+    {
+      "reset": true
+    },
+    {
+      "give": "minecraft:diamond_axe"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "command": "enchant @p minecraft:silk_touch 1"
+    },
+    {
+      "setblock": [
+        0,
+        0,
+        -2
+      ],
+      "block": "rusticdelight:bell_pepper_green_block"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "break": [
+        0,
+        0,
+        -2
+      ]
+    },
+    {
+      "walk": [
+        0,
+        0,
+        -2
+      ]
+    },
+    {
+      "wait": 15
+    },
+    {
+      "expect": "inventory",
+      "has": "rusticdelight:bell_pepper_green_block",
+      "count": 1
+    },
+    {
+      "expect": "inventory",
+      "lacks": "rusticdelight:bell_pepper_slice_green"
+    },
+    {
+      "reset": true
+    },
+    {
+      "give": "minecraft:diamond_axe"
+    },
+    {
+      "setblock": [
+        0,
+        0,
+        -2
+      ],
+      "block": "rusticdelight:bell_pepper_green_block"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "break": [
+        0,
+        0,
+        -2
+      ]
+    },
+    {
+      "walk": [
+        0,
+        0,
+        -2
+      ]
+    },
+    {
+      "wait": 15
+    },
+    {
+      "expect": "inventory",
+      "has": "rusticdelight:bell_pepper_slice_green",
+      "count": 3
+    },
+    {
+      "expect": "inventory",
+      "lacks": "rusticdelight:bell_pepper_green_block"
+    }
+  ]
+}
