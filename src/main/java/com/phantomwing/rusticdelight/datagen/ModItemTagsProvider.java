@@ -489,6 +489,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 CommonTags.FOODS_COOKED_CALAMARI
         );
 
+        // Soups
+        this.tag(Tags.Items.FOODS_SOUP).add(
+                ModItems.BELL_PEPPER_SOUP.get(),
+                ModItems.CALAMARI_SOUP.get()
+        );
+
         // Cookies
         this.tag(CommonTags.FOODS_COOKIE).add(
                 ModItems.CHERRY_BLOSSOM_COOKIE.get(),
