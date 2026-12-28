@@ -12,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.NotNull;
@@ -37,12 +38,12 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         valueLookupBuilder(ModTags.Items.COOKING_OIL_INGREDIENTS)
                 .add(ModItems.COTTON_SEEDS, Items.PUMPKIN_SEEDS)
                 .addOptionalTag(CommonTags.SEEDS_CANOLA)
-                .addOptionalTag(CommonTags.SEEDS_SUNFLOWER)
-                .addOptional(compatItem(CompatibilityTags.FRYCOOKS_DELIGHT, "canola_seeds"));
+                .addOptionalTag(CommonTags.SEEDS_SUNFLOWER);
+        addOptionalElement(ModTags.Items.COOKING_OIL_INGREDIENTS, compatItem(CompatibilityTags.FRYCOOKS_DELIGHT, "canola_seeds"));
 
         valueLookupBuilder(ModTags.Items.COOKING_OIL)
-                .add(ModItems.COOKING_OIL)
-                .addOptional(compatItem(CompatibilityTags.FRYCOOKS_DELIGHT, "canola_oil"));
+                .add(ModItems.COOKING_OIL);
+        addOptionalElement(ModTags.Items.COOKING_OIL, compatItem(CompatibilityTags.FRYCOOKS_DELIGHT, "canola_oil"));
 
         // Cherry blossom foods
         valueLookupBuilder(ModTags.Items.CHERRY_BLOSSOM_INGREDIENTS).add(
@@ -53,17 +54,17 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
 
         // Calamari
         valueLookupBuilder(ModTags.Items.CALAMARI_ROLL_INGREDIENTS)
-                .add(ModItems.CALAMARI_SLICE)
-                .addOptional(compatItem(CompatibilityTags.MINERS_DELIGHT, "tentacles"));
+                .add(ModItems.CALAMARI_SLICE);
+        addOptionalElement(ModTags.Items.CALAMARI_ROLL_INGREDIENTS, compatItem(CompatibilityTags.MINERS_DELIGHT, "tentacles"));
 
         // Coffee
         valueLookupBuilder(ModTags.Items.COFFEE_INGREDIENTS)
-                .add(ModItems.ROASTED_COFFEE_BEANS)
-                .addOptional(compatItem(CompatibilityTags.FARMERS_RESPITE, "coffee_beans"));
+                .add(ModItems.ROASTED_COFFEE_BEANS);
+        addOptionalElement(ModTags.Items.COFFEE_INGREDIENTS, compatItem(CompatibilityTags.FARMERS_RESPITE, "coffee_beans"));
 
         valueLookupBuilder(ModTags.Items.COFFEE_FOOD_INGREDIENTS)
-                .add(ModItems.COFFEE, ModItems.DARK_COFFEE)
-                .addOptional(compatItem(CompatibilityTags.FARMERS_RESPITE, "coffee"));
+                .add(ModItems.COFFEE, ModItems.DARK_COFFEE);
+        addOptionalElement(ModTags.Items.COFFEE_FOOD_INGREDIENTS, compatItem(CompatibilityTags.FARMERS_RESPITE, "coffee"));
         // Syrup
         valueLookupBuilder(ModTags.Items.SYRUP_INGREDIENTS).add(
                 Items.APPLE
@@ -379,13 +380,13 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
                 .add(
                         ModItems.CALAMARI,
                         ModItems.CALAMARI_SLICE
-                )
-                .addOptional(compatItem(CompatibilityTags.CULTURAL_DELIGHTS,"squid"))
-                .addOptional(compatItem(CompatibilityTags.CULTURAL_DELIGHTS,"glow_squid"))
-                .addOptional(compatItem(CompatibilityTags.CULTURAL_DELIGHTS,"raw_calamari"))
-                .addOptional(compatItem(CompatibilityTags.MINERS_DELIGHT,"squid"))
-                .addOptional(compatItem(CompatibilityTags.MINERS_DELIGHT,"glow_squid"))
-                .addOptional(compatItem(CompatibilityTags.MINERS_DELIGHT,"tentacles"));
+                );
+        addOptionalElement(CommonTags.FOODS_RAW_CALAMARI, compatItem(CompatibilityTags.CULTURAL_DELIGHTS, "squid"));
+        addOptionalElement(CommonTags.FOODS_RAW_CALAMARI, compatItem(CompatibilityTags.CULTURAL_DELIGHTS, "glow_squid"));
+        addOptionalElement(CommonTags.FOODS_RAW_CALAMARI, compatItem(CompatibilityTags.CULTURAL_DELIGHTS, "raw_calamari"));
+        addOptionalElement(CommonTags.FOODS_RAW_CALAMARI, compatItem(CompatibilityTags.MINERS_DELIGHT, "squid"));
+        addOptionalElement(CommonTags.FOODS_RAW_CALAMARI, compatItem(CompatibilityTags.MINERS_DELIGHT, "glow_squid"));
+        addOptionalElement(CommonTags.FOODS_RAW_CALAMARI, compatItem(CompatibilityTags.MINERS_DELIGHT, "tentacles"));
         valueLookupBuilder(CommonTags.FOODS_RAW_SQUID).add(
                 ModItems.CALAMARI,
                 ModItems.CALAMARI_SLICE
@@ -419,9 +420,15 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         );
     }
 
-    private Item compatItem(String namespace, String itemName) {
-        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM,ResourceLocation.fromNamespaceAndPath(namespace, itemName));
-        return new Item(new Item.Properties().setId(key));
+    private ResourceLocation compatItem(String namespace, String itemName) {
+        return ResourceLocation.fromNamespaceAndPath(namespace, itemName);
+    }
+
+    // Items can't be instantiated during datagen (intrusive holders are disabled), so optional
+    // compat entries go through the ResourceKey-based appender. It writes to the same underlying
+    // tag builder as valueLookupBuilder.
+    private void addOptionalElement(TagKey<Item> tagKey, ResourceLocation id) {
+        builder(tagKey).addOptional(ResourceKey.create(Registries.ITEM, id));
     }
 
 }

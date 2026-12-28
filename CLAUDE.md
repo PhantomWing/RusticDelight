@@ -24,7 +24,7 @@ published against the base MC version (`dependency-sources.md`). REI and JEI ava
 
 - `fabric/1.21.7` is on the same rung, compiling against 1.21.7. Which of the two stays a line is undecided.
 - Java 21, Mojang mappings with Parchment.
-- Datagen: `runDatagen`. Output: `src/main/generated/resources`, never hand-edited. **Not pinned with `modId = mod_id`**: check its diff for files in the `minecraft` namespace (`fabric-loom.md`).
+- Datagen: `runDatagen`. Output: `src/main/generated/resources`, never hand-edited. Pinned to this mod with `modId`.
 - No game tests yet. Writing the first one for whatever is ported next is the highest-value test available (`verification.md`).
 - No `publishMods` on this line: add the block before publishing it through the plugin (`publishing.md`).
 - GitHub Actions: `build.yml`.
