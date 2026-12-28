@@ -217,6 +217,7 @@
   "rusticdelight.configuration.enable_potions": "Tränke aktivieren",
   "rusticdelight.configuration.enable_villager_trades": "Dorfbewohnerhandel ermöglichen",
   "rusticdelight.configuration.enable_wandering_trader_trades": "Handel mit wandernden Händlern ermöglichen",
+  "rusticdelight.configuration.coffee_keeps_phantoms_away": "Kaffee hält Phantome fern",
   "rusticdelight.configuration.generate_random_loot": "Zufallsbeute erzeugen",
   "rusticdelight.configuration.squids_drop_calamari": "Calamari aus Tintenfischen",
   "rusticdelight.configuration.enable_cotton": "Baumwolle aktivieren",
