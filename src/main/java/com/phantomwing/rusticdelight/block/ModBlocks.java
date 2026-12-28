@@ -82,6 +82,8 @@ public class ModBlocks {
             new PieBlock(AbstractBlock.Settings.copy(Blocks.CAKE), () -> ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE));
     public static final Block COFFEE_CHEESECAKE = registerBlock("coffee_cheesecake",
             new PieBlock(AbstractBlock.Settings.copy(Blocks.CAKE), () -> ModItems.COFFEE_CHEESECAKE_SLICE));
+    public static final Block FROZEN_CHEESECAKE = registerBlock("frozen_cheesecake",
+            new PieBlock(AbstractBlock.Settings.copy(Blocks.CAKE), () -> ModItems.FROZEN_CHEESECAKE_SLICE));
     public static final Block PANCAKES = registerBlock("pancakes",
             new PancakeBlock(() -> ModItems.PANCAKE, AbstractBlock.Settings.copy(Blocks.CAKE).sounds(BlockSoundGroup.WOOD)));
     public static final Block HONEY_PANCAKES = registerBlock("honey_pancakes",
@@ -96,6 +98,8 @@ public class ModBlocks {
             new PancakeBlock(() -> ModItems.PUMPKIN_PANCAKE, AbstractBlock.Settings.copy(Blocks.CAKE).sounds(BlockSoundGroup.WOOD)));
     public static final Block COFFEE_PANCAKES = registerBlock("coffee_pancakes",
             new PancakeBlock(() -> ModItems.COFFEE_PANCAKE, AbstractBlock.Settings.copy(Blocks.CAKE).sounds(BlockSoundGroup.WOOD)));
+    public static final Block FROZEN_PANCAKES = registerBlock("frozen_pancakes",
+            new PancakeBlock(() -> ModItems.FROZEN_PANCAKE, AbstractBlock.Settings.copy(Blocks.CAKE).sounds(BlockSoundGroup.WOOD)));
 
     // Feasts
     public static final Block RICE_ROLL_ROYALE = registerBlock("rice_roll_royale",

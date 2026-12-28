@@ -8,19 +8,20 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.world.World;
-import vectorwing.farmersdelight.common.item.DrinkableItem;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 
-public class ChocolateCoffeeItem extends DrinkableItem
+public class ChocolateCoffeeItem extends CoffeeItem
 {
     public ChocolateCoffeeItem(Item.Settings settings) {
-        super(settings, true, true);
+        super(settings, true);
     }
 
     @Override
     public void affectConsumer(ItemStack stack, World level, LivingEntity consumer) {
+        super.affectConsumer(stack, level, consumer);
+
         Iterator<StatusEffectInstance> itr = consumer.getStatusEffects().iterator();
         ArrayList<StatusEffect> compatibleEffects = new ArrayList<>();
 

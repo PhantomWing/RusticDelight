@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rusticdelight:frozen_pancake"
+    },
+    {
+      "item": "rusticdelight:frozen_pancake"
+    },
+    {
+      "item": "rusticdelight:frozen_pancake"
+    },
+    {
+      "item": "rusticdelight:frozen_pancake"
+    },
+    {
+      "item": "rusticdelight:frozen_pancake"
+    },
+    {
+      "item": "rusticdelight:frozen_pancake"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "item": "rusticdelight:frozen_pancakes"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "rusticdelight:config_boolean",
+      "settingId": "enable_pancakes"
+    }
+  ]
+}

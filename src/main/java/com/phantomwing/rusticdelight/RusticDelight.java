@@ -6,6 +6,7 @@ import com.phantomwing.rusticdelight.event.ModEvents;
 import com.phantomwing.rusticdelight.item.ModItems;
 import com.phantomwing.rusticdelight.itemGroup.ModItemGroups;
 import com.phantomwing.rusticdelight.potion.ModPotions;
+import com.phantomwing.rusticdelight.recipe.ModRecipes;
 import com.phantomwing.rusticdelight.util.AnimalFoodHelper;
 import com.phantomwing.rusticdelight.util.ChestLootHelper;
 import com.phantomwing.rusticdelight.util.ComposterHelper;
@@ -34,6 +35,7 @@ public class RusticDelight implements ModInitializer {
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
 		ModPotions.registerModPotions();
+		ModRecipes.registerModRecipes();
 
 		// World
 		ModPlacementModifiers.registerPlacementModifiers();

@@ -4,6 +4,8 @@ import com.google.common.collect.Maps;
 import com.phantomwing.rusticdelight.RusticDelight;
 import com.phantomwing.rusticdelight.block.ModBlocks;
 import com.phantomwing.rusticdelight.item.custom.ChocolateCoffeeItem;
+import com.phantomwing.rusticdelight.item.custom.CoffeeItem;
+import com.phantomwing.rusticdelight.item.custom.IcedCoffeeItem;
 import com.phantomwing.rusticdelight.item.custom.MilkCoffeeItem;
 import com.phantomwing.rusticdelight.food.FoodValues;
 import net.minecraft.block.Block;
@@ -137,10 +139,12 @@ public class ModItems {
             baseItem().food(FoodValues.GOLDEN_COFFEE_BEANS)), ItemFamily.COFFEE);
 
     // Coffee
-    public static final Item COFFEE = registerWithTab("coffee", new DrinkableItem(
-            bottleItem().food(FoodValues.COFFEE), true), ItemFamily.COFFEE);
-    public static final Item DARK_COFFEE = registerWithTab("dark_coffee", new DrinkableItem(
-            bottleItem().food(FoodValues.DARK_COFFEE), true), ItemFamily.COFFEE);
+    public static final Item COFFEE = registerWithTab("coffee", new CoffeeItem(
+            bottleItem().food(FoodValues.COFFEE), false), ItemFamily.COFFEE);
+    public static final Item DARK_COFFEE = registerWithTab("dark_coffee", new CoffeeItem(
+            bottleItem().food(FoodValues.DARK_COFFEE), false), ItemFamily.COFFEE);
+    public static final Item ICED_COFFEE = registerWithTab("iced_coffee", new IcedCoffeeItem(
+            bottleItem().food(FoodValues.ICED_COFFEE)), ItemFamily.COFFEE);
     public static final Item MILK_COFFEE = registerWithTab("milk_coffee", new MilkCoffeeItem(
             bottleItem().food(FoodValues.MILK_COFFEE)), ItemFamily.COFFEE);
 
@@ -225,6 +229,10 @@ public class ModItems {
     public static final Item COFFEE_CHEESECAKE_SLICE = registerWithTab("coffee_cheesecake_slice", new ConsumableItem(
             baseItem().food(FoodValues.COFFEE_CHEESECAKE_SLICE)), ItemFamily.COFFEE);
 
+    public static final Item FROZEN_CHEESECAKE = registerPlaceableBlockWithTab(ModBlocks.FROZEN_CHEESECAKE, baseItem());
+    public static final Item FROZEN_CHEESECAKE_SLICE = registerWithTab("frozen_cheesecake_slice", new ConsumableItem(
+            baseItem().food(FoodValues.FROZEN_CHEESECAKE_SLICE)));
+
     // Cookies
     public static final Item SYRUP_COOKIE = registerWithTab("syrup_cookie", new Item(
             baseItem().food(vectorwing.farmersdelight.common.FoodValues.COOKIES)), ItemFamily.SYRUP_FOODS);
@@ -232,6 +240,8 @@ public class ModItems {
             baseItem().food(vectorwing.farmersdelight.common.FoodValues.COOKIES)), ItemFamily.CHERRY_BLOSSOM_FOODS);
     public static final Item COFFEE_COOKIE = registerWithTab("coffee_cookie", new Item(
             baseItem().food(vectorwing.farmersdelight.common.FoodValues.COOKIES)), ItemFamily.COFFEE);
+    public static final Item FROZEN_COOKIE = registerWithTab("frozen_cookie", new Item(
+            baseItem().food(vectorwing.farmersdelight.common.FoodValues.COOKIES)));
 
     // Sweets
     public static final Item SYRUP_SANDWICH = registerWithTab("syrup_sandwich", new Item(
@@ -261,6 +271,9 @@ public class ModItems {
     public static final Item COFFEE_PANCAKES = registerPlaceableBlockWithTab(ModBlocks.COFFEE_PANCAKES, bowlItem(), ItemFamily.PANCAKES, ItemFamily.COFFEE);
     public static final Item COFFEE_PANCAKE = registerWithTab("coffee_pancake", new ConsumableItem(
             baseItem().food(FoodValues.COFFEE_PANCAKE), true), ItemFamily.PANCAKES, ItemFamily.COFFEE);
+    public static final Item FROZEN_PANCAKES = registerPlaceableBlockWithTab(ModBlocks.FROZEN_PANCAKES, bowlItem(), ItemFamily.PANCAKES);
+    public static final Item FROZEN_PANCAKE = registerWithTab("frozen_pancake", new ConsumableItem(
+            baseItem().food(FoodValues.FROZEN_PANCAKE), true), ItemFamily.PANCAKES);
 
     // Salads
     public static final Item POTATO_SALAD = registerWithTab("potato_salad", new ConsumableItem(

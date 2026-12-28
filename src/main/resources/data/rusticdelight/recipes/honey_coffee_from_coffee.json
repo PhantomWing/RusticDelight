@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "rusticdelight:coffee_crafting",
   "category": "misc",
   "ingredients": [
     {

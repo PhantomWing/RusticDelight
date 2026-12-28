@@ -9,6 +9,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.particle.BlockStateParticleEffect;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
@@ -166,9 +167,10 @@ public class PancakeBlock extends Block {
         if (present > 1) {
             level.setBlockState(pos, state.with(SERVINGS, servingsFor(present - 1)), Block.NOTIFY_ALL);
         } else {
-            // No loot: takeServing already handed the player this last pancake, and the loot table
-            // would drop the block's remaining serving a second time.
+            // Not the loot table: takeServing already handed the player this last pancake, and the
+            // loot would drop it a second time. The bowl is all that is left.
             level.breakBlock(pos, false);
+            Block.dropStack(level, pos, new ItemStack(Items.BOWL));
         }
     }
 

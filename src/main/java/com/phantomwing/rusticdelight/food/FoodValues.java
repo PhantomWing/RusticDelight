@@ -14,10 +14,10 @@ public class FoodValues {
             .statusEffect(new StatusEffectInstance(StatusEffects.HUNGER, 600, 0), 0.3F).snack().build();
     public static final FoodComponent COOKING_OIL = (new FoodComponent.Builder())
             .hunger(2).saturationModifier(0.3F)
-            .statusEffect(new StatusEffectInstance(StatusEffects.NAUSEA, 400, 0), 0.5f).snack().build();
+            .statusEffect(new StatusEffectInstance(StatusEffects.NAUSEA, 400, 0), 0.5f).build();
     public static final FoodComponent SYRUP = (new FoodComponent.Builder())
             .hunger(2).saturationModifier(0.2F)
-            .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 300, 0, false, false), 1.0F).snack().build();
+            .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 300, 0, false, false), 1.0F).build();
 
     // Basic foods
     public static final FoodComponent BELL_PEPPER = (new FoodComponent.Builder())
@@ -39,61 +39,58 @@ public class FoodValues {
     public static final FoodComponent CALAMARI = (new FoodComponent.Builder())
             .hunger(2).saturationModifier(0.2F).build();
     public static final FoodComponent CALAMARI_SLICE = (new FoodComponent.Builder())
-            .hunger(1).saturationModifier(0.1F).build();
+            .hunger(1).saturationModifier(0.1F).snack().build();
     public static final FoodComponent COOKED_CALAMARI = (new FoodComponent.Builder())
             .hunger(5).saturationModifier(0.6F).build();
     public static final FoodComponent COOKED_CALAMARI_SLICE = (new FoodComponent.Builder())
-            .hunger(3).saturationModifier(0.6F).build();
+            .hunger(3).saturationModifier(0.6F).snack().build();
 
     // Drinks
     public static final FoodComponent COFFEE = (new FoodComponent.Builder())
             .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 1800, 0), 1.0f)
             .statusEffect(new StatusEffectInstance(StatusEffects.HASTE, 1800, 0), 1.0f)
             .alwaysEdible()
-            .snack()
             .build();
     public static final FoodComponent MILK_COFFEE = (new FoodComponent.Builder())
             .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 1200, 0), 1.0f)
             .statusEffect(new StatusEffectInstance(StatusEffects.HASTE, 1200, 0), 1.0f)
             .alwaysEdible()
-            .snack()
             .build();
     public static final FoodComponent CHOCOLATE_COFFEE = (new FoodComponent.Builder())
             .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 1200, 0), 1.0f)
             .statusEffect(new StatusEffectInstance(StatusEffects.HASTE, 1200, 0), 1.0f)
             .alwaysEdible()
-            .snack()
             .build();
     public static final FoodComponent HONEY_COFFEE = (new FoodComponent.Builder())
             .hunger(6).saturationModifier(0.1F)
             .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 1200, 0), 1.0f)
             .statusEffect(new StatusEffectInstance(StatusEffects.HASTE, 1200, 0), 1.0f)
             .alwaysEdible()
-            .snack()
             .build();
     public static final FoodComponent DARK_COFFEE = (new FoodComponent.Builder())
             .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 900, 1), 1.0f)
             .statusEffect(new StatusEffectInstance(StatusEffects.HASTE, 900, 1), 1.0f)
             .alwaysEdible()
-            .snack()
             .build();
     public static final FoodComponent SYRUP_COFFEE = (new FoodComponent.Builder())
             .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 1800, 0), 1.0f)
             .statusEffect(new StatusEffectInstance(StatusEffects.HASTE, 1800, 0), 1.0f)
             .alwaysEdible()
-            .snack()
             .build();
     public static final FoodComponent PUMPKIN_COFFEE = (new FoodComponent.Builder())
             .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 1200, 0), 1.0f)
             .statusEffect(new StatusEffectInstance(StatusEffects.HASTE, 1200, 1), 1.0f)
             .alwaysEdible()
-            .snack()
             .build();
     public static final FoodComponent CHERRY_BLOSSOM_COFFEE = (new FoodComponent.Builder())
             .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 1200, 1), 1.0f)
             .statusEffect(new StatusEffectInstance(StatusEffects.HASTE, 1200, 0), 1.0f)
             .alwaysEdible()
-            .snack()
+            .build();
+    public static final FoodComponent ICED_COFFEE = (new FoodComponent.Builder())
+            .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 3600, 0), 1.0f)
+            .statusEffect(new StatusEffectInstance(StatusEffects.HASTE, 3600, 0), 1.0f)
+            .alwaysEdible()
             .build();
 
     // Sweets
@@ -123,11 +120,19 @@ public class FoodValues {
     public static final FoodComponent COFFEE_PANCAKE = (new FoodComponent.Builder())
             .hunger(4).saturationModifier(0.6F)
             .statusEffect(new StatusEffectInstance(StatusEffects.HASTE, 600, 0, false, false), 1.0F).build();
+    public static final FoodComponent FROZEN_PANCAKE = (new FoodComponent.Builder())
+            .hunger(4).saturationModifier(0.6F)
+            .statusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 900, 0, false, false), 1.0F).build();
     // Farmer's Delight's PIE_SLICE, plus the Haste every other coffee item carries.
     public static final FoodComponent COFFEE_CHEESECAKE_SLICE = (new FoodComponent.Builder())
             .hunger(3).saturationModifier(0.3F).snack()
             .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 600, 0, false, false), 1.0F)
             .statusEffect(new StatusEffectInstance(StatusEffects.HASTE, 600, 0, false, false), 1.0F).build();
+    // Farmer's Delight's PIE_SLICE, plus the Night Vision of the other frozen food.
+    public static final FoodComponent FROZEN_CHEESECAKE_SLICE = (new FoodComponent.Builder())
+            .hunger(3).saturationModifier(0.3F).snack()
+            .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, 600, 0, false, false), 1.0F)
+            .statusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 600, 0, false, false), 1.0F).build();
 
     // Handheld foods
     public static final FoodComponent CALAMARI_ROLL = (new FoodComponent.Builder())
