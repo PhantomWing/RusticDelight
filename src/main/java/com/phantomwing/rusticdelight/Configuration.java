@@ -67,6 +67,10 @@ public class Configuration {
     public static final String GENERATE_RANDOM_LOOT_ID = "generate_random_loot";
     public static ForgeConfigSpec.BooleanValue GENERATE_RANDOM_LOOT;
 
+    // Coffee as rest
+    public static final String COFFEE_KEEPS_PHANTOMS_AWAY_ID = "coffee_keeps_phantoms_away";
+    public static ForgeConfigSpec.BooleanValue COFFEE_KEEPS_PHANTOMS_AWAY;
+
     public static int getIntConfigurationValue(String id) {
         return switch (id) {
             case CHANCE_WILD_COTTON_ID -> Configuration.CHANCE_WILD_COTTON.get();
@@ -85,6 +89,7 @@ public class Configuration {
             case ENABLE_WANDERING_TRADER_TRADES_ID -> Configuration.ENABLE_WANDERING_TRADER_TRADES.get();
             case GENERATE_VILLAGE_FARM_CROPS_ID -> Configuration.GENERATE_VILLAGE_FARM_CROPS.get();
             case GENERATE_RANDOM_LOOT_ID -> Configuration.GENERATE_RANDOM_LOOT.get();
+            case COFFEE_KEEPS_PHANTOMS_AWAY_ID -> Configuration.COFFEE_KEEPS_PHANTOMS_AWAY.get();
             case ENABLE_COTTON_ID -> Configuration.ENABLE_COTTON.get();
             case ENABLE_COFFEE_ID -> Configuration.ENABLE_COFFEE.get();
             case ENABLE_BELL_PEPPERS_ID -> Configuration.ENABLE_BELL_PEPPERS.get();
@@ -117,6 +122,7 @@ public class Configuration {
         ENABLE_POTIONS = COMMON_BUILDER.comment("Should players be able to brew Rustic Delight potions?").define(ENABLE_POTIONS_ID, true);
         GENERATE_VILLAGE_FARM_CROPS = COMMON_BUILDER.comment("Should Rustic Delight crops (bell peppers, cotton, coffee) generate in village farm plots?").define(GENERATE_VILLAGE_FARM_CROPS_ID, true);
         GENERATE_RANDOM_LOOT = COMMON_BUILDER.comment("Should Rustic Delight items appear in structure chests? They replace an existing item (for example wheat seeds become cotton seeds) rather than being added, so chests never end up fuller than vanilla.").define(GENERATE_RANDOM_LOOT_ID, true);
+        COFFEE_KEEPS_PHANTOMS_AWAY = COMMON_BUILDER.comment("Should drinking coffee count as rest? It keeps Phantoms away, as sleeping in a bed does.").define(COFFEE_KEEPS_PHANTOMS_AWAY_ID, true);
 
         // Crop family master toggles. Disabling a family makes its entire content chain unobtainable:
         // removed from the creative tab, no wild/giant worldgen, no village-farm gen, and no trades.

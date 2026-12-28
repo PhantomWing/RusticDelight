@@ -217,6 +217,7 @@
   "rusticdelight.configuration.enable_potions": "Habilitar pociones",
   "rusticdelight.configuration.enable_villager_trades": "Habilitar comercios con aldeanos",
   "rusticdelight.configuration.enable_wandering_trader_trades": "Habilitar comercios con comerciantes nómades",
+  "rusticdelight.configuration.coffee_keeps_phantoms_away": "El café ahuyenta a los phantoms",
   "rusticdelight.configuration.generate_random_loot": "Generar botín aleatorio",
   "rusticdelight.configuration.squids_drop_calamari": "Los calamares sueltan su carne",
   "rusticdelight.configuration.enable_cotton": "Habilitar algodón",

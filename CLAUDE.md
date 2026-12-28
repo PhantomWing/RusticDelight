@@ -26,6 +26,9 @@ published against the base MC version (`dependency-sources.md`). REI and JEI ava
 - Java 17, Mojang mappings with Parchment.
 - Datagen: `runData`. Output: `src/generated/resources`, never hand-edited.
 - Game tests in `src/test` (`runGameTestServer`), laid out as Chopper's Delight's 1.20.1 line: `GameTests` lists them, `TestCompat` holds the calls that differ by version. The first checks that content a player turned off is in no creative tab, which JEI and EMI list from.
+- The Iced Coffee icon (2026-12-29, the developer's choice): their own drawing with only its shades changed, browns from a photo
+  of an iced americano: clear red-brown at the top, their near-black at the bottom, no tan or cream (that read as milk). Its
+  coaster has the same shades, row for row.
 - The placed Frozen Pancakes and Frozen Cheesecake (2026-12-28, the developer's choices): recolours, their patterns and shapes
   as before. Pancakes fully blue, `#3a8ac8` to `#a4dafb`, no baked edges; the cheesecake's glaze in the same blue with a few
   shine pixels; frosting and cream a clean white with faint sky-blue shadows, never beige ("very dirty"); nothing on top. The

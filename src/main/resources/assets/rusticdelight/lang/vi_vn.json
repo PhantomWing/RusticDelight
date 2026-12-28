@@ -217,6 +217,7 @@
   "rusticdelight.configuration.enable_potions": "Cho phép thêm lọ thuốc",
   "rusticdelight.configuration.enable_villager_trades": "Cho phép vật phẩm của mod có trong giao dịch với dân làng",
   "rusticdelight.configuration.enable_wandering_trader_trades": "Cho phép vật phẩm của mod có trong giao dịch với thương nhân lang thang",
+  "rusticdelight.configuration.coffee_keeps_phantoms_away": "Cà phê giúp tránh Phantom",
   "rusticdelight.configuration.generate_random_loot": "Tạo vật phẩm ngẫu nhiên",
   "rusticdelight.configuration.squids_drop_calamari": "Cho phép mực rớt thịt mực",
   "rusticdelight.configuration.enable_cotton": "Cho phép bông vải",

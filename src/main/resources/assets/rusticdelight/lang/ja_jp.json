@@ -217,6 +217,7 @@
   "rusticdelight.configuration.enable_potions": "ポーション",
   "rusticdelight.configuration.enable_villager_trades": "村人の取引",
   "rusticdelight.configuration.enable_wandering_trader_trades": "行商人の取引",
+  "rusticdelight.configuration.coffee_keeps_phantoms_away": "コーヒーでファントムを防ぐ",
   "rusticdelight.configuration.generate_random_loot": "ランダムな戦利品を生成",
   "rusticdelight.configuration.squids_drop_calamari": "イカのドロップ",
   "rusticdelight.configuration.enable_cotton": "綿花",

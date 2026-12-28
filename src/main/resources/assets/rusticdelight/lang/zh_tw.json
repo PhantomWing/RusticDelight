@@ -217,6 +217,7 @@
   "rusticdelight.configuration.enable_potions": "藥水模組啟用",
   "rusticdelight.configuration.enable_villager_trades": "村民模組交易啟用",
   "rusticdelight.configuration.enable_wandering_trader_trades": "流浪商人模組交易啟用",
+  "rusticdelight.configuration.coffee_keeps_phantoms_away": "咖啡可驅趕夜魅",
   "rusticdelight.configuration.generate_random_loot": "生成隨機戰利品",
   "rusticdelight.configuration.squids_drop_calamari": "是否掉落魷魚",
   "rusticdelight.configuration.enable_cotton": "棉花啟用",
