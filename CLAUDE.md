@@ -28,7 +28,8 @@ published against the base MC version (`dependency-sources.md`). REI and JEI ava
 - The placed Frozen Pancakes and Frozen Cheesecake (2026-12-28, the developer's choices): recolours, their patterns and shapes
   as before. Pancakes fully blue, `#3a8ac8` to `#a4dafb`, no baked edges; the cheesecake's glaze in the same blue with a few
   shine pixels; frosting and cream a clean white with faint sky-blue shadows, never beige ("very dirty"); nothing on top. The
-  item icons and the coasters have colours of their own, so a change to one isn't carried over to the others unasked.
+  pancake's and the cheesecake slice's coasters are in the same colours; the item icons and the cookie's coaster have
+  their own. A change to one isn't carried over to the others unasked.
 - Published with `publishMods` from `build.gradle`, with the `-PpublishDryRun` flag. Uploads are tagged from `supported_minecraft_versions`.
 - GitHub Actions: `build.yml`.
 - Hand-authored access widener: `src/main/resources/rusticdelight.accesswidener`. A first suspect when a port fails to load.
