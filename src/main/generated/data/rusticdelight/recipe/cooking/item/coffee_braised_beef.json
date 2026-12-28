@@ -1,6 +1,5 @@
 {
   "type": "farmersdelight:cooking",
-  "category": "drinks",
   "container": {
     "count": 1,
     "id": "minecraft:bowl"
@@ -13,6 +12,7 @@
     "#c:foods/carrot",
     "#c:foods/potato"
   ],
+  "recipe_book_tab": "drinks",
   "result": {
     "count": 1,
     "id": "rusticdelight:coffee_braised_beef"

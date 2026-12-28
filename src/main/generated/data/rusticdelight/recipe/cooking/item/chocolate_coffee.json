@@ -1,6 +1,5 @@
 {
   "type": "farmersdelight:cooking",
-  "category": "drinks",
   "container": {
     "count": 1,
     "id": "minecraft:glass_bottle"
@@ -14,6 +13,7 @@
     "minecraft:cocoa_beans",
     "minecraft:cocoa_beans"
   ],
+  "recipe_book_tab": "drinks",
   "result": {
     "count": 1,
     "id": "rusticdelight:chocolate_coffee"
