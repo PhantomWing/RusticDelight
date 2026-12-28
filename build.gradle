@@ -62,9 +62,10 @@ dependencies {
 		parchment("org.parchmentmc.data:parchment-${minecraft_version}:${parchment_version}@zip")
 	}
 
-	// Farmer's Delight Refabricated
-	modImplementation("vectorwing:FarmersDelight:${minecraft_version}-${farmersdelight_version}+refabricated") {
+	// Farmer's Delight Refabricated, whose 1.21.8 build covers 1.21.7 too
+	modImplementation("vectorwing:FarmersDelight:1.21.8-${farmersdelight_version}+refabricated") {
 		exclude(group: "net.fabricmc")
+		exclude(group: "net.fabricmc.fabric-api")
 	}
 
 	// Cloth Config API

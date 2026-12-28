@@ -1,8 +1,12 @@
 # 1.5.1
 
+### Changes
+- Updated Farmer's Delight Refabricated to 3.3.3 (3.3.0 is now the minimum required version)
+
 ### Fixes
 - Fixed Mod Menu showing no icon for Rustic Delight
 - Fixed Fried Rice having two recipes, one of which didn't take Cooking Oil
+- Fixed cooking recipes showing under the wrong tab of the Cooking Pot's recipe book
 
 
 # 1.5.0
