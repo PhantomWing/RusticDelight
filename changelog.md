@@ -4,6 +4,7 @@
 - Fixed Mod Menu showing no icon for Rustic Delight
 - Fixed Fried Rice having two recipes, one of which didn't take Cooking Oil
 - Fixed cooking recipes showing under the wrong tab of the Cooking Pot's recipe book
+- Added Cloth Config as a dependency
 
 
 # 1.5.0
