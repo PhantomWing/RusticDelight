@@ -217,6 +217,7 @@
   "rusticdelight.configuration.enable_potions": "물약 활성화",
   "rusticdelight.configuration.enable_villager_trades": "주민 거래 활성화",
   "rusticdelight.configuration.enable_wandering_trader_trades": "떠돌이 상인 거래 활성화",
+  "rusticdelight.configuration.coffee_keeps_phantoms_away": "커피로 팬텀 방지",
   "rusticdelight.configuration.generate_random_loot": "무작위 전리품 생성",
   "rusticdelight.configuration.squids_drop_calamari": "오징어가 칼라마리 드롭",
   "rusticdelight.configuration.enable_cotton": "목화 활성화",
