@@ -15,13 +15,13 @@
       "item": "rusticdelight:batter"
     },
     "T": {
-      "item": "minecraft:sugar"
+      "tag": "c:drinks/milk"
     },
     "X": {
       "tag": "rusticdelight:ice_ingredients"
     },
     "Y": {
-      "tag": "c:drinks/milk"
+      "tag": "rusticdelight:ice_ingredients"
     }
   },
   "pattern": [
