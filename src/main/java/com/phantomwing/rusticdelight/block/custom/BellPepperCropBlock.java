@@ -1,33 +1,33 @@
 package com.phantomwing.rusticdelight.block.custom;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.CropBlock;
-import net.minecraft.item.ItemConvertible;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.IntProperty;
-import net.minecraft.state.property.Properties;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 import java.util.function.Supplier;
 
 public class BellPepperCropBlock extends CropBlock {
     public static final int MAX_AGE = 7;
-    public static final IntProperty AGE = Properties.AGE_7;
+    public static final IntegerProperty AGE = BlockStateProperties.AGE_7;
 
-    private final Supplier<? extends ItemConvertible> seed;
+    private final Supplier<? extends ItemLike> seed;
 
-    public BellPepperCropBlock(Settings settings, Supplier<? extends ItemConvertible> seed) {
+    public BellPepperCropBlock(Properties settings, Supplier<? extends ItemLike> seed) {
         super(settings);
         this.seed = seed;
     }
 
     @Override
-    protected ItemConvertible getSeedsItem() {
+    protected ItemLike getBaseSeedId() {
         return seed.get();
     }
 
     @Override
-    public IntProperty getAgeProperty() {
+    public IntegerProperty getAgeProperty() {
         return AGE;
     }
 
@@ -37,7 +37,7 @@ public class BellPepperCropBlock extends CropBlock {
     }
 
     @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AGE);
     }
 }

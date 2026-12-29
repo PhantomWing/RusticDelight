@@ -3,19 +3,19 @@ package com.phantomwing.rusticdelight.item;
 import com.google.common.collect.Maps;
 import com.phantomwing.rusticdelight.RusticDelight;
 import com.phantomwing.rusticdelight.block.ModBlocks;
+import com.phantomwing.rusticdelight.food.FoodValues;
 import com.phantomwing.rusticdelight.item.custom.ChocolateCoffeeItem;
 import com.phantomwing.rusticdelight.item.custom.CoffeeItem;
 import com.phantomwing.rusticdelight.item.custom.IcedCoffeeItem;
 import com.phantomwing.rusticdelight.item.custom.MilkCoffeeItem;
-import com.phantomwing.rusticdelight.food.FoodValues;
-import net.minecraft.block.Block;
-import net.minecraft.item.AliasedBlockItem;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.Items;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import vectorwing.farmersdelight.common.item.ConsumableItem;
 import vectorwing.farmersdelight.common.item.DrinkableItem;
 import vectorwing.farmersdelight.common.item.PlaceableItem;
@@ -70,16 +70,16 @@ public class ModItems {
     public static final Item WILD_COFFEE = registerBlockWithTab(ModBlocks.WILD_COFFEE, ItemFamily.COFFEE);
 
     // Crop seeds
-    public static final Item COTTON_SEEDS = registerWithTab("cotton_seeds", new AliasedBlockItem(
+    public static final Item COTTON_SEEDS = registerWithTab("cotton_seeds", new ItemNameBlockItem(
             ModBlocks.COTTON_CROP,
             baseItem()), ItemFamily.COTTON);
-    public static final Item BELL_PEPPER_SEEDS = registerWithTab("bell_pepper_seeds", new AliasedBlockItem(
+    public static final Item BELL_PEPPER_SEEDS = registerWithTab("bell_pepper_seeds", new ItemNameBlockItem(
             ModBlocks.BELL_PEPPER_CROP,
             baseItem()), ItemFamily.BELL_PEPPER);
-    public static final Item PALE_BELL_PEPPER_SEEDS = registerWithTab("pale_bell_pepper_seeds", new AliasedBlockItem(
+    public static final Item PALE_BELL_PEPPER_SEEDS = registerWithTab("pale_bell_pepper_seeds", new ItemNameBlockItem(
             ModBlocks.PALE_BELL_PEPPER_CROP,
             baseItem()), ItemFamily.BELL_PEPPER);
-    public static final Item DARK_BELL_PEPPER_SEEDS = registerWithTab("dark_bell_pepper_seeds", new AliasedBlockItem(
+    public static final Item DARK_BELL_PEPPER_SEEDS = registerWithTab("dark_bell_pepper_seeds", new ItemNameBlockItem(
             ModBlocks.DARK_BELL_PEPPER_CROP,
             baseItem()), ItemFamily.BELL_PEPPER);
 
@@ -131,7 +131,7 @@ public class ModItems {
             baseItem().food(FoodValues.COOKED_CALAMARI)), ItemFamily.CALAMARI);
 
     // Coffee Beans
-    public static final Item COFFEE_BEANS = registerWithTab("coffee_beans", new AliasedBlockItem(
+    public static final Item COFFEE_BEANS = registerWithTab("coffee_beans", new ItemNameBlockItem(
             ModBlocks.COFFEE_CROP, baseItem()), ItemFamily.COFFEE);
     public static final Item ROASTED_COFFEE_BEANS = registerWithTab("roasted_coffee_beans", new Item(
             baseItem().food(FoodValues.ROASTED_COFFEE_BEANS)), ItemFamily.COFFEE);
@@ -361,35 +361,35 @@ public class ModItems {
     public static final Item DARK_BELL_PEPPER_MEDLEY = registerPlaceableBlockWithTab(ModBlocks.DARK_BELL_PEPPER_MEDLEY, feastItem(), ItemFamily.BELL_PEPPER);
 
     // Helper functions
-    public static Item.Settings baseItem() {
-        return new Item.Settings();
+    public static Item.Properties baseItem() {
+        return new Item.Properties();
     }
 
-    public static Item.Settings bottleItem() {
-        return baseItem().recipeRemainder(Items.GLASS_BOTTLE).maxCount(BOTTLE_STACK_SIZE);
+    public static Item.Properties bottleItem() {
+        return baseItem().craftRemainder(Items.GLASS_BOTTLE).stacksTo(BOTTLE_STACK_SIZE);
     }
 
-    public static Item.Settings bowlItem() {
-        return baseItem().recipeRemainder(Items.BOWL).maxCount(BOWL_STACK_SIZE);
+    public static Item.Properties bowlItem() {
+        return baseItem().craftRemainder(Items.BOWL).stacksTo(BOWL_STACK_SIZE);
     }
 
-    public static Item.Settings feastItem() {
-        return baseItem().recipeRemainder(Items.BOWL).maxCount(1);
+    public static Item.Properties feastItem() {
+        return baseItem().craftRemainder(Items.BOWL).stacksTo(1);
     }
 
     // Registry functions
     private static Item registerWithTab(final String name, final Item item, final ItemFamily... families) {
-        Item registered = Registry.register(Registries.ITEM, Identifier.of(RusticDelight.MOD_ID, name), item);
+        Item registered = Registry.register(BuiltInRegistries.ITEM, ResourceLocation.tryBuild(RusticDelight.MOD_ID, name), item);
         CREATIVE_TAB_ITEMS.put(registered, families);
         return registered;
     }
 
     private static Item registerBlockWithTab(Block block, ItemFamily... families) {
-        return registerWithTab(Registries.BLOCK.getId(block).getPath(), new BlockItem(block, baseItem()), families);
+        return registerWithTab(BuiltInRegistries.BLOCK.getKey(block).getPath(), new BlockItem(block, baseItem()), families);
     }
 
-    private static Item registerPlaceableBlockWithTab(Block block, Item.Settings settings, ItemFamily... families) {
-        return registerWithTab(Registries.BLOCK.getId(block).getPath(), new PlaceableItem(block, settings), families);
+    private static Item registerPlaceableBlockWithTab(Block block, Item.Properties settings, ItemFamily... families) {
+        return registerWithTab(BuiltInRegistries.BLOCK.getKey(block).getPath(), new PlaceableItem(block, settings), families);
     }
 
     public static void registerModItems() {

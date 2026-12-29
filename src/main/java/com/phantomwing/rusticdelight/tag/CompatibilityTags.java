@@ -1,10 +1,10 @@
 package com.phantomwing.rusticdelight.tag;
 
-import net.minecraft.block.Block;
-import net.minecraft.item.Item;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import vectorwing.farmersdelight.FarmersDelight;
 
 public class CompatibilityTags {
@@ -40,10 +40,10 @@ public class CompatibilityTags {
     public static final TagKey<Item> FISH_SLICES = externalItemTag(FarmersDelight.MODID, "fish_slices");
 
     private static TagKey<Item> externalItemTag(String modId, String name) {
-        return TagKey.of(RegistryKeys.ITEM, Identifier.of(modId, name));
+        return TagKey.create(Registries.ITEM, ResourceLocation.tryBuild(modId, name));
     }
 
     private static TagKey<Block> externalBlockTag(String modId, String name) {
-        return TagKey.of(RegistryKeys.BLOCK, Identifier.of(modId, name));
+        return TagKey.create(Registries.BLOCK, ResourceLocation.tryBuild(modId, name));
     }
 }

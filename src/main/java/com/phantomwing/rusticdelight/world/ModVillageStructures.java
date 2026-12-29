@@ -4,18 +4,18 @@ import com.phantomwing.rusticdelight.RusticDelightConfig;
 import com.phantomwing.rusticdelight.block.ModBlocks;
 import com.phantomwing.rusticdelight.item.ItemFamily;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.structure.processor.RuleStructureProcessor;
-import net.minecraft.structure.processor.StructureProcessor;
-import net.minecraft.structure.processor.StructureProcessorList;
-import net.minecraft.structure.processor.StructureProcessorRule;
-import net.minecraft.structure.rule.AlwaysTrueRuleTest;
-import net.minecraft.structure.rule.RandomBlockMatchRuleTest;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.templatesystem.AlwaysTrueTest;
+import net.minecraft.world.level.levelgen.structure.templatesystem.ProcessorRule;
+import net.minecraft.world.level.levelgen.structure.templatesystem.RandomBlockMatchTest;
+import net.minecraft.world.level.levelgen.structure.templatesystem.RuleProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,16 +40,16 @@ public class ModVillageStructures {
                 return;
             }
 
-            Registry<StructureProcessorList> registry = server.getRegistryManager().get(RegistryKeys.PROCESSOR_LIST);
+            Registry<StructureProcessorList> registry = server.registryAccess().registryOrThrow(Registries.PROCESSOR_LIST);
 
-            BlockState bellPepper = ModBlocks.BELL_PEPPER_CROP.getDefaultState();
-            BlockState cotton = ModBlocks.COTTON_CROP.getDefaultState();
-            BlockState coffee = ModBlocks.COFFEE_CROP.getDefaultState();
+            BlockState bellPepper = ModBlocks.BELL_PEPPER_CROP.defaultBlockState();
+            BlockState cotton = ModBlocks.COTTON_CROP.defaultBlockState();
+            BlockState coffee = ModBlocks.COFFEE_CROP.defaultBlockState();
 
             // Temperate (plains, taiga): carrots -> bell pepper, potatoes -> cotton, plus a wheat sprinkle.
             // Wheat-rule order is swapped between the two lists so the first-match bias cancels out.
-            List<StructureProcessorRule> plains = new ArrayList<>();
-            List<StructureProcessorRule> taiga = new ArrayList<>();
+            List<ProcessorRule> plains = new ArrayList<>();
+            List<ProcessorRule> taiga = new ArrayList<>();
             if (bellPeppers) {
                 plains.add(rule(Blocks.CARROTS, 0.3F, bellPepper));
             }
@@ -76,8 +76,8 @@ public class ModVillageStructures {
             }
 
             // Arid (savanna, desert): also beetroots -> coffee.
-            List<StructureProcessorRule> savanna = new ArrayList<>();
-            List<StructureProcessorRule> desert = new ArrayList<>();
+            List<ProcessorRule> savanna = new ArrayList<>();
+            List<ProcessorRule> desert = new ArrayList<>();
             if (bellPeppers) {
                 savanna.add(rule(Blocks.CARROTS, 0.3F, bellPepper));
             }
@@ -115,24 +115,24 @@ public class ModVillageStructures {
                 desert.add(rule(Blocks.WHEAT, 0.1F, bellPepper));
             }
 
-            addProcessor(registry, new Identifier("farm_plains"), plains);
-            addProcessor(registry, new Identifier("farm_taiga"), taiga);
-            addProcessor(registry, new Identifier("farm_savanna"), savanna);
-            addProcessor(registry, new Identifier("farm_desert"), desert);
+            addProcessor(registry, new ResourceLocation("farm_plains"), plains);
+            addProcessor(registry, new ResourceLocation("farm_taiga"), taiga);
+            addProcessor(registry, new ResourceLocation("farm_savanna"), savanna);
+            addProcessor(registry, new ResourceLocation("farm_desert"), desert);
         });
     }
 
-    private static StructureProcessorRule rule(Block from, float chance, BlockState to) {
-        return new StructureProcessorRule(new RandomBlockMatchRuleTest(from, chance), AlwaysTrueRuleTest.INSTANCE, to);
+    private static ProcessorRule rule(Block from, float chance, BlockState to) {
+        return new ProcessorRule(new RandomBlockMatchTest(from, chance), AlwaysTrueTest.INSTANCE, to);
     }
 
-    private static void addProcessor(Registry<StructureProcessorList> registry, Identifier id, List<StructureProcessorRule> rules) {
+    private static void addProcessor(Registry<StructureProcessorList> registry, ResourceLocation id, List<ProcessorRule> rules) {
         if (rules.isEmpty()) {
             return;
         }
-        registry.getOrEmpty(id).ifPresent(processorList -> {
-            List<StructureProcessor> newList = new ArrayList<>(processorList.getList());
-            newList.add(new RuleStructureProcessor(rules));
+        registry.getOptional(id).ifPresent(processorList -> {
+            List<StructureProcessor> newList = new ArrayList<>(processorList.list());
+            newList.add(new RuleProcessor(rules));
             processorList.list = newList;
         });
     }

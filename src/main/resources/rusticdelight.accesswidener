@@ -1,26 +1,26 @@
 accessWidener v2 named
 
-accessible field net/minecraft/entity/passive/ChickenEntity BREEDING_INGREDIENT Lnet/minecraft/recipe/Ingredient;
-mutable field net/minecraft/entity/passive/ChickenEntity BREEDING_INGREDIENT Lnet/minecraft/recipe/Ingredient;
+accessible field net/minecraft/world/entity/animal/Chicken FOOD_ITEMS Lnet/minecraft/world/item/crafting/Ingredient;
+mutable field net/minecraft/world/entity/animal/Chicken FOOD_ITEMS Lnet/minecraft/world/item/crafting/Ingredient;
 
-accessible field net/minecraft/entity/passive/PigEntity BREEDING_INGREDIENT Lnet/minecraft/recipe/Ingredient;
-mutable field net/minecraft/entity/passive/PigEntity BREEDING_INGREDIENT Lnet/minecraft/recipe/Ingredient;
+accessible field net/minecraft/world/entity/animal/Pig FOOD_ITEMS Lnet/minecraft/world/item/crafting/Ingredient;
+mutable field net/minecraft/world/entity/animal/Pig FOOD_ITEMS Lnet/minecraft/world/item/crafting/Ingredient;
 
-accessible field net/minecraft/entity/passive/CatEntity TAMING_INGREDIENT Lnet/minecraft/recipe/Ingredient;
-mutable field net/minecraft/entity/passive/CatEntity TAMING_INGREDIENT Lnet/minecraft/recipe/Ingredient;
+accessible field net/minecraft/world/entity/animal/Cat TEMPT_INGREDIENT Lnet/minecraft/world/item/crafting/Ingredient;
+mutable field net/minecraft/world/entity/animal/Cat TEMPT_INGREDIENT Lnet/minecraft/world/item/crafting/Ingredient;
 
-accessible field net/minecraft/entity/passive/OcelotEntity TAMING_INGREDIENT Lnet/minecraft/recipe/Ingredient;
-mutable field net/minecraft/entity/passive/OcelotEntity TAMING_INGREDIENT Lnet/minecraft/recipe/Ingredient;
+accessible field net/minecraft/world/entity/animal/Ocelot TEMPT_INGREDIENT Lnet/minecraft/world/item/crafting/Ingredient;
+mutable field net/minecraft/world/entity/animal/Ocelot TEMPT_INGREDIENT Lnet/minecraft/world/item/crafting/Ingredient;
 
-accessible field net/minecraft/entity/passive/ParrotEntity TAMING_INGREDIENTS Ljava/util/Set;
+accessible field net/minecraft/world/entity/animal/Parrot TAME_FOOD Ljava/util/Set;
 
-accessible field net/minecraft/entity/passive/VillagerEntity GATHERABLE_ITEMS Ljava/util/Set;
-mutable field net/minecraft/entity/passive/VillagerEntity GATHERABLE_ITEMS Ljava/util/Set;
+accessible field net/minecraft/world/entity/npc/Villager WANTED_ITEMS Ljava/util/Set;
+mutable field net/minecraft/world/entity/npc/Villager WANTED_ITEMS Ljava/util/Set;
 
 # Needed so farmer villagers count our crops as food, making them work in automatic farms.
-accessible field net/minecraft/entity/passive/VillagerEntity ITEM_FOOD_VALUES Ljava/util/Map;
-mutable field net/minecraft/entity/passive/VillagerEntity ITEM_FOOD_VALUES Ljava/util/Map;
+accessible field net/minecraft/world/entity/npc/Villager FOOD_POINTS Ljava/util/Map;
+mutable field net/minecraft/world/entity/npc/Villager FOOD_POINTS Ljava/util/Map;
 
 # Needed to append our crops to the vanilla village farm processor lists.
-accessible field net/minecraft/structure/processor/StructureProcessorList list Ljava/util/List;
-mutable field net/minecraft/structure/processor/StructureProcessorList list Ljava/util/List;
+accessible field net/minecraft/world/level/levelgen/structure/templatesystem/StructureProcessorList list Ljava/util/List;
+mutable field net/minecraft/world/level/levelgen/structure/templatesystem/StructureProcessorList list Ljava/util/List;

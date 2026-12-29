@@ -1,10 +1,10 @@
 package com.phantomwing.rusticdelight.tag;
 
-import net.minecraft.block.Block;
-import net.minecraft.item.Item;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 
 public class CommonTags {
     public static final String COMMON_ID = "c";
@@ -41,10 +41,10 @@ public class CommonTags {
     public static final TagKey<Block> STORAGE_BLOCKS = commonBlockTag("storage_blocks");
 
     private static TagKey<Block> commonBlockTag(String name) {
-        return TagKey.of(RegistryKeys.BLOCK, Identifier.of(COMMON_ID, name));
+        return TagKey.create(Registries.BLOCK, ResourceLocation.tryBuild(COMMON_ID, name));
     }
 
     private static TagKey<Item> commonItemTag(String name) {
-        return TagKey.of(RegistryKeys.ITEM, Identifier.of(COMMON_ID, name));
+        return TagKey.create(Registries.ITEM, ResourceLocation.tryBuild(COMMON_ID, name));
     }
 }

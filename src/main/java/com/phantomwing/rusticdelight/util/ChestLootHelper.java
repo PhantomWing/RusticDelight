@@ -4,13 +4,13 @@ import com.phantomwing.rusticdelight.RusticDelightConfig;
 import com.phantomwing.rusticdelight.item.ItemFamily;
 import com.phantomwing.rusticdelight.item.ModItems;
 import net.fabricmc.fabric.api.loot.v2.LootTableEvents;
-import net.minecraft.item.Item;
-import net.minecraft.loot.LootPool;
-import net.minecraft.loot.condition.RandomChanceLootCondition;
-import net.minecraft.loot.entry.ItemEntry;
-import net.minecraft.loot.function.SetCountLootFunction;
-import net.minecraft.loot.provider.number.ConstantLootNumberProvider;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -53,11 +53,11 @@ public class ChestLootHelper {
 
             for (Entry entry : ENTRIES) {
                 if (entry.table.equals(id) && entry.family.isEnabled()) {
-                    tableBuilder.pool(LootPool.builder()
-                            .rolls(ConstantLootNumberProvider.create(1))
-                            .conditionally(RandomChanceLootCondition.builder(entry.chance))
-                            .with(ItemEntry.builder(entry.item)
-                                    .apply(SetCountLootFunction.builder(ConstantLootNumberProvider.create(entry.count))))
+                    tableBuilder.pool(LootPool.lootPool()
+                            .setRolls(ConstantValue.exactly(1))
+                            .when(LootItemRandomChanceCondition.randomChance(entry.chance))
+                            .add(LootItem.lootTableItem(entry.item)
+                                    .apply(SetItemCountFunction.setCount(ConstantValue.exactly(entry.count))))
                             .build());
                 }
             }
@@ -76,9 +76,9 @@ public class ChestLootHelper {
         ENTRIES.add(new Entry(table(path), item, count, chance, ItemFamily.BELL_PEPPER));
     }
 
-    private static Identifier table(String path) {
-        return new Identifier("minecraft", path);
+    private static ResourceLocation table(String path) {
+        return new ResourceLocation("minecraft", path);
     }
 
-    private record Entry(Identifier table, Item item, int count, float chance, ItemFamily family) {}
+    private record Entry(ResourceLocation table, Item item, int count, float chance, ItemFamily family) {}
 }

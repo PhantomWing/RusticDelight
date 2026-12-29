@@ -1,42 +1,42 @@
 package com.phantomwing.rusticdelight.block.custom;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.ShapeContext;
-import net.minecraft.entity.ai.pathing.NavigationType;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.particle.BlockStateParticleEffect;
-import net.minecraft.particle.ParticleTypes;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.DirectionProperty;
-import net.minecraft.state.property.IntProperty;
-import net.minecraft.state.property.Properties;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.Hand;
-import net.minecraft.util.function.BooleanBiFunction;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.util.shape.VoxelShapes;
-import net.minecraft.world.BlockView;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldAccess;
-import net.minecraft.world.WorldView;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Supplier;
 
 public class PancakeBlock extends Block {
-    public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
+    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     /** Pancakes on a freshly crafted plate. Also what the block item is worth in the recipes. */
     public static final Integer MAX_SERVINGS = 6;
 
@@ -49,11 +49,11 @@ public class PancakeBlock extends Block {
      * saved block still means exactly what it did. Values 6-11 continue past a full plate and hold
      * 7-12 pancakes. Use {@link #getPancakesPresent} rather than reading this directly.
      */
-    public static final IntProperty SERVINGS = IntProperty.of("servings", 0, MAX_TOTAL_SERVINGS - 1);
+    public static final IntegerProperty SERVINGS = IntegerProperty.create("servings", 0, MAX_TOTAL_SERVINGS - 1);
 
     public final Supplier<Item> servingItem;
 
-    protected static final VoxelShape PLATE_SHAPE = Block.createCuboidShape(1.0D, 0.0D, 1.0D, 15.0D, 2.0D, 15.0D);
+    protected static final VoxelShape PLATE_SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 2.0D, 15.0D);
     /** Indexed by pancakes present; each one is 1px tall, sitting on the 2px plate. */
     protected static final VoxelShape[] PANCAKES_SHAPES = buildShapes();
 
@@ -61,24 +61,24 @@ public class PancakeBlock extends Block {
         VoxelShape[] shapes = new VoxelShape[MAX_TOTAL_SERVINGS + 1];
         for (int present = 0; present < shapes.length; present++) {
             double top = 2.0D + Math.max(present, 1);
-            shapes[present] = VoxelShapes.combine(PLATE_SHAPE,
-                    Block.createCuboidShape(3.0D, 2.0D, 3.0D, 13.0D, top, 13.0D), BooleanBiFunction.OR);
+            shapes[present] = Shapes.joinUnoptimized(PLATE_SHAPE,
+                    Block.box(3.0D, 2.0D, 3.0D, 13.0D, top, 13.0D), BooleanOp.OR);
         }
         return shapes;
     }
 
-    public PancakeBlock(Supplier<Item> servingItem, Settings settings) {
+    public PancakeBlock(Supplier<Item> servingItem, Properties settings) {
         super(settings);
 
         this.servingItem = servingItem;
-        this.setDefaultState(getStateManager().getDefaultState()
-                .with(FACING, Direction.NORTH)
-                .with(SERVINGS, 0));
+        this.registerDefaultState(getStateDefinition().any()
+                .setValue(FACING, Direction.NORTH)
+                .setValue(SERVINGS, 0));
     }
 
     /** How many pancakes the block is currently showing. */
     public static int getPancakesPresent(BlockState state) {
-        return pancakesPresentFor(state.get(SERVINGS));
+        return pancakesPresentFor(state.getValue(SERVINGS));
     }
 
     /** Decodes the {@link #SERVINGS} value: eaten-from-a-plate below {@link #MAX_SERVINGS}, stacked above it. */
@@ -91,12 +91,12 @@ public class PancakeBlock extends Block {
     }
 
     @Override
-    public @NotNull ActionResult onUse(BlockState state, World level, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hitResult) {
-        ItemStack heldStack = player.getStackInHand(hand);
+    public @NotNull InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        ItemStack heldStack = player.getItemInHand(hand);
 
         // Sneaking with a matching pancake puts one back onto the stack. Vanilla normally skips the
         // block interaction when sneaking with a full hand, so ModEvents forces it through.
-        if (player.shouldCancelInteraction() && heldStack.isOf(this.servingItem.get())) {
+        if (player.isSecondaryUseActive() && heldStack.is(this.servingItem.get())) {
             return addServing(level, pos, state, heldStack, player);
         }
 
@@ -104,13 +104,13 @@ public class PancakeBlock extends Block {
         return takeServing(level, pos, state, player);
     }
 
-    protected ActionResult takeServing(World level, BlockPos pos, BlockState state, PlayerEntity player) {
+    protected InteractionResult takeServing(Level level, BlockPos pos, BlockState state, Player player) {
         // Straight into the inventory, dropping only what doesn't fit, same as FD's FeastBlock,
         // which Rice Roll Royale and the Bell Pepper Medleys already inherit.
-        if (!level.isClient) {
+        if (!level.isClientSide) {
             ItemStack serving = this.getServingItem();
-            if (!player.getInventory().insertStack(serving)) {
-                player.dropItem(serving, false);
+            if (!player.getInventory().add(serving)) {
+                player.drop(serving, false);
             }
         }
 
@@ -121,28 +121,28 @@ public class PancakeBlock extends Block {
         this.removeServing(level, pos, state);
 
         // Play a sound, for taking the serving.
-        level.playSound(null, pos, SoundEvents.BLOCK_WOOL_BREAK, SoundCategory.PLAYERS, 0.8F, 0.8F);
+        level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
 
-        return ActionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 
     /** Puts a pancake back on, up to the height the block can show. */
-    protected ActionResult addServing(World level, BlockPos pos, BlockState state, ItemStack heldStack, PlayerEntity player) {
+    protected InteractionResult addServing(Level level, BlockPos pos, BlockState state, ItemStack heldStack, Player player) {
         int present = getPancakesPresent(state);
         if (present >= MAX_TOTAL_SERVINGS) {
             // Stacked as high as the block allows - consume so the held pancake isn't eaten instead.
-            return ActionResult.CONSUME;
+            return InteractionResult.CONSUME;
         }
 
-        level.setBlockState(pos, state.with(SERVINGS, servingsFor(present + 1)), Block.NOTIFY_ALL);
+        level.setBlock(pos, state.setValue(SERVINGS, servingsFor(present + 1)), Block.UPDATE_ALL);
 
-        if (!player.getAbilities().creativeMode) {
-            heldStack.decrement(1);
+        if (!player.getAbilities().instabuild) {
+            heldStack.shrink(1);
         }
 
-        level.playSound(null, pos, SoundEvents.BLOCK_WOOL_PLACE, SoundCategory.PLAYERS, 0.8F, 0.8F);
+        level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 0.8F, 0.8F);
 
-        return ActionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 
     /**
@@ -150,10 +150,10 @@ public class PancakeBlock extends Block {
      * crumb effect FD's {@code PieBlock} / {@code FeastBlock} spawn when a serving is taken.
      * Same magic numbers as FD (count 3, spread 0.1, speed 0.001, y offset +0.3).
      */
-    private void spawnServingParticles(World level, BlockPos pos, BlockState state) {
-        if (level instanceof ServerWorld serverWorld) {
-            serverWorld.spawnParticles(
-                    new BlockStateParticleEffect(ParticleTypes.BLOCK, state),
+    private void spawnServingParticles(Level level, BlockPos pos, BlockState state) {
+        if (level instanceof ServerLevel serverWorld) {
+            serverWorld.sendParticles(
+                    new BlockParticleOption(ParticleTypes.BLOCK, state),
                     pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5,
                     3,
                     0.1, 0.1, 0.1,
@@ -162,15 +162,15 @@ public class PancakeBlock extends Block {
     }
 
     /** Takes the topmost pancake off, destroying the block once the plate is empty. */
-    private void removeServing(World level, BlockPos pos, BlockState state) {
+    private void removeServing(Level level, BlockPos pos, BlockState state) {
         int present = getPancakesPresent(state);
         if (present > 1) {
-            level.setBlockState(pos, state.with(SERVINGS, servingsFor(present - 1)), Block.NOTIFY_ALL);
+            level.setBlock(pos, state.setValue(SERVINGS, servingsFor(present - 1)), Block.UPDATE_ALL);
         } else {
             // Not the loot table: takeServing already handed the player this last pancake, and the
             // loot would drop it a second time. The bowl is all that is left.
-            level.breakBlock(pos, false);
-            Block.dropStack(level, pos, new ItemStack(Items.BOWL));
+            level.destroyBlock(pos, false);
+            Block.popResource(level, pos, new ItemStack(Items.BOWL));
         }
     }
 
@@ -179,42 +179,42 @@ public class PancakeBlock extends Block {
     }
 
     @Override
-    public VoxelShape getOutlineShape(BlockState state, BlockView level, BlockPos pos, ShapeContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return PANCAKES_SHAPES[getPancakesPresent(state)];
     }
 
     @Override
-    public BlockState getPlacementState(ItemPlacementContext context) {
-        return this.getDefaultState().with(FACING, context.getHorizontalPlayerFacing());
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection());
     }
 
     @Override
-    public BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos) {
-        return direction == Direction.DOWN && !state.canPlaceAt(world, pos) ? Blocks.AIR.getDefaultState() : super.getStateForNeighborUpdate(state, direction, neighborState, world, pos, neighborPos);
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
+        return direction == Direction.DOWN && !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState() : super.updateShape(state, direction, neighborState, world, pos, neighborPos);
     }
 
     @Override
-    public boolean canPlaceAt(BlockState state, WorldView world, BlockPos pos) {
-        return world.getBlockState(pos.down()).isSolidBlock(world, pos);
+    public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
+        return world.getBlockState(pos.below()).isRedstoneConductor(world, pos);
     }
 
     @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, SERVINGS);
     }
 
     @Override
-    public int getComparatorOutput(BlockState blockState, World level, BlockPos pos) {
-        return blockState.get(SERVINGS);
+    public int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos pos) {
+        return blockState.getValue(SERVINGS);
     }
 
     @Override
-    public boolean hasComparatorOutput(BlockState state) {
+    public boolean hasAnalogOutputSignal(BlockState state) {
         return true;
     }
 
     @Override
-    public boolean canPathfindThrough(BlockState state, BlockView level, BlockPos pos, NavigationType type) {
+    public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type) {
         return false;
     }
 }

@@ -23,9 +23,9 @@ published against the base MC version (`dependency-sources.md`). REI and JEI ava
 ## This line
 
 - Built with Architectury Loom as a drop-in for Fabric Loom, because it honours `loom.ignoreDependencyLoomVersionValidation` (set in `gradle.properties`), which Fabric Loom does not expose: the Farmer's Delight Refabricated jar was built with a newer Loom.
-- Java 17, Yarn mappings (the code uses Yarn names), no Parchment. The portal's agent is written in Mojang names and doesn't compile here, so the client load check, the exports, the scenarios and play sessions can't run on this line.
+- Java 17, Mojang mappings with Parchment, since 2026-12-29; Yarn before that, left over from the Fabric template.
 - Datagen: `runDatagen`. No generated resources are committed on this line. **Not pinned with `modId = mod_id`**: check its diff for files in the `minecraft` namespace (`fabric-loom.md`).
-- No game tests yet. Writing the first one for whatever is ported next is the highest-value test available (`verification.md`).
+- No game tests yet, four scenarios (`scenarios`). Writing the first one for whatever is ported next is the highest-value test available (`verification.md`).
 - The Iced Coffee icon (2026-12-29, the developer's choice): their own drawing with only its shades changed, browns from a photo
   of an iced americano: clear red-brown at the top, their near-black at the bottom, no tan or cream (that read as milk). Its
   coaster has the same shades, row for row.

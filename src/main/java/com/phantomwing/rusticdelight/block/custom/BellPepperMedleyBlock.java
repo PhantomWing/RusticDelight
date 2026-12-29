@@ -1,18 +1,18 @@
 package com.phantomwing.rusticdelight.block.custom;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.ShapeContext;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.IntProperty;
-import net.minecraft.util.function.BooleanBiFunction;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.util.shape.VoxelShapes;
-import net.minecraft.world.BlockView;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.common.block.FeastBlock;
 
@@ -27,7 +27,7 @@ import java.util.function.Supplier;
  */
 public class BellPepperMedleyBlock extends FeastBlock {
     // Named apart from FeastBlock.SERVINGS so we can use our own 0-3 range.
-    public static final IntProperty MEDLEY_SERVINGS = IntProperty.of("servings", 0, 3);
+    public static final IntegerProperty MEDLEY_SERVINGS = IntegerProperty.create("servings", 0, 3);
     public static final int MAX_SERVINGS = 3;
 
     // Shapes per facing, indexed by servings, so collision follows the peppers still on the
@@ -38,13 +38,13 @@ public class BellPepperMedleyBlock extends FeastBlock {
     /** Ordered [back-left, back-right, front] to match the stage models. */
     private final List<Supplier<Item>> peppers;
 
-    public BellPepperMedleyBlock(Settings settings, List<Supplier<Item>> peppers) {
+    public BellPepperMedleyBlock(Properties settings, List<Supplier<Item>> peppers) {
         super(settings, peppers.get(0), true);
         this.peppers = peppers;
     }
 
     @Override
-    public @NotNull IntProperty getServingsProperty() {
+    public @NotNull IntegerProperty getServingsProperty() {
         return MEDLEY_SERVINGS;
     }
 
@@ -56,12 +56,12 @@ public class BellPepperMedleyBlock extends FeastBlock {
     @Override
     public @NotNull ItemStack getServingItem(BlockState state) {
         // Serves front first, then back-right, then back-left - the order the models empty in.
-        return new ItemStack(peppers.get(state.get(getServingsProperty()) - 1).get());
+        return new ItemStack(peppers.get(state.getValue(getServingsProperty()) - 1).get());
     }
 
     @Override
-    public @NotNull VoxelShape getOutlineShape(BlockState state, @NotNull BlockView level, @NotNull BlockPos pos, @NotNull ShapeContext context) {
-        return SHAPES.get(state.get(FACING))[state.get(getServingsProperty())];
+    public @NotNull VoxelShape getShape(BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
+        return SHAPES.get(state.getValue(FACING))[state.getValue(getServingsProperty())];
     }
 
     /**
@@ -69,7 +69,7 @@ public class BellPepperMedleyBlock extends FeastBlock {
      * three facings by repeatedly rotating a quarter turn.
      */
     private static Map<Direction, VoxelShape[]> buildShapes() {
-        VoxelShape platter = Block.createCuboidShape(1.0D, 0.0D, 2.0D, 15.0D, 3.0D, 14.0D);
+        VoxelShape platter = Block.box(1.0D, 0.0D, 2.0D, 15.0D, 3.0D, 14.0D);
         VoxelShape backLeft = pepper(2.0D, 8.0D);
         VoxelShape backRight = pepper(9.0D, 8.0D);
         VoxelShape front = pepper(5.0D, 3.0D);
@@ -77,9 +77,9 @@ public class BellPepperMedleyBlock extends FeastBlock {
         // Servings are taken front -> back-right -> back-left, so that is the order they vanish.
         VoxelShape[] shapes = new VoxelShape[MAX_SERVINGS + 1];
         shapes[0] = platter;
-        shapes[1] = VoxelShapes.union(platter, backLeft);
-        shapes[2] = VoxelShapes.union(platter, backLeft, backRight);
-        shapes[3] = VoxelShapes.union(platter, backLeft, backRight, front);
+        shapes[1] = Shapes.or(platter, backLeft);
+        shapes[2] = Shapes.or(platter, backLeft, backRight);
+        shapes[3] = Shapes.or(platter, backLeft, backRight, front);
 
         Map<Direction, VoxelShape[]> byFacing = new EnumMap<>(Direction.class);
         byFacing.put(Direction.NORTH, shapes);
@@ -100,22 +100,22 @@ public class BellPepperMedleyBlock extends FeastBlock {
      * off the last pixel.
      */
     private static VoxelShape pepper(double x, double z) {
-        return VoxelShapes.union(
-                Block.createCuboidShape(x, 3.0D, z, x + 5.0D, 8.0D, z + 5.0D),
-                Block.createCuboidShape(x + 1.0D, 8.0D, z + 1.0D, x + 4.0D, 9.0D, z + 4.0D));
+        return Shapes.or(
+                Block.box(x, 3.0D, z, x + 5.0D, 8.0D, z + 5.0D),
+                Block.box(x + 1.0D, 8.0D, z + 1.0D, x + 4.0D, 9.0D, z + 4.0D));
     }
 
     /** Rotates a shape a quarter turn clockwise about Y, matching the blockstate's y rotation. */
     private static VoxelShape rotateY(VoxelShape shape) {
-        VoxelShape[] result = {VoxelShapes.empty()};
-        shape.forEachBox((minX, minY, minZ, maxX, maxY, maxZ) ->
-                result[0] = VoxelShapes.combine(result[0],
-                        VoxelShapes.cuboid(1.0D - maxZ, minY, minX, 1.0D - minZ, maxY, maxX), BooleanBiFunction.OR));
-        return result[0].simplify();
+        VoxelShape[] result = {Shapes.empty()};
+        shape.forAllBoxes((minX, minY, minZ, maxX, maxY, maxZ) ->
+                result[0] = Shapes.joinUnoptimized(result[0],
+                        Shapes.box(1.0D - maxZ, minY, minX, 1.0D - minZ, maxY, maxX), BooleanOp.OR));
+        return result[0].optimize();
     }
 
     @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, MEDLEY_SERVINGS);
     }
 }

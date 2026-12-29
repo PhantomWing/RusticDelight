@@ -4,8 +4,8 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
 import com.phantomwing.rusticdelight.item.ModItems;
-import net.minecraft.entity.passive.VillagerEntity;
-import net.minecraft.item.Item;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.Item;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -14,9 +14,9 @@ import java.util.Set;
 public class VillagerHelper {
     public static void addGatherableItems(Item... itemsToAdd) {
         Set<Item> newWantedItems = Sets.newHashSet(itemsToAdd);
-        newWantedItems.addAll(VillagerEntity.GATHERABLE_ITEMS);
+        newWantedItems.addAll(Villager.WANTED_ITEMS);
 
-        VillagerEntity.GATHERABLE_ITEMS = ImmutableSet.copyOf(newWantedItems);
+        Villager.WANTED_ITEMS = ImmutableSet.copyOf(newWantedItems);
     }
 
     public static void registerGatherableItems() {
@@ -41,12 +41,12 @@ public class VillagerHelper {
 
     /**
      * Adds Rustic Delight's edible crops to the villager food map so farmer villagers count, share and
-     * breed on them like vanilla crops ({@code VillagerEntity.ITEM_FOOD_VALUES} is otherwise hardcoded to
+     * breed on them like vanilla crops ({@code Villager.FOOD_POINTS} is otherwise hardcoded to
      * bread/potato/carrot/beetroot). Copies the current map first so additions from other mods are
      * preserved instead of clobbered.
      */
     public static void registerVillagerFood() {
-        Map<Item, Integer> newFoodPoints = new HashMap<>(VillagerEntity.ITEM_FOOD_VALUES);
+        Map<Item, Integer> newFoodPoints = new HashMap<>(Villager.FOOD_POINTS);
         newFoodPoints.put(ModItems.BELL_PEPPER_GREEN, 1);
         newFoodPoints.put(ModItems.BELL_PEPPER_YELLOW, 1);
         newFoodPoints.put(ModItems.BELL_PEPPER_RED, 1);
@@ -61,6 +61,6 @@ public class VillagerHelper {
         // breeding on them) is unnoticeable in normal play.
         newFoodPoints.put(ModItems.COTTON_BOLL, 1);
         newFoodPoints.put(ModItems.COFFEE_BEANS, 1);
-        VillagerEntity.ITEM_FOOD_VALUES = ImmutableMap.copyOf(newFoodPoints);
+        Villager.FOOD_POINTS = ImmutableMap.copyOf(newFoodPoints);
     }
 }

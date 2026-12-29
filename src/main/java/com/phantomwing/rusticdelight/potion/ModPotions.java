@@ -5,35 +5,35 @@ import com.phantomwing.rusticdelight.RusticDelightConfig;
 import com.phantomwing.rusticdelight.item.ItemFamily;
 import com.phantomwing.rusticdelight.item.ModItems;
 import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistry;
-import net.minecraft.entity.effect.StatusEffect;
-import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.item.Items;
-import net.minecraft.potion.Potion;
-import net.minecraft.potion.Potions;
-import net.minecraft.recipe.Ingredient;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.crafting.Ingredient;
 
 public class ModPotions {
     // Potions
-    public static final Potion HASTE_POTION = register("haste", StatusEffects.HASTE, 3600);
-    public static final Potion LONG_HASTE_POTION = register("long_haste", "haste", StatusEffects.HASTE, 9600, 0);
-    public static final Potion STRONG_HASTE_POTION = register("strong_haste", "haste", StatusEffects.HASTE, 1800, 1);
+    public static final Potion HASTE_POTION = register("haste", MobEffects.DIG_SPEED, 3600);
+    public static final Potion LONG_HASTE_POTION = register("long_haste", "haste", MobEffects.DIG_SPEED, 9600, 0);
+    public static final Potion STRONG_HASTE_POTION = register("strong_haste", "haste", MobEffects.DIG_SPEED, 1800, 1);
 
-    private static Potion register(String name, StatusEffect effect, int duration) {
-        return Registry.register(Registries.POTION, name, new Potion(name, new StatusEffectInstance(effect, duration, 0)));
+    private static Potion register(String name, MobEffect effect, int duration) {
+        return Registry.register(BuiltInRegistries.POTION, name, new Potion(name, new MobEffectInstance(effect, duration, 0)));
     }
 
-    private static Potion  register(String name, String potionName, StatusEffect effect, int duration, int amplifier) {
-        return Registry.register(Registries.POTION, name, new Potion(potionName, new StatusEffectInstance(effect, duration, amplifier)));
+    private static Potion  register(String name, String potionName, MobEffect effect, int duration, int amplifier) {
+        return Registry.register(BuiltInRegistries.POTION, name, new Potion(potionName, new MobEffectInstance(effect, duration, amplifier)));
     }
 
     public static void registerPotionRecipes() {
         // Brewed from an Awkward Potion, matching every other potion.
-        FabricBrewingRecipeRegistry.registerPotionRecipe(Potions.AWKWARD, Ingredient.ofItems(ModItems.GOLDEN_COFFEE_BEANS), Registries.POTION.getEntry(HASTE_POTION).value());
-        FabricBrewingRecipeRegistry.registerPotionRecipe(Registries.POTION.getEntry(HASTE_POTION).value(), Ingredient.ofItems(Items.REDSTONE), Registries.POTION.getEntry(LONG_HASTE_POTION).value());
-        FabricBrewingRecipeRegistry.registerPotionRecipe(Registries.POTION.getEntry(HASTE_POTION).value(), Ingredient.ofItems(Items.GLOWSTONE_DUST), Registries.POTION.getEntry(STRONG_HASTE_POTION).value());
+        FabricBrewingRecipeRegistry.registerPotionRecipe(Potions.AWKWARD, Ingredient.of(ModItems.GOLDEN_COFFEE_BEANS), BuiltInRegistries.POTION.wrapAsHolder(HASTE_POTION).value());
+        FabricBrewingRecipeRegistry.registerPotionRecipe(BuiltInRegistries.POTION.wrapAsHolder(HASTE_POTION).value(), Ingredient.of(Items.REDSTONE), BuiltInRegistries.POTION.wrapAsHolder(LONG_HASTE_POTION).value());
+        FabricBrewingRecipeRegistry.registerPotionRecipe(BuiltInRegistries.POTION.wrapAsHolder(HASTE_POTION).value(), Ingredient.of(Items.GLOWSTONE_DUST), BuiltInRegistries.POTION.wrapAsHolder(STRONG_HASTE_POTION).value());
     }
 
     public static void registerModPotions() {

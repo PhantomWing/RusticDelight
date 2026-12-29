@@ -1,7 +1,7 @@
 package com.phantomwing.rusticdelight.item.custom;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * A cold coffee, drunk in half the time of the hot ones. Farmer's Delight's drinks always take 32 ticks, whatever
@@ -9,12 +9,12 @@ import net.minecraft.item.ItemStack;
  */
 public class IcedCoffeeItem extends CoffeeItem
 {
-    public IcedCoffeeItem(Item.Settings settings) {
+    public IcedCoffeeItem(Item.Properties settings) {
         super(settings, false);
     }
 
     @Override
-    public int getMaxUseTime(ItemStack stack) {
+    public int getUseDuration(ItemStack stack) {
         return 16;
     }
 }
