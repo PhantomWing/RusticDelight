@@ -27,6 +27,18 @@ jobs:
           distribution: 'microsoft'
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
+      # This version compiles against a Farmer's Delight Refabricated without its enum extensions, which Loom crashes on
+      # (see build.gradle). That file isn't in the repository, so it is made from the released one here.
+      - name: patch farmer's delight refabricated
+        run: |
+          minecraft=$(sed -n 's/^minecraft_version *= *//p' gradle.properties | tr -d ' \r')
+          version=$(sed -n 's/^farmersdelight_version *= *//p' gradle.properties | tr -d ' \r')
+          name=farmers-delight-refabricated-$minecraft-$version
+          mkdir -p libs
+          curl -fsSL --retry 5 -o "libs/$name-patched.jar" "https://api.modrinth.com/maven/maven/modrinth/farmers-delight-refabricated/$minecraft-$version/$name.jar"
+          unzip -p "libs/$name-patched.jar" farmersdelight.classtweaker | grep -v 'extend-enum' > farmersdelight.classtweaker
+          zip -q "libs/$name-patched.jar" farmersdelight.classtweaker
+          rm farmersdelight.classtweaker
       - name: build
         run: ./gradlew build
       - name: capture build artifacts
