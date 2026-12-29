@@ -787,6 +787,19 @@
 					"texture": "#3"
 				}
 			}
+		},
+		{
+			"name": "topping_frosting_top",
+			"from": [6, 11, 5],
+			"to": [10, 12, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6, 11, 5]},
+			"faces": {
+				"north": {"uv": [1, 6, 5, 7], "texture": "#3"},
+				"east": {"uv": [1, 6, 5, 7], "texture": "#3"},
+				"south": {"uv": [1, 6, 5, 7], "texture": "#3"},
+				"west": {"uv": [1, 6, 5, 7], "texture": "#3"},
+				"up": {"uv": [1, 1, 5, 5], "texture": "#3"}
+			}
 		}
 	]
 }

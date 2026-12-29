@@ -220,8 +220,8 @@ public class ModRecipeProvider extends RecipeProvider {
         pancakeRecipes(pancakesAndSyrupOutput, ModItems.PUMPKIN_PANCAKES, ModItems.PUMPKIN_PANCAKE, Ingredient.of(ModTags.Items.SYRUP), Ingredient.of(vectorwing.farmersdelight.common.registry.ModItems.PUMPKIN_SLICE.get()));
         // Milk on top for the crema, roasted beans through the batter.
         pancakeRecipes(coffeePancakesOutput, ModItems.COFFEE_PANCAKES, ModItems.COFFEE_PANCAKE, Ingredient.of(CommonTags.DRINKS_MILK), Ingredient.of(ModTags.Items.COFFEE_INGREDIENTS));
-        // Sugar frosting on top, ice through the batter.
-        pancakeRecipes(pancakesOutput, ModItems.FROZEN_PANCAKES, ModItems.FROZEN_PANCAKE, Ingredient.of(Items.SUGAR), Ingredient.of(ModTags.Items.ICE_INGREDIENTS), Ingredient.of(CommonTags.DRINKS_MILK));
+        // Milk on top for the cream, ice through the batter.
+        pancakeRecipes(pancakesOutput, ModItems.FROZEN_PANCAKES, ModItems.FROZEN_PANCAKE, Ingredient.of(CommonTags.DRINKS_MILK), Ingredient.of(ModTags.Items.ICE_INGREDIENTS));
 
         // Cotton
         oneToOne(cottonOutput, RecipeCategory.MISC, ModItems.COTTON_BOLL, Items.STRING, 1);
@@ -773,6 +773,16 @@ public class ModRecipeProvider extends RecipeProvider {
                 .addIngredient(ModTags.Items.COFFEE_INGREDIENTS)
                 .addIngredient(ModTags.Items.COFFEE_INGREDIENTS)
                 .addIngredient(ModTags.Items.COFFEE_INGREDIENTS)
+                .unlockedByAnyIngredient(ModItems.ROASTED_COFFEE_BEANS)
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(coffeeOutput);
+
+        // Iced Coffee
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.ICED_COFFEE, 1, CookingRecipes.NORMAL_COOKING, CookingRecipes.MEDIUM_EXP, Items.GLASS_BOTTLE)
+                .addIngredient(ModTags.Items.COFFEE_INGREDIENTS)
+                .addIngredient(ModTags.Items.COFFEE_INGREDIENTS)
+                .addIngredient(ModTags.Items.COFFEE_INGREDIENTS)
+                .addIngredient(ModTags.Items.ICE_INGREDIENTS)
                 .unlockedByAnyIngredient(ModItems.ROASTED_COFFEE_BEANS)
                 .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
                 .save(coffeeOutput);
