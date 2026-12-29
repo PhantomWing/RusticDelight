@@ -1,0 +1,18 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "rusticdelight:config_boolean",
+      "settingId": "enable_coffee"
+    }
+  ],
+  "type": "rusticdelight:coffee_crafting",
+  "category": "misc",
+  "ingredients": [
+    "rusticdelight:coffee",
+    "#rusticdelight:ice_ingredients"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rusticdelight:iced_coffee"
+  }
+}

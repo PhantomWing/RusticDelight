@@ -1,4 +1,10 @@
 {
+  "fabric:load_conditions": [
+    {
+      "condition": "rusticdelight:config_boolean",
+      "settingId": "enable_coffee"
+    }
+  ],
   "type": "farmersdelight:cooking",
   "container": {
     "count": 1,
@@ -6,7 +12,6 @@
   },
   "experience": 1.0,
   "ingredients": [
-    "#rusticdelight:coffee_ingredients",
     "#rusticdelight:coffee_ingredients",
     "#rusticdelight:coffee_ingredients",
     "#rusticdelight:coffee_ingredients"
