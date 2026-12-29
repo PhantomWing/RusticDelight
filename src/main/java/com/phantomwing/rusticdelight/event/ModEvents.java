@@ -19,7 +19,8 @@ public class ModEvents {
      */
     private static void allowPuttingPancakesBack() {
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
-            if (!player.isSecondaryUseActive()) {
+            // This event fires before vanilla's spectator check, so spectators must be filtered here.
+            if (player.isSpectator() || !player.isSecondaryUseActive()) {
                 return InteractionResult.PASS;
             }
 
