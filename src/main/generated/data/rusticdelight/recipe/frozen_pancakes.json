@@ -9,9 +9,9 @@
   "key": {
     "B": "minecraft:bowl",
     "M": "rusticdelight:batter",
-    "T": "minecraft:sugar",
+    "T": "#c:drinks/milk",
     "X": "#rusticdelight:ice_ingredients",
-    "Y": "#c:drinks/milk"
+    "Y": "#rusticdelight:ice_ingredients"
   },
   "pattern": [
     " T ",
