@@ -1,7 +1,7 @@
 # 1.8.0
 ### Additions
 - Added Frozen Pancakes
-- Added Iced Coffee, made from Coffee and a Snowball or Ice, drunk twice as fast as other coffees and lasting 3 minutes
+- Added Iced Coffee, made from Coffee or Roasted Coffee Beans with a Snowball or Ice, drunk twice as fast as other coffees and lasting 3 minutes
 - Added Frozen Cheesecake and Slice of Frozen Cheesecake
 - Added Frozen Cookie
 - Added 3D models for the new items (requires Brewin' and Chewin' coaster)

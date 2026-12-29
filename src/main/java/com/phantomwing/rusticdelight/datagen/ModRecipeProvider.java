@@ -254,8 +254,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 pancakeRecipes(pancakesAndSyrupOutput, ModItems.PUMPKIN_PANCAKES, ModItems.PUMPKIN_PANCAKE, tagIngredient(ModTags.Items.SYRUP), Ingredient.of(vectorwing.farmersdelight.common.registry.ModItems.PUMPKIN_SLICE.get()));
                 // Milk on top for the crema, roasted beans through the batter.
                 pancakeRecipes(coffeePancakesOutput, ModItems.COFFEE_PANCAKES, ModItems.COFFEE_PANCAKE, tagIngredient(CommonTags.FOODS_MILK), tagIngredient(ModTags.Items.COFFEE_INGREDIENTS));
-                // Sugar frosting on top, ice through the batter.
-                pancakeRecipes(pancakesOutput, ModItems.FROZEN_PANCAKES, ModItems.FROZEN_PANCAKE, Ingredient.of(Items.SUGAR), tagIngredient(ModTags.Items.ICE_INGREDIENTS), tagIngredient(CommonTags.FOODS_MILK));
+                // Milk on top for the cream, ice through the batter.
+                pancakeRecipes(pancakesOutput, ModItems.FROZEN_PANCAKES, ModItems.FROZEN_PANCAKE, tagIngredient(CommonTags.FOODS_MILK), tagIngredient(ModTags.Items.ICE_INGREDIENTS));
 
                 // Cotton
                 oneToOne(cottonOutput, RecipeCategory.MISC, ModItems.COTTON_BOLL, Items.STRING, 1);
@@ -723,6 +723,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedByAnyIngredient(ModItems.ROASTED_COFFEE_BEANS)
                         .setRecipeBookCategory(CookingPotBookCategory.DRINKS)
                         .build(coffeeOutput,ItemUtils.getIdentifier(ModItems.COFFEE));
+
+                // Iced Coffee
+                CookingPotRecipeBuilder.cookingPotRecipe(holderGetter, ModItems.ICED_COFFEE, 1, NORMAL_COOKING, MEDIUM_EXP, Items.GLASS_BOTTLE)
+                        .addIngredient(ModTags.Items.COFFEE_INGREDIENTS)
+                        .addIngredient(ModTags.Items.COFFEE_INGREDIENTS)
+                        .addIngredient(ModTags.Items.COFFEE_INGREDIENTS)
+                        .addIngredient(ModTags.Items.ICE_INGREDIENTS)
+                        .unlockedByAnyIngredient(ModItems.ROASTED_COFFEE_BEANS)
+                        .setRecipeBookCategory(CookingPotBookCategory.DRINKS)
+                        .build(coffeeOutput,ItemUtils.getIdentifier(ModItems.ICED_COFFEE));
 
                 // Milk Coffee
                 coffeeDrink(coffeeOutput, ModItems.MILK_COFFEE,
