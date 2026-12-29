@@ -303,8 +303,8 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
         pancakeRecipes(cherryBlossomPancakesOutput, ModItems.CHERRY_BLOSSOM_PANCAKES, ModItems.CHERRY_BLOSSOM_PANCAKE, Ingredient.of(ForgeTags.MILK), Ingredient.of(ModTags.Items.CHERRY_BLOSSOM_INGREDIENTS));
         pancakeRecipes(pancakesAndSyrupOutput, ModItems.PUMPKIN_PANCAKES, ModItems.PUMPKIN_PANCAKE, Ingredient.of(ModTags.Items.SYRUP), Ingredient.of(vectorwing.farmersdelight.common.registry.ModItems.PUMPKIN_SLICE.get()));
         pancakeRecipes(coffeePancakesOutput, ModItems.COFFEE_PANCAKES, ModItems.COFFEE_PANCAKE, Ingredient.of(ForgeTags.MILK), Ingredient.of(ModTags.Items.COFFEE_INGREDIENTS));
-        // Sugar frosting on top, ice through the batter.
-        pancakeRecipes(pancakesOutput, ModItems.FROZEN_PANCAKES, ModItems.FROZEN_PANCAKE, Ingredient.of(Items.SUGAR), Ingredient.of(ModTags.Items.ICE_INGREDIENTS), Ingredient.of(ForgeTags.MILK));
+        // Milk on top for the cream, ice through the batter.
+        pancakeRecipes(pancakesOutput, ModItems.FROZEN_PANCAKES, ModItems.FROZEN_PANCAKE, Ingredient.of(ForgeTags.MILK), Ingredient.of(ModTags.Items.ICE_INGREDIENTS));
 
         // Cotton
         oneToOne(cottonOutput, RecipeCategory.MISC, ModItems.COTTON_BOLL.get(), Items.STRING, 1);
@@ -816,6 +816,16 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedByAnyIngredient(ModItems.ROASTED_COFFEE_BEANS.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
                 .save(coffeeOutput, ModItems.COFFEE.getId());
+
+        // Iced Coffee
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.ICED_COFFEE.get(), 1, CookingRecipes.NORMAL_COOKING, CookingRecipes.MEDIUM_EXP, Items.GLASS_BOTTLE)
+                .addIngredient(ModTags.Items.COFFEE_INGREDIENTS)
+                .addIngredient(ModTags.Items.COFFEE_INGREDIENTS)
+                .addIngredient(ModTags.Items.COFFEE_INGREDIENTS)
+                .addIngredient(ModTags.Items.ICE_INGREDIENTS)
+                .unlockedByAnyIngredient(ModItems.ROASTED_COFFEE_BEANS.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(coffeeOutput, getCookingPath(ModItems.ICED_COFFEE.get()));
 
         // Milk Coffee
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.MILK_COFFEE.get(), 1, CookingRecipes.NORMAL_COOKING, CookingRecipes.MEDIUM_EXP, Items.GLASS_BOTTLE)
