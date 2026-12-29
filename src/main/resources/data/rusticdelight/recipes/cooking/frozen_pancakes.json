@@ -10,7 +10,7 @@
       "item": "rusticdelight:batter"
     },
     {
-      "item": "minecraft:sugar"
+      "tag": "c:milks"
     },
     {
       "tag": "rusticdelight:ice_ingredients"
@@ -19,10 +19,10 @@
       "tag": "rusticdelight:ice_ingredients"
     },
     {
-      "tag": "c:milks"
+      "tag": "rusticdelight:ice_ingredients"
     },
     {
-      "tag": "c:milks"
+      "tag": "rusticdelight:ice_ingredients"
     }
   ],
   "recipe_book_tab": "misc",
