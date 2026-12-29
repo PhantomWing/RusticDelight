@@ -31,7 +31,8 @@ public class ModEvents {
      */
     @SubscribeEvent
     public static void allowPuttingPancakesBack(PlayerInteractEvent.RightClickBlock event) {
-        if (!event.getEntity().isSecondaryUseActive()) {
+        // This event fires before vanilla's spectator check, so spectators must be filtered here.
+        if (event.getEntity().isSpectator() || !event.getEntity().isSecondaryUseActive()) {
             return;
         }
 

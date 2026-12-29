@@ -27,6 +27,7 @@
 ### Fixes
 - Fixed Giant Bell Peppers not dropping themselves when mined with Silk Touch
 - Fixed taking the last pancake from a placed stack not giving back the bowl
+- Fixed spectators being able to add pancakes to a placed stack
 - Fixed crafting a coffee from another coffee giving back an extra Glass Bottle
 
 
