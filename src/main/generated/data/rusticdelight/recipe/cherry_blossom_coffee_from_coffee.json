@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "rusticdelight:config_boolean",
+      "settingId": "enable_coffee"
+    },
+    {
+      "condition": "rusticdelight:config_boolean",
+      "settingId": "enable_cherry_blossom_foods"
+    }
+  ],
+  "type": "rusticdelight:coffee_crafting",
+  "category": "misc",
+  "ingredients": [
+    "rusticdelight:coffee",
+    "#c:foods/milk",
+    "#rusticdelight:cherry_blossom_ingredients"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rusticdelight:cherry_blossom_coffee"
+  }
+}
