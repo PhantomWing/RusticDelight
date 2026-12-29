@@ -1,13 +1,18 @@
 package com.phantomwing.rusticdelight;
 
 import com.phantomwing.rusticdelight.block.ModBlocks;
+import com.phantomwing.rusticdelight.world.ModVillageStructures;
+import com.phantomwing.rusticdelight.util.ChestLootHelper;
+import com.phantomwing.rusticdelight.event.ModEvents;
+import com.phantomwing.rusticdelight.condition.ModConditions;
 import com.phantomwing.rusticdelight.item.ModItems;
 import com.phantomwing.rusticdelight.itemGroup.ModItemGroups;
 import com.phantomwing.rusticdelight.potion.ModPotions;
+import com.phantomwing.rusticdelight.recipe.ModRecipes;
 import com.phantomwing.rusticdelight.util.ComposterHelper;
 import com.phantomwing.rusticdelight.util.EntityLootHelper;
 import com.phantomwing.rusticdelight.util.FuelHelper;
-import com.phantomwing.rusticdelight.villager.ModVillagerTrades;
+import com.phantomwing.rusticdelight.villager.ModVillagers;
 import com.phantomwing.rusticdelight.world.ModPlacementModifiers;
 import com.phantomwing.rusticdelight.world.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
@@ -24,6 +29,10 @@ public class RusticDelight implements ModInitializer {
 		// Register the config file.
 		RusticDelightConfig.register();
 
+		// Datapack conditions, so config-gated recipes/loot/advancements can load conditionally.
+		ModConditions.registerModConditions();
+		ModRecipes.registerModRecipes();
+
 		// Items
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
@@ -32,16 +41,20 @@ public class RusticDelight implements ModInitializer {
 		// World
 		ModWorldGeneration.registerModWorldGeneration();
 		ModPlacementModifiers.registerPlacementModfiiers();
+		ModVillageStructures.registerVillageCrops();
 
-		// Trades
-		ModVillagerTrades.registerVillagerTrades();
-		ModVillagerTrades.registerWanderingTraderTrades();
+		// Interaction
+		ModEvents.registerModEvents();
+
+		// Villagers
+		ModVillagers.registerFoodsAndTrades();
 
 		// UI
 		ModItemGroups.registerModItemGroups();
 
 		ComposterHelper.registerCompostableItems();
 		EntityLootHelper.modifyLootTables();
+		ChestLootHelper.modifyLootTables();
 		FuelHelper.registerFuelItems();
 	}
 }

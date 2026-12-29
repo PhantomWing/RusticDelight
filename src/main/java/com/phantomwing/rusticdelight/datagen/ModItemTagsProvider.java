@@ -21,6 +21,14 @@ import vectorwing.farmersdelight.common.tag.ConventionalTags;
 import java.util.concurrent.CompletableFuture;
 
 public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
+    private static final Item[] CHEESECAKES = {
+            ModItems.SYRUP_CHEESECAKE, ModItems.CHERRY_BLOSSOM_CHEESECAKE, ModItems.COFFEE_CHEESECAKE, ModItems.FROZEN_CHEESECAKE
+    };
+    private static final Item[] CHEESECAKE_SLICES = {
+            ModItems.SYRUP_CHEESECAKE_SLICE, ModItems.CHERRY_BLOSSOM_CHEESECAKE_SLICE, ModItems.COFFEE_CHEESECAKE_SLICE,
+            ModItems.FROZEN_CHEESECAKE_SLICE
+    };
+
     public ModItemTagsProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(output, lookupProvider);
     }
@@ -34,6 +42,18 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
     }
 
     private void addModTags() {
+        // Mirrors the block tag of the same name.
+        valueLookupBuilder(ModTags.Items.PANCAKES).add(
+                ModItems.PANCAKES,
+                ModItems.HONEY_PANCAKES,
+                ModItems.CHOCOLATE_PANCAKES,
+                ModItems.CHERRY_BLOSSOM_PANCAKES,
+                ModItems.VEGETABLE_PANCAKES,
+                ModItems.PUMPKIN_PANCAKES,
+                ModItems.COFFEE_PANCAKES,
+                ModItems.FROZEN_PANCAKES
+        );
+
         // Cooking oil
         valueLookupBuilder(ModTags.Items.COOKING_OIL_INGREDIENTS)
                 .add(ModItems.COTTON_SEEDS, Items.PUMPKIN_SEEDS)
@@ -62,6 +82,9 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.ROASTED_COFFEE_BEANS);
         addOptionalElement(ModTags.Items.COFFEE_INGREDIENTS, compatItem(CompatibilityTags.FARMERS_RESPITE, "coffee_beans"));
 
+        valueLookupBuilder(ModTags.Items.ICE_INGREDIENTS)
+                .add(Items.SNOWBALL, Items.ICE, Items.PACKED_ICE, Items.BLUE_ICE);
+
         valueLookupBuilder(ModTags.Items.COFFEE_FOOD_INGREDIENTS)
                 .add(ModItems.COFFEE, ModItems.DARK_COFFEE);
         addOptionalElement(ModTags.Items.COFFEE_FOOD_INGREDIENTS, compatItem(CompatibilityTags.FARMERS_RESPITE, "coffee"));
@@ -73,6 +96,8 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         valueLookupBuilder(ModTags.Items.SYRUP).add(
                 ModItems.SYRUP
         );
+        // Hearth and Harvest's syrup bottle works anywhere our syrup does.
+        addOptionalElement(ModTags.Items.SYRUP, compatItem(CompatibilityTags.HEARTH_AND_HARVEST, "syrup_bottle"));
 
         valueLookupBuilder(ModTags.Items.SWEET_LIQUIDS).add(
                 Items.HONEY_BOTTLE
@@ -130,14 +155,24 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         valueLookupBuilder(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(
             ModItems.COTTON_SEEDS,
             ModItems.BELL_PEPPER_SEEDS,
+            ModItems.PALE_BELL_PEPPER_SEEDS,
+            ModItems.DARK_BELL_PEPPER_SEEDS,
             ModItems.COFFEE_BEANS
         );
         valueLookupBuilder(ItemTags.VILLAGER_PICKS_UP).add(
                 ModItems.BELL_PEPPER_GREEN,
                 ModItems.BELL_PEPPER_YELLOW,
                 ModItems.BELL_PEPPER_RED,
+                ModItems.BELL_PEPPER_ORANGE,
+                ModItems.BELL_PEPPER_WHITE,
+                ModItems.BELL_PEPPER_PINK,
+                ModItems.BELL_PEPPER_BLUE,
+                ModItems.BELL_PEPPER_PURPLE,
+                ModItems.BELL_PEPPER_BLACK,
                 ModItems.COTTON_BOLL,
                 ModItems.BELL_PEPPER_SEEDS,
+                ModItems.PALE_BELL_PEPPER_SEEDS,
+                ModItems.DARK_BELL_PEPPER_SEEDS,
                 ModItems.COTTON_SEEDS,
                 ModItems.COFFEE_BEANS
         );
@@ -145,17 +180,23 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         this.valueLookupBuilder(ItemTags.SMALL_FLOWERS).add(
             ModItems.WILD_COTTON,
             ModItems.WILD_BELL_PEPPERS,
+            ModItems.WILD_PALE_BELL_PEPPERS,
+            ModItems.WILD_DARK_BELL_PEPPERS,
             ModItems.WILD_COFFEE
         );
 
         // Animal food
         valueLookupBuilder(ItemTags.CHICKEN_FOOD).add(
             ModItems.COTTON_SEEDS,
-            ModItems.BELL_PEPPER_SEEDS
+            ModItems.BELL_PEPPER_SEEDS,
+            ModItems.PALE_BELL_PEPPER_SEEDS,
+            ModItems.DARK_BELL_PEPPER_SEEDS
         );
         valueLookupBuilder(ItemTags.PARROT_FOOD).add(
             ModItems.COTTON_SEEDS,
-            ModItems.BELL_PEPPER_SEEDS
+            ModItems.BELL_PEPPER_SEEDS,
+            ModItems.PALE_BELL_PEPPER_SEEDS,
+            ModItems.DARK_BELL_PEPPER_SEEDS
         );
         valueLookupBuilder(ItemTags.CAT_FOOD).add(
             ModItems.CALAMARI
@@ -197,8 +238,13 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
             ModItems.HONEY_COFFEE,
             ModItems.SYRUP_COFFEE,
             ModItems.DARK_COFFEE,
+            ModItems.PUMPKIN_COFFEE,
+            ModItems.CHERRY_BLOSSOM_COFFEE,
+            ModItems.ICED_COFFEE,
             ModItems.CHERRY_BLOSSOM_CHEESECAKE,
-            ModItems.SYRUP_CHEESECAKE
+            ModItems.SYRUP_CHEESECAKE,
+            ModItems.COFFEE_CHEESECAKE,
+            ModItems.FROZEN_CHEESECAKE
         );
 
         // Farmer's Delight
@@ -208,7 +254,26 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         valueLookupBuilder(vectorwing.farmersdelight.common.tag.ModTags.WILD_CROPS_ITEM)
             .add(ModItems.WILD_COTTON)
             .add(ModItems.WILD_BELL_PEPPERS)
+            .add(ModItems.WILD_PALE_BELL_PEPPERS)
+            .add(ModItems.WILD_DARK_BELL_PEPPERS)
             .add(ModItems.WILD_COFFEE);
+        valueLookupBuilder(vectorwing.farmersdelight.common.tag.ModTags.FEASTS).add(
+                ModItems.RICE_ROLL_ROYALE,
+                ModItems.BELL_PEPPER_MEDLEY,
+                ModItems.PALE_BELL_PEPPER_MEDLEY,
+                ModItems.DARK_BELL_PEPPER_MEDLEY
+        );
+        valueLookupBuilder(vectorwing.farmersdelight.common.tag.ModTags.DRINKS).add(
+                ModItems.COFFEE,
+                ModItems.DARK_COFFEE,
+                ModItems.MILK_COFFEE,
+                ModItems.CHOCOLATE_COFFEE,
+                ModItems.HONEY_COFFEE,
+                ModItems.SYRUP_COFFEE,
+                ModItems.PUMPKIN_COFFEE,
+                ModItems.CHERRY_BLOSSOM_COFFEE,
+                ModItems.ICED_COFFEE
+        );
 
         // Serene Seasons
         valueLookupBuilder(CompatibilityTags.SERENE_SEASONS_SPRING_CROPS).add(
@@ -217,10 +282,14 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         valueLookupBuilder(CompatibilityTags.SERENE_SEASONS_SUMMER_CROPS).add(
             ModItems.COTTON_SEEDS,
             ModItems.BELL_PEPPER_SEEDS,
+            ModItems.PALE_BELL_PEPPER_SEEDS,
+            ModItems.DARK_BELL_PEPPER_SEEDS,
             ModItems.COFFEE_BEANS
         );
         valueLookupBuilder(CompatibilityTags.SERENE_SEASONS_AUTUMN_CROPS).add(
                 ModItems.BELL_PEPPER_SEEDS,
+            ModItems.PALE_BELL_PEPPER_SEEDS,
+            ModItems.DARK_BELL_PEPPER_SEEDS,
                 ModItems.COFFEE_BEANS
         );
 
@@ -264,6 +333,33 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         valueLookupBuilder(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_RED).add(
                 ModItems.BELL_PEPPER_RED_CRATE
         );
+        valueLookupBuilder(CommonTags.STORAGE_BLOCKS_ITEM_PALE_BELL_PEPPER_SEEDS).add(
+                ModItems.PALE_BELL_PEPPER_SEEDS_BAG
+        );
+        valueLookupBuilder(CommonTags.STORAGE_BLOCKS_ITEM_DARK_BELL_PEPPER_SEEDS).add(
+                ModItems.DARK_BELL_PEPPER_SEEDS_BAG
+        );
+        valueLookupBuilder(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_ORANGE).add(
+                ModItems.BELL_PEPPER_ORANGE_CRATE
+        );
+        valueLookupBuilder(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_WHITE).add(
+                ModItems.BELL_PEPPER_WHITE_CRATE
+        );
+        valueLookupBuilder(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_PINK).add(
+                ModItems.BELL_PEPPER_PINK_CRATE
+        );
+        valueLookupBuilder(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_BLUE).add(
+                ModItems.BELL_PEPPER_BLUE_CRATE
+        );
+        valueLookupBuilder(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_PURPLE).add(
+                ModItems.BELL_PEPPER_PURPLE_CRATE
+        );
+        valueLookupBuilder(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_BLACK).add(
+                ModItems.BELL_PEPPER_BLACK_CRATE
+        );
+        valueLookupBuilder(CommonTags.STORAGE_BLOCKS_ITEM_CALAMARI).add(
+                ModItems.CALAMARI_CRATE
+        );
         valueLookupBuilder(CommonTags.STORAGE_BLOCKS_ITEM_COFFEE_BEANS).add(
                 ModItems.COFFEE_BEANS_BAG
         );
@@ -284,6 +380,15 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
                 .addTag(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_GREEN)
                 .addTag(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_YELLOW)
                 .addTag(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_RED)
+                .addTag(CommonTags.STORAGE_BLOCKS_ITEM_PALE_BELL_PEPPER_SEEDS)
+                .addTag(CommonTags.STORAGE_BLOCKS_ITEM_DARK_BELL_PEPPER_SEEDS)
+                .addTag(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_ORANGE)
+                .addTag(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_WHITE)
+                .addTag(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_PINK)
+                .addTag(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_BLUE)
+                .addTag(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_PURPLE)
+                .addTag(CommonTags.STORAGE_BLOCKS_ITEM_BELL_PEPPER_BLACK)
+                .addTag(CommonTags.STORAGE_BLOCKS_ITEM_CALAMARI)
                 .addTag(CommonTags.STORAGE_BLOCKS_ITEM_COFFEE_BEANS)
                 .addTag(CommonTags.STORAGE_BLOCKS_ITEM_COFFEE)
                 .addTag(CommonTags.STORAGE_BLOCKS_ITEM_ROASTED_COFFEE_BEANS);
@@ -294,7 +399,9 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
                 ModItems.COTTON_SEEDS
         );
         valueLookupBuilder(CommonTags.SEEDS_BELL_PEPPER).add(
-                ModItems.BELL_PEPPER_SEEDS
+                ModItems.BELL_PEPPER_SEEDS,
+                ModItems.PALE_BELL_PEPPER_SEEDS,
+                ModItems.DARK_BELL_PEPPER_SEEDS
         );
         valueLookupBuilder(CommonTags.SEEDS_COFFEE_BEANS).add(
                 ModItems.COFFEE_BEANS
@@ -319,7 +426,13 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         valueLookupBuilder(CommonTags.CROPS_BELL_PEPPER).add(
                 ModItems.BELL_PEPPER_GREEN,
                 ModItems.BELL_PEPPER_YELLOW,
-                ModItems.BELL_PEPPER_RED
+                ModItems.BELL_PEPPER_RED,
+                ModItems.BELL_PEPPER_ORANGE,
+                ModItems.BELL_PEPPER_WHITE,
+                ModItems.BELL_PEPPER_PINK,
+                ModItems.BELL_PEPPER_BLUE,
+                ModItems.BELL_PEPPER_PURPLE,
+                ModItems.BELL_PEPPER_BLACK
         );
 
         // Coffee
@@ -356,7 +469,13 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
         ).add(
                 ModItems.BELL_PEPPER_SLICE_GREEN,
                 ModItems.BELL_PEPPER_SLICE_YELLOW,
-                ModItems.BELL_PEPPER_SLICE_RED
+                ModItems.BELL_PEPPER_SLICE_RED,
+                ModItems.BELL_PEPPER_SLICE_ORANGE,
+                ModItems.BELL_PEPPER_SLICE_WHITE,
+                ModItems.BELL_PEPPER_SLICE_PINK,
+                ModItems.BELL_PEPPER_SLICE_BLUE,
+                ModItems.BELL_PEPPER_SLICE_PURPLE,
+                ModItems.BELL_PEPPER_SLICE_BLACK
         );
 
         valueLookupBuilder(CommonTags.FOODS_POTATO).addTag(
@@ -410,13 +529,105 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
 
         // Soups
         valueLookupBuilder(ConventionalItemTags.SOUP_FOODS)
-                .add(ModItems.BELL_PEPPER_SOUP);
+                .add(ModItems.BELL_PEPPER_SOUP, ModItems.CALAMARI_SOUP);
 
         // Cookies
         valueLookupBuilder(ConventionalItemTags.COOKIE_FOODS).add(
                 ModItems.CHERRY_BLOSSOM_COOKIE,
                 ModItems.COFFEE_COOKIE,
-                ModItems.SYRUP_COOKIE
+                ModItems.SYRUP_COOKIE,
+                ModItems.FROZEN_COOKIE
+        );
+
+        valueLookupBuilder(ConventionalItemTags.GOLDEN_FOODS).add(
+                ModItems.GOLDEN_COFFEE_BEANS
+        );
+
+        // As Farmer's Delight lists its pie slices, and its pies and feasts as eaten where they're placed.
+        valueLookupBuilder(ConventionalItemTags.PIE_FOODS).add(CHEESECAKE_SLICES);
+        valueLookupBuilder(ConventionalItemTags.EDIBLE_WHEN_PLACED_FOODS)
+                .add(CHEESECAKES)
+                // Farmer's Delight lists its feasts there one by one, not by their tag.
+                .add(ModItems.RICE_ROLL_ROYALE, ModItems.BELL_PEPPER_MEDLEY, ModItems.PALE_BELL_PEPPER_MEDLEY, ModItems.DARK_BELL_PEPPER_MEDLEY)
+                .addTag(ModTags.Items.PANCAKES);
+
+        // Every other food goes straight into c:foods, which Fabric API fills with the subtags above.
+        // Batter and Cooking Oil are ingredients rather than food, edible or not.
+        valueLookupBuilder(ConventionalItemTags.FOODS).add(
+                ModItems.ROASTED_COFFEE_BEANS,
+                ModItems.BAKED_POTATO_SLICES,
+                ModItems.ROASTED_BELL_PEPPER_GREEN,
+                ModItems.ROASTED_BELL_PEPPER_YELLOW,
+                ModItems.ROASTED_BELL_PEPPER_RED,
+                ModItems.ROASTED_BELL_PEPPER_ORANGE,
+                ModItems.ROASTED_BELL_PEPPER_WHITE,
+                ModItems.ROASTED_BELL_PEPPER_PINK,
+                ModItems.ROASTED_BELL_PEPPER_BLUE,
+                ModItems.ROASTED_BELL_PEPPER_PURPLE,
+                ModItems.ROASTED_BELL_PEPPER_BLACK,
+                ModItems.ROASTED_BELL_PEPPER_SLICE_GREEN,
+                ModItems.ROASTED_BELL_PEPPER_SLICE_YELLOW,
+                ModItems.ROASTED_BELL_PEPPER_SLICE_RED,
+                ModItems.ROASTED_BELL_PEPPER_SLICE_ORANGE,
+                ModItems.ROASTED_BELL_PEPPER_SLICE_WHITE,
+                ModItems.ROASTED_BELL_PEPPER_SLICE_PINK,
+                ModItems.ROASTED_BELL_PEPPER_SLICE_BLUE,
+                ModItems.ROASTED_BELL_PEPPER_SLICE_PURPLE,
+                ModItems.ROASTED_BELL_PEPPER_SLICE_BLACK,
+                ModItems.BELL_PEPPER_ROLL_GREEN,
+                ModItems.BELL_PEPPER_ROLL_YELLOW,
+                ModItems.BELL_PEPPER_ROLL_RED,
+                ModItems.BELL_PEPPER_ROLL_ORANGE,
+                ModItems.BELL_PEPPER_ROLL_WHITE,
+                ModItems.BELL_PEPPER_ROLL_PINK,
+                ModItems.BELL_PEPPER_ROLL_BLUE,
+                ModItems.BELL_PEPPER_ROLL_PURPLE,
+                ModItems.BELL_PEPPER_ROLL_BLACK,
+                ModItems.STUFFED_BELL_PEPPER_GREEN,
+                ModItems.STUFFED_BELL_PEPPER_YELLOW,
+                ModItems.STUFFED_BELL_PEPPER_RED,
+                ModItems.STUFFED_BELL_PEPPER_ORANGE,
+                ModItems.STUFFED_BELL_PEPPER_WHITE,
+                ModItems.STUFFED_BELL_PEPPER_PINK,
+                ModItems.STUFFED_BELL_PEPPER_BLUE,
+                ModItems.STUFFED_BELL_PEPPER_PURPLE,
+                ModItems.STUFFED_BELL_PEPPER_BLACK,
+                ModItems.BELL_PEPPER_PASTA,
+                ModItems.CALAMARI_ROLL,
+                ModItems.CHERRY_BLOSSOM_ROLL,
+                ModItems.SPRING_ROLLS,
+                ModItems.POTATO_SALAD,
+                ModItems.SWEET_SALAD,
+                ModItems.COFFEE_BRAISED_BEEF,
+                ModItems.FRIED_CALAMARI,
+                ModItems.FRIED_CHICKEN,
+                ModItems.FRIED_DOUGH,
+                ModItems.FRIED_DUMPLINGS,
+                ModItems.FRIED_FISH,
+                ModItems.FRIED_MUSHROOMS,
+                ModItems.FRUIT_BEIGNET,
+                ModItems.SYRUP_SANDWICH,
+                ModItems.PANCAKE,
+                ModItems.HONEY_PANCAKE,
+                ModItems.CHOCOLATE_PANCAKE,
+                ModItems.CHERRY_BLOSSOM_PANCAKE,
+                ModItems.VEGETABLE_PANCAKE,
+                ModItems.PUMPKIN_PANCAKE,
+                ModItems.COFFEE_PANCAKE,
+                ModItems.FROZEN_PANCAKE
+        );
+
+        valueLookupBuilder(ConventionalItemTags.DRINKS).add(
+                ModItems.SYRUP,
+                ModItems.COFFEE,
+                ModItems.DARK_COFFEE,
+                ModItems.MILK_COFFEE,
+                ModItems.CHOCOLATE_COFFEE,
+                ModItems.HONEY_COFFEE,
+                ModItems.SYRUP_COFFEE,
+                ModItems.PUMPKIN_COFFEE,
+                ModItems.CHERRY_BLOSSOM_COFFEE,
+                ModItems.ICED_COFFEE
         );
     }
 

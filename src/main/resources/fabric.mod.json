@@ -25,6 +25,7 @@
 			"com.phantomwing.rusticdelight.RusticDelightClient"
 		]
 	},
+	"accessWidener": "rusticdelight.accesswidener",
 	"mixins": [],
 	"depends": {
 		"fabricloader": ">=0.18.4",
@@ -33,5 +34,8 @@
 		"fabric-api": "*",
 		"farmersdelight": ">=1.21.8-3.3.0",
 		"cloth-config": ">=19.0.147"
+	},
+	"breaks": {
+		"rusticdelightrefabricated": "*"
 	}
 }

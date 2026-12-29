@@ -1,0 +1,11 @@
+accessWidener v2 named
+
+mutable field net/minecraft/world/entity/npc/Villager FOOD_POINTS Ljava/util/Map;
+
+# Needed to append our crops to the vanilla village farm processor lists.
+accessible field net/minecraft/world/level/levelgen/structure/templatesystem/StructureProcessorList list Ljava/util/List;
+mutable field net/minecraft/world/level/levelgen/structure/templatesystem/StructureProcessorList list Ljava/util/List;
+
+# Read by CoffeeRecipe, which is made from a shapeless recipe.
+accessible field net/minecraft/world/item/crafting/ShapelessRecipe result Lnet/minecraft/world/item/ItemStack;
+accessible field net/minecraft/world/item/crafting/ShapelessRecipe ingredients Ljava/util/List;
