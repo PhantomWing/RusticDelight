@@ -14,11 +14,11 @@
   "experience": 2.0,
   "ingredients": [
     "rusticdelight:batter",
-    "minecraft:sugar",
-    "#rusticdelight:ice_ingredients",
-    "#rusticdelight:ice_ingredients",
     "#c:foods/milk",
-    "#c:foods/milk"
+    "#rusticdelight:ice_ingredients",
+    "#rusticdelight:ice_ingredients",
+    "#rusticdelight:ice_ingredients",
+    "#rusticdelight:ice_ingredients"
   ],
   "result": {
     "count": 1,
