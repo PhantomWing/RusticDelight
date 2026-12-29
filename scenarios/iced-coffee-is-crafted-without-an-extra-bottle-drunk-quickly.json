@@ -1,0 +1,96 @@
+{
+  "name": "Iced Coffee is crafted without an extra bottle, drunk quickly and counts as rest",
+  "gamemode": "survival",
+  "steps": [
+    {
+      "reset": true
+    },
+    {
+      "command": "scoreboard objectives add rest minecraft.custom:minecraft.time_since_rest"
+    },
+    {
+      "give": "rusticdelight:coffee"
+    },
+    {
+      "give": "minecraft:snowball"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "inventory": true
+    },
+    {
+      "click": 36
+    },
+    {
+      "click": 1
+    },
+    {
+      "click": 37
+    },
+    {
+      "click": 2
+    },
+    {
+      "expect": "slot",
+      "slot": 0,
+      "is": "rusticdelight:iced_coffee"
+    },
+    {
+      "screenshot": "crafting-iced-coffee"
+    },
+    {
+      "click": 0
+    },
+    {
+      "click": 36
+    },
+    {
+      "close": true
+    },
+    {
+      "expect": "inventory",
+      "has": "rusticdelight:iced_coffee",
+      "count": 1
+    },
+    {
+      "expect": "inventory",
+      "lacks": "minecraft:glass_bottle"
+    },
+    {
+      "wait": 60
+    },
+    {
+      "command": "execute if score @p rest matches 60.. run give @p minecraft:emerald"
+    },
+    {
+      "expect": "inventory",
+      "has": "minecraft:emerald"
+    },
+    {
+      "use_item": true,
+      "hold": 20
+    },
+    {
+      "command": "execute if score @p rest matches ..30 run give @p minecraft:diamond"
+    },
+    {
+      "expect": "inventory",
+      "has": "minecraft:diamond"
+    },
+    {
+      "expect": "inventory",
+      "has": "minecraft:glass_bottle",
+      "count": 1
+    },
+    {
+      "expect": "effect",
+      "has": "minecraft:speed"
+    },
+    {
+      "expect": "effect",
+      "has": "minecraft:haste"
+    }
+  ]
+}

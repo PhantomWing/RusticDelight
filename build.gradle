@@ -16,6 +16,10 @@ base {
 	archivesName = "${project.archives_base_name}-fabric-${project.minecraft_version}"
 }
 
+loom {
+	accessWidenerPath = file("src/main/resources/rusticdelight.accesswidener")
+}
+
 repositories {
 	mavenLocal()
 

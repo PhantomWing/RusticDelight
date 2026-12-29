@@ -1,9 +1,91 @@
-# 1.5.1
+# 1.8.0
+### Additions
+- Added Frozen Pancakes
+- Added Iced Coffee, made from Coffee and a Snowball or Ice, drunk twice as fast as other coffees and lasting 3 minutes
+- Added Frozen Cheesecake and Slice of Frozen Cheesecake
+- Added Frozen Cookie
+- Added mutated variants of the bell pepper crop
+  - **Pale Bell Pepper Seeds**: Yields white, pink and orange bell peppers
+  - **Dark Bell Pepper Seeds**: Yields black, blue and purple bell peppers
+- Added **Wild Pale Bell Peppers** and **Wild Dark Bell Peppers**, which can be found in jungles (rare)
+- Added **Bell Pepper Medley**, a new feast crafted with 1 of each stuffed bell pepper color
+- Added **Giant Bell Pepper** block for each color, crafted with Bell Pepper Slice and randomly found in jungles (rare)
+  - Configurable with the `bell_pepper_block_patch_chance` config option (set to zero to turn off spawning)
+- Added two new types of coffee: **Pumpkin Coffee** and **Cherry Blossom Coffee**
+- Added **Fried Fish**: new fried food crafted with any safe fish, Batter and Cooking Oil
+- Added **Coffee Cheesecake** and **Slice of Coffee Cheesecake**
+- Added **Coffee Pancakes** and **Coffee Pancake**
+  - In addition, you can now add additional pancakes onto a default pile of 6, by shift-right-clicking while holding a pancake (to a maximum of 12).
+- Added **Calamari Soup**
+- Added **Calamari Crate**, a storage block for Calamari
+- Rustic Delight's crops now randomly spawn in village farms (turn off with the `generate_village_farm_crops` config option)
+- Rustic Delight's items now randomly generate as loot in chests (turn off with the `generate_random_loot` config option)
+- Added advancements to guide new players through the features of Rustic Delight (gated by the various feature toggles)
+- Added new feature toggles to the config (so you can disable features, making related items unobtainable)
+  - `enable_bell_peppers`
+  - `enable_cherry_blossom_foods`
+  - `enable_coffee`
+  - `enable_cotton`
+  - `enable_fried_foods`
+  - `enable_pancakes`
+  - `enable_potato_slices`
+  - `enable_syrup_foods`
+- Added Spanish (Argentina) translations (thank you ex0planet!)
+- Added Korean translations (thank you TAILS!)
+- Added Chilean Spanish translations (thank you vlaster666!)
+- Added Ukrainian translations (thank you hikarosato!)
+- Updated tags for better compatibility with vanilla and other mods
+  - Added Rustic Delight's foods to the `c:foods` tag
+  - Added Rustic Delight's coffees and Syrup to the `c:drinks` tag
+  - Added Golden Coffee Beans to the `c:foods/golden` tag
+  - Added the `rusticdelight:ice_ingredients` tag
+  - Added cheesecake slices to the `c:foods/pie` tag, and cheesecakes, pancake stacks, Rice Roll Royale and the Bell Pepper Medleys to `c:foods/edible_when_placed`
+  - Added Rice Roll Royale and the Bell Pepper Medleys to Farmer's Delight's `feasts` tag, and coffees to its `drinks` tag
+  - Added Giant Bell Peppers, cheesecakes, pancake stacks and seed bags to Farmer's Delight's `mineable/knife` tag, and took the seed bags out of its `straw_blocks` tag
+  - Added Giant Bell Peppers to the `minecraft:sword_efficient` and `minecraft:enderman_holdable` tags
+  - Added Rice Roll Royale and the Bell Pepper Medleys to the `minecraft:mineable/axe` tag
+  - Added names for the item tags that had none, shown in recipe viewers
+
+### Changes
+- You no longer need a knife to get a single pancake: Pancakes are now taken from the block by right-clicking, instead of being eaten directly.
+  - A pancake taken from a placed stack goes straight into your inventory
+- Breaking a pancake block now drops the remaining pancakes as individual pancake items
+- Drinking coffee now counts as rest, so it keeps Phantoms away (turn off with the `coffee_keeps_phantoms_away` config option)
+- Coffees now take as long to drink as Farmer's Delight's drinks
+- Rebalanced/simplified Coffee recipes and effects
+  - Coffee now requires 3 coffee beans, instead of 4
+  - Chocolate Coffee now requires 1 cocoa beans instead of 2
+  - Chocolate & Honey Coffee effects now last 1:00 instead of 0:45
+- Rebalanced cheesecake recipes
+- Setting `wild_cotton_chance`, `wild_bell_peppers_chance` or `wild_coffee_chance` to zero now only stops that crop from spawning. Use `enable_cotton`, `enable_bell_peppers` or `enable_coffee` to disable the entire feature (including trades)
+- Cutting Calamari no longer gives Bone Meal
+- Cutting a (Roasted) Bell Pepper now gives seeds 10% of the time instead of 30%
+- Calamari drops from Squids & Glow Squids are now affected by Looting enchantment.
+- Improved wild crop generation to include Coarse Dirt and bushes
+- Villagers can now consume Rustic Delight crops, making them compatible for automated villager farms
+- Wandering traders now rarely offer Pale and Dark Bell Pepper Seeds
+- Wandering traders no longer always offer Cotton Seeds, Bell Pepper Seeds and Coffee Beans
+- Baked Potato Slices, roasted bell peppers, pancakes and pancake stacks can now be composted
+- Coffee Beans now compost as often as Cocoa Beans
+- Updated Rice Roll Royale texture & models
+- Improved Cherry Blossom Pancakes model
+- Improved various textures, such as Cotton Boll, Wild Bell Peppers, Coffee Beans
+- Added particles to Pancake blocks when eating/taking a serving
+- Pancake block models are now named after the number of pancakes on the stack (`<flavour>_stack_6` rather than `<flavour>_stage0`), which resource packs targeting them will need to follow
+- Updated Russian translations (thank you mpustovoi!)
+- Updated Japanese translations (thank you HayaKoh!)
 
 ### Fixes
+- Fixed crafting a coffee from another coffee giving back an extra Glass Bottle
+- Fixed (Roasted) Bell Peppers only dropping 1 slice instead of 2 when cut with a knife
+- Fixed Syrup Coffee having the same effects as Milk Coffee
+- Potion of Haste is now brewed from an Awkward Potion rather than straight from a Water Bottle, matching every other potion
+- Fixed the Fisherman's Cooked Calamari trade having its costs in the wrong order, matching vanilla's cooked fish trades
+- Fix Squids & Glow Squids never dropping Calamari if the LootTable is already overridden by another mod, regardless of configuration settings.
 - Fixed Mod Menu showing no icon for Rustic Delight
 - Fixed Fried Rice having two recipes, one of which didn't take Cooking Oil
 - Added Cloth Config as a dependency
+- Added rusticdelightrefabricated to the "breaks" list in fabric.mod.json to prevent conflicts with (unofficial) Rustic Delight Refabricated
 
 
 # 1.5.0

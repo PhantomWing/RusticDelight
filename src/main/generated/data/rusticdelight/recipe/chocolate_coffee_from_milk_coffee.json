@@ -1,9 +1,14 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "fabric:load_conditions": [
+    {
+      "condition": "rusticdelight:config_boolean",
+      "settingId": "enable_coffee"
+    }
+  ],
+  "type": "rusticdelight:coffee_crafting",
   "category": "misc",
   "ingredients": [
     "rusticdelight:milk_coffee",
-    "minecraft:cocoa_beans",
     "minecraft:cocoa_beans"
   ],
   "result": {

@@ -1,0 +1,77 @@
+{
+  "name": "Slices of a placed Frozen Cheesecake give Speed and Night Vision",
+  "gamemode": "survival",
+  "steps": [
+    {
+      "reset": true
+    },
+    {
+      "command": "difficulty easy"
+    },
+    {
+      "setblock": [
+        0,
+        0,
+        -2
+      ],
+      "block": "rusticdelight:frozen_cheesecake"
+    },
+    {
+      "command": "effect give @p minecraft:hunger 5 255 true"
+    },
+    {
+      "wait": 110
+    },
+    {
+      "screenshot": "empty-food-bar"
+    },
+    {
+      "use": [
+        0,
+        0,
+        -2
+      ],
+      "face": "north"
+    },
+    {
+      "wait": 10
+    },
+    {
+      "screenshot": "after-one-use"
+    },
+    {
+      "use": [
+        0,
+        0,
+        -2
+      ],
+      "face": "north"
+    },
+    {
+      "wait": 10
+    },
+    {
+      "screenshot": "after-two-uses"
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        0,
+        -2
+      ],
+      "is": "rusticdelight:frozen_cheesecake",
+      "with": {
+        "bites": "2"
+      }
+    },
+    {
+      "expect": "effect",
+      "has": "minecraft:night_vision"
+    },
+    {
+      "expect": "effect",
+      "has": "minecraft:speed"
+    }
+  ]
+}

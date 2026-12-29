@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_frozen_cheesecake_slice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rusticdelight:frozen_cheesecake_slice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rusticdelight:frozen_cheesecake_from_slices"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_frozen_cheesecake_slice"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rusticdelight:frozen_cheesecake_from_slices"
+    ]
+  }
+}

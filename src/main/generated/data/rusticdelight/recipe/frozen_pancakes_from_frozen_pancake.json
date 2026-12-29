@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "rusticdelight:config_boolean",
+      "settingId": "enable_pancakes"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "rusticdelight:frozen_pancake",
+    "rusticdelight:frozen_pancake",
+    "rusticdelight:frozen_pancake",
+    "rusticdelight:frozen_pancake",
+    "rusticdelight:frozen_pancake",
+    "rusticdelight:frozen_pancake",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rusticdelight:frozen_pancakes"
+  }
+}
