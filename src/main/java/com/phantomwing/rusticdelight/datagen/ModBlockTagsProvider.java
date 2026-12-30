@@ -107,6 +107,16 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                         ModBlocks.DARK_BELL_PEPPER_CROP.get(),
                         ModBlocks.COFFEE_CROP.get()
                 );
+
+        // Without this, farmland with no water nearby turns to dirt under the crop, which then pops off.
+        this.tag(BlockTags.MAINTAINS_FARMLAND)
+                .add(
+                        ModBlocks.COTTON_CROP.get(),
+                        ModBlocks.BELL_PEPPER_CROP.get(),
+                        ModBlocks.PALE_BELL_PEPPER_CROP.get(),
+                        ModBlocks.DARK_BELL_PEPPER_CROP.get(),
+                        ModBlocks.COFFEE_CROP.get()
+                );
     }
 
     private void addCommonTags() {
