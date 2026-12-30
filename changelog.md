@@ -1,3 +1,10 @@
+# 1.8.1
+
+### Fixes
+- Fixed cotton, bell peppers and coffee popping off dry farmland
+- Fixed water not washing away crops, wild crops and potted wild crops
+
+
 # 1.8.0
 ### Additions
 - Added Frozen Pancakes

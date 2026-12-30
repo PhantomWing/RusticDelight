@@ -101,6 +101,40 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                         ModBlocks.COFFEE_CROP
                 );
 
+        // Without this, farmland with no water nearby turns to dirt under the crop, which then pops off.
+        this.blockTag(BlockTags.MAINTAINS_FARMLAND)
+                .add(
+                        ModBlocks.COTTON_CROP,
+                        ModBlocks.BELL_PEPPER_CROP,
+                        ModBlocks.PALE_BELL_PEPPER_CROP,
+                        ModBlocks.DARK_BELL_PEPPER_CROP,
+                        ModBlocks.COFFEE_CROP
+                );
+
+        // From 26.3 water washes away only what this tag holds, not every block without collision, and stopped at these.
+        this.blockTag(BlockTags.WASHED_AWAY_BY_FLUIDS)
+                .add(
+                        ModBlocks.COTTON_CROP,
+                        ModBlocks.BELL_PEPPER_CROP,
+                        ModBlocks.PALE_BELL_PEPPER_CROP,
+                        ModBlocks.DARK_BELL_PEPPER_CROP,
+                        ModBlocks.COFFEE_CROP,
+                        ModBlocks.WILD_COTTON,
+                        ModBlocks.WILD_BELL_PEPPERS,
+                        ModBlocks.WILD_PALE_BELL_PEPPERS,
+                        ModBlocks.WILD_DARK_BELL_PEPPERS,
+                        ModBlocks.WILD_COFFEE
+                );
+        // The potted ones go in through vanilla's own tag of flower pots, as its do.
+        this.blockTag(BlockTags.FLOWER_POTS)
+                .add(
+                        ModBlocks.POTTED_WILD_COTTON,
+                        ModBlocks.POTTED_WILD_BELL_PEPPERS,
+                        ModBlocks.POTTED_WILD_PALE_BELL_PEPPERS,
+                        ModBlocks.POTTED_WILD_DARK_BELL_PEPPERS,
+                        ModBlocks.POTTED_WILD_COFFEE
+                );
+
         // From 26.3 rain, snow and lightning stop only at the blocks in this tag, not at any solid one, and fell
         // through the crates, bags and bell pepper blocks, where vanilla's hay and melons hold them. The pancakes,
         // cheesecakes, medleys and Rice Roll Royale copy vanilla's cake, which counts as solid however much is eaten,
