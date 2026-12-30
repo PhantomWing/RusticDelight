@@ -30,6 +30,9 @@ published against the base MC version (`dependency-sources.md`). REI and JEI ava
 - Block sounds are a key into 26.4's `block_sound_set` registry (`.sound(BlockSoundSets.WOOD)`), and a pancake taken off
   or put back plays `SoundEvents.WOOL`'s break and place sounds, a `BlockSoundCollection` of optional holders.
 - `ConfigBooleanCondition`, Fabric's resource condition, tests with a `HolderGetter.Provider` from Fabric API 0.169.
+- `rusticdelight:ice_ingredients` differs from the other lines on purpose (2026-12-30, the developer's choice): 26.4's Ice Ball,
+  Ice Crystal and Brittle Ice are in it beside Ice, Packed Ice and Blue Ice, and the Snowball is out. The other lines, which
+  don't have those three, keep the Snowball. Two scenarios and the changelog's Iced Coffee line follow it.
 - Mod Menu's icon is the square `assets/rusticdelight/icon.png` (#76), not the 121x50 `logo.png`, which Mod Menu refuses.
 - Datagen: `runDatagen`. Output: `src/main/generated/resources`, never hand-edited. Pinned to this mod with `modId = mod_id`.
 - No game tests yet, four scenarios (`scenarios`). Writing the first one for whatever is ported next is the highest-value test available (`verification.md`).

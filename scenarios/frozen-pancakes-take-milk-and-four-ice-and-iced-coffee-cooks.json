@@ -20,7 +20,7 @@
       "give": "farmersdelight:milk_bottle"
     },
     {
-      "give": "minecraft:snowball",
+      "give": "minecraft:ice_ball",
       "count": 4
     },
     {
@@ -112,7 +112,7 @@
       "count": 3
     },
     {
-      "give": "minecraft:ice"
+      "give": "minecraft:brittle_ice"
     },
     {
       "give": "minecraft:glass_bottle"

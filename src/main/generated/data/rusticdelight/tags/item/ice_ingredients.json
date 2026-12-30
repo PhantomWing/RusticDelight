@@ -1,6 +1,8 @@
 {
   "values": [
-    "minecraft:snowball",
+    "minecraft:ice_ball",
+    "minecraft:ice_crystal",
+    "minecraft:brittle_ice",
     "minecraft:ice",
     "minecraft:packed_ice",
     "minecraft:blue_ice"

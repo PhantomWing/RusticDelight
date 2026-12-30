@@ -84,7 +84,7 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
         addOptionalElement(ModTags.Items.COFFEE_INGREDIENTS, compatItem(CompatibilityTags.FARMERS_RESPITE, "coffee_beans"));
 
         itemTag(ModTags.Items.ICE_INGREDIENTS)
-                .add(Items.SNOWBALL, Items.ICE, Items.PACKED_ICE, Items.BLUE_ICE);
+                .add(Items.ICE_BALL, Items.ICE_CRYSTAL, Items.BRITTLE_ICE, Items.ICE, Items.PACKED_ICE, Items.BLUE_ICE);
 
         itemTag(ModTags.Items.COFFEE_FOOD_INGREDIENTS)
                 .add(ModItems.COFFEE, ModItems.DARK_COFFEE);

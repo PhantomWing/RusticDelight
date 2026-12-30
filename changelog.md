@@ -2,7 +2,7 @@
 ### Additions
 - Ported to Minecraft 26.4
 - Added Frozen Pancakes
-- Added Iced Coffee, made from Coffee or Roasted Coffee Beans with a Snowball or Ice, drunk twice as fast as other coffees and lasting 3 minutes
+- Added Iced Coffee, made from Coffee or Roasted Coffee Beans with an Ice Ball or Ice, drunk twice as fast as other coffees and lasting 3 minutes
 - Added Frozen Cheesecake and Slice of Frozen Cheesecake
 - Added Frozen Cookie
 - Added 3D models for the new items (requires Brewin' and Chewin' coaster)
@@ -36,6 +36,8 @@
 - Fixed taking the last pancake from a placed stack not giving back the bowl
 - Fixed spectators being able to add pancakes to a placed stack
 - Fixed crafting a coffee from another coffee giving back an extra Glass Bottle
+- Fixed cotton, bell peppers and coffee popping off dry farmland
+- Fixed water not washing away crops, wild crops and potted wild crops
 
 
 # 1.7.0
