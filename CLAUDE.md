@@ -2,7 +2,7 @@
 
 # Rustic Delight - `fabric/26.4`
 
-**This file describes the `fabric/26.4` line**: Minecraft 26.4, Fabric. Migrated from `fabric/26.3` on 2026-12-10.
+**This file describes the `fabric/26.4` line**: Minecraft 26.4 and 26.4.1, Fabric. Migrated from `fabric/26.3` on 2026-12-10.
 Built with Fabric Loom.
 
 It belongs to whichever folder has this branch checked out - the main `RusticDelight` folder or a worktree
@@ -25,8 +25,11 @@ published against the base MC version (`dependency-sources.md`). REI and JEI ava
 - Java 25, no mappings and no Parchment (Mojang names are the runtime names). Fabric Loom 1.19.7 on Gradle 9.8.2: Loom 1.17
   and 1.18 can't set 26.4 up ("NumberFormatException: For input string: \"3-mojang\"", from its LWJGL 3.4.3-mojang),
   and 1.19 needs Gradle 9.8.
-- Fabric Loader 0.20.1, which Fabric API 0.169 for 26.4 asks for; Farmer's Delight Refabricated 3.6.31 and Cloth Config
-  26.4.162. JEI 32.2.0.2 runs in dev runs; AppleSkin has no 26.4 build yet (2026-12-10) and stays out.
+- One jar for 26.4 and 26.4.1 (a hotfix of 2026-12-17). It builds on 26.4.1 with Fabric API 0.170.1, Farmer's Delight Refabricated
+  3.6.32 and Cloth Config 26.4.173, and asks only for what it was first built and checked with on 26.4: Fabric API 0.169.2,
+  3.6.31 and 26.4.162 (the `*_min_version` properties). Built on either, every class and data file came out the same (2026-12-30).
+- Fabric Loader 0.20.1, which Fabric API 0.169 for 26.4 asks for. JEI 32.5.0.18 runs in dev runs; AppleSkin stays out, though it has
+  a build for both since (3.0.10+mc26.4).
 - Block sounds are a key into 26.4's `block_sound_set` registry (`.sound(BlockSoundSets.WOOD)`), and a pancake taken off
   or put back plays `SoundEvents.WOOL`'s break and place sounds, a `BlockSoundCollection` of optional holders.
 - `ConfigBooleanCondition`, Fabric's resource condition, tests with a `HolderGetter.Provider` from Fabric API 0.169.

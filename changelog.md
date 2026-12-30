@@ -1,6 +1,6 @@
 # 1.8.0
 ### Additions
-- Ported to Minecraft 26.4
+- Ported to Minecraft 26.4 and 26.4.1
 - Added Frozen Pancakes
 - Added Iced Coffee, made from Coffee or Roasted Coffee Beans with an Ice Ball or Ice, drunk twice as fast as other coffees and lasting 3 minutes
 - Added Frozen Cheesecake and Slice of Frozen Cheesecake

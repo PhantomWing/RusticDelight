@@ -33,7 +33,7 @@
 		"java": ">=25",
 		"fabric-api": ">=${fabric_api_dep}",
 		"farmersdelight": ">=${farmersdelight_dep}",
-		"cloth-config": ">=${cloth_config_version}"
+		"cloth-config": ">=${cloth_config_dep}"
 	},
 	"breaks": {
 		"rusticdelightrefabricated": "*"

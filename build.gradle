@@ -113,15 +113,14 @@ processResources {
 			mod_version          : version,
 			fabric_loader_version: fabric_loader_version,
 			fabric_api_version   : fabric_api_version,
-			// Stripped of the +build suffix for a clean dependency predicate (0.169.2+26.4 -> 0.169.2).
-			fabric_api_dep       : fabric_api_version.replaceAll(/\+.*$/, ''),
-			cloth_config_version : cloth_config_version,
+			fabric_api_dep       : fabric_api_min_version,
+			cloth_config_dep     : cloth_config_min_version,
 
 			// FDR declares its version as "26.4-3.6.31+refabricated", which semver reads as version
 			// 26.4 with prerelease 3.6.31, so a bare ">=3.6.31" compares against the 26.4 and admits
 			// every FDR built for this Minecraft version. Match the full coordinate string instead
 			// so the bound actually constrains the Farmer's Delight version.
-			farmersdelight_dep   : "${minecraft_min_version}-${farmersdelight_version}"
+			farmersdelight_dep   : "${minecraft_min_version}-${farmersdelight_min_version}"
 	]
 
 	inputs.properties replaceProperties
