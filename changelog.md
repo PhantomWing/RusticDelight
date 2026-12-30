@@ -1,3 +1,9 @@
+# 1.8.1
+
+### Fixes
+- Fixed cotton, bell peppers and coffee popping off dry farmland
+
+
 # 1.8.0
 ### Additions
 - Added Frozen Pancakes
