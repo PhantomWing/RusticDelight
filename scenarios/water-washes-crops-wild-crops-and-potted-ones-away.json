@@ -1,0 +1,496 @@
+{
+  "name": "Water washes crops, wild crops and potted ones away",
+  "gamemode": "creative",
+  "steps": [
+    {
+      "reset": true
+    },
+    {
+      "fill": [
+        -7,
+        0,
+        0
+      ],
+      "to": [
+        7,
+        0,
+        2
+      ],
+      "block": "minecraft:dirt"
+    },
+    {
+      "fill": [
+        -7,
+        1,
+        2
+      ],
+      "to": [
+        7,
+        1,
+        2
+      ],
+      "block": "minecraft:stone"
+    },
+    {
+      "fill": [
+        -8,
+        1,
+        1
+      ],
+      "to": [
+        -8,
+        1,
+        1
+      ],
+      "block": "minecraft:stone"
+    },
+    {
+      "fill": [
+        8,
+        1,
+        1
+      ],
+      "to": [
+        8,
+        1,
+        1
+      ],
+      "block": "minecraft:stone"
+    },
+    {
+      "fill": [
+        -7,
+        0,
+        0
+      ],
+      "to": [
+        -3,
+        0,
+        0
+      ],
+      "block": "minecraft:farmland[moisture=7]"
+    },
+    {
+      "setblock": [
+        -7,
+        1,
+        0
+      ],
+      "block": "rusticdelight:cotton"
+    },
+    {
+      "setblock": [
+        -6,
+        1,
+        0
+      ],
+      "block": "rusticdelight:bell_peppers"
+    },
+    {
+      "setblock": [
+        -5,
+        1,
+        0
+      ],
+      "block": "rusticdelight:pale_bell_peppers"
+    },
+    {
+      "setblock": [
+        -4,
+        1,
+        0
+      ],
+      "block": "rusticdelight:dark_bell_peppers"
+    },
+    {
+      "setblock": [
+        -3,
+        1,
+        0
+      ],
+      "block": "rusticdelight:coffee"
+    },
+    {
+      "setblock": [
+        -2,
+        1,
+        0
+      ],
+      "block": "rusticdelight:wild_cotton"
+    },
+    {
+      "setblock": [
+        -1,
+        1,
+        0
+      ],
+      "block": "rusticdelight:wild_bell_peppers"
+    },
+    {
+      "setblock": [
+        0,
+        1,
+        0
+      ],
+      "block": "rusticdelight:wild_pale_bell_peppers"
+    },
+    {
+      "setblock": [
+        1,
+        1,
+        0
+      ],
+      "block": "rusticdelight:wild_dark_bell_peppers"
+    },
+    {
+      "setblock": [
+        2,
+        1,
+        0
+      ],
+      "block": "rusticdelight:wild_coffee"
+    },
+    {
+      "setblock": [
+        3,
+        1,
+        0
+      ],
+      "block": "rusticdelight:potted_wild_cotton"
+    },
+    {
+      "setblock": [
+        4,
+        1,
+        0
+      ],
+      "block": "rusticdelight:potted_wild_bell_peppers"
+    },
+    {
+      "setblock": [
+        5,
+        1,
+        0
+      ],
+      "block": "rusticdelight:potted_wild_pale_bell_peppers"
+    },
+    {
+      "setblock": [
+        6,
+        1,
+        0
+      ],
+      "block": "rusticdelight:potted_wild_dark_bell_peppers"
+    },
+    {
+      "setblock": [
+        7,
+        1,
+        0
+      ],
+      "block": "rusticdelight:potted_wild_coffee"
+    },
+    {
+      "look": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "wait": 10
+    },
+    {
+      "expect": "block",
+      "at": [
+        -7,
+        1,
+        0
+      ],
+      "is": "rusticdelight:cotton"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -6,
+        1,
+        0
+      ],
+      "is": "rusticdelight:bell_peppers"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -5,
+        1,
+        0
+      ],
+      "is": "rusticdelight:pale_bell_peppers"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -4,
+        1,
+        0
+      ],
+      "is": "rusticdelight:dark_bell_peppers"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -3,
+        1,
+        0
+      ],
+      "is": "rusticdelight:coffee"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -2,
+        1,
+        0
+      ],
+      "is": "rusticdelight:wild_cotton"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -1,
+        1,
+        0
+      ],
+      "is": "rusticdelight:wild_bell_peppers"
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        1,
+        0
+      ],
+      "is": "rusticdelight:wild_pale_bell_peppers"
+    },
+    {
+      "expect": "block",
+      "at": [
+        1,
+        1,
+        0
+      ],
+      "is": "rusticdelight:wild_dark_bell_peppers"
+    },
+    {
+      "expect": "block",
+      "at": [
+        2,
+        1,
+        0
+      ],
+      "is": "rusticdelight:wild_coffee"
+    },
+    {
+      "expect": "block",
+      "at": [
+        3,
+        1,
+        0
+      ],
+      "is": "rusticdelight:potted_wild_cotton"
+    },
+    {
+      "expect": "block",
+      "at": [
+        4,
+        1,
+        0
+      ],
+      "is": "rusticdelight:potted_wild_bell_peppers"
+    },
+    {
+      "expect": "block",
+      "at": [
+        5,
+        1,
+        0
+      ],
+      "is": "rusticdelight:potted_wild_pale_bell_peppers"
+    },
+    {
+      "expect": "block",
+      "at": [
+        6,
+        1,
+        0
+      ],
+      "is": "rusticdelight:potted_wild_dark_bell_peppers"
+    },
+    {
+      "expect": "block",
+      "at": [
+        7,
+        1,
+        0
+      ],
+      "is": "rusticdelight:potted_wild_coffee"
+    },
+    {
+      "screenshot": "before-the-water"
+    },
+    {
+      "fill": [
+        -7,
+        1,
+        1
+      ],
+      "to": [
+        7,
+        1,
+        1
+      ],
+      "block": "minecraft:water"
+    },
+    {
+      "wait": 40
+    },
+    {
+      "screenshot": "after-the-water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -7,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -6,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -5,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -4,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -3,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -2,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -1,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        1,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        2,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        3,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        4,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        5,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        6,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        7,
+        1,
+        0
+      ],
+      "is": "minecraft:water"
+    }
+  ]
+}

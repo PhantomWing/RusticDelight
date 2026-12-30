@@ -1,0 +1,215 @@
+{
+  "name": "Crops stay planted on dry farmland",
+  "gamemode": "creative",
+  "steps": [
+    {
+      "reset": true
+    },
+    {
+      "command": "gamerule randomTickSpeed 0"
+    },
+    {
+      "command": "gamerule minecraft:random_tick_speed 0"
+    },
+    {
+      "fill": [
+        -3,
+        0,
+        0
+      ],
+      "to": [
+        2,
+        0,
+        0
+      ],
+      "block": "minecraft:farmland[moisture=0]"
+    },
+    {
+      "setblock": [
+        2,
+        1,
+        0
+      ],
+      "block": "minecraft:carrots"
+    },
+    {
+      "setblock": [
+        1,
+        1,
+        0
+      ],
+      "block": "rusticdelight:cotton"
+    },
+    {
+      "setblock": [
+        0,
+        1,
+        0
+      ],
+      "block": "rusticdelight:bell_peppers"
+    },
+    {
+      "setblock": [
+        -1,
+        1,
+        0
+      ],
+      "block": "rusticdelight:pale_bell_peppers"
+    },
+    {
+      "setblock": [
+        -2,
+        1,
+        0
+      ],
+      "block": "rusticdelight:dark_bell_peppers"
+    },
+    {
+      "setblock": [
+        -3,
+        1,
+        0
+      ],
+      "block": "rusticdelight:coffee"
+    },
+    {
+      "look": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "wait": 5
+    },
+    {
+      "command": "gamerule randomTickSpeed 2000"
+    },
+    {
+      "command": "gamerule minecraft:random_tick_speed 2000"
+    },
+    {
+      "wait": 60
+    },
+    {
+      "command": "gamerule randomTickSpeed 3"
+    },
+    {
+      "command": "gamerule minecraft:random_tick_speed 3"
+    },
+    {
+      "wait": 10
+    },
+    {
+      "screenshot": "dry-farmland"
+    },
+    {
+      "expect": "block",
+      "at": [
+        2,
+        0,
+        0
+      ],
+      "is": "minecraft:farmland"
+    },
+    {
+      "expect": "block",
+      "at": [
+        2,
+        1,
+        0
+      ],
+      "is": "minecraft:carrots"
+    },
+    {
+      "expect": "block",
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "is": "minecraft:farmland"
+    },
+    {
+      "expect": "block",
+      "at": [
+        1,
+        1,
+        0
+      ],
+      "is": "rusticdelight:cotton"
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "is": "minecraft:farmland"
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        1,
+        0
+      ],
+      "is": "rusticdelight:bell_peppers"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -1,
+        0,
+        0
+      ],
+      "is": "minecraft:farmland"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -1,
+        1,
+        0
+      ],
+      "is": "rusticdelight:pale_bell_peppers"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -2,
+        0,
+        0
+      ],
+      "is": "minecraft:farmland"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -2,
+        1,
+        0
+      ],
+      "is": "rusticdelight:dark_bell_peppers"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -3,
+        0,
+        0
+      ],
+      "is": "minecraft:farmland"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -3,
+        1,
+        0
+      ],
+      "is": "rusticdelight:coffee"
+    }
+  ]
+}
