@@ -22,6 +22,7 @@ dccdc9242e0fb949583e797084780e91b6c7ded9 data/c/tags/block/storage_blocks/cotton
 5f229757a4a282fb09c2fbb5476a7f2178406836 data/farmersdelight/tags/block/wild_crops.json
 4392d53cb828cacc21a596292cb15c099a73d152 data/minecraft/tags/block/crops.json
 ff422fc2ed0877d2984f0392456bc14b2f8e254b data/minecraft/tags/block/enderman_holdable.json
+4392d53cb828cacc21a596292cb15c099a73d152 data/minecraft/tags/block/maintains_farmland.json
 cfa980464aa5333346a8cae0ae25893ef456fd1b data/minecraft/tags/block/mineable/axe.json
 5f229757a4a282fb09c2fbb5476a7f2178406836 data/minecraft/tags/block/small_flowers.json
 ff422fc2ed0877d2984f0392456bc14b2f8e254b data/minecraft/tags/block/sword_efficient.json
